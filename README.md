@@ -54,7 +54,7 @@ Everything is optional and set in `scripts\HorsePersonalities.ini`; delete a lin
 | `RestoreVanillaStats` | false | Puts every horse's stats back to the game's own (for uninstalling). |
 | `ResetAllHorses` | false | A fresh start: every horse is rolled again, once. |
 | `DebugOverlay`, `DebugKey` | false, F9 | An on-screen panel with your horse's hidden values. |
-| `TestPersonalities`, `TestPresetKey` | false, F11 | Test mode: fixed personalities instead of rolls, saved separately from your real horses. |
+| `TestPersonalities`, `TestPresetKey`, `TestTrustKey` | false, F11, F12 | Test mode: fixed personalities instead of rolls, saved separately from your real horses. F12 moves your horse to its next trust level. |
 | `ExperienceSpeed` | 1 | Makes horses learn faster, for testing. |
 | `LogLevel` | Info | How much goes in `log.txt` (Debug, Info, Warn, Error). |
 

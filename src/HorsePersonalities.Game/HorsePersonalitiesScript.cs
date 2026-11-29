@@ -63,6 +63,7 @@ namespace HorsePersonalities.Game
         private PersonalityRoller _roller;
         private TestPresets _presets;
         private Keys _presetKey = Keys.F11;
+        private Keys _trustKey = Keys.F12;
         private readonly HashSet<int> _wildMounted = new HashSet<int>();
         private int _saddleHorse = -1;
         private Keys _debugKey = Keys.F9;
@@ -113,7 +114,8 @@ namespace HorsePersonalities.Game
                     return (preset.For(breed, origin, seed, id.Model, roller, _boot.Breeds), preset.Name);
                 });
                 if (!Enum.TryParse(_boot.Settings.TestPresetKey, true, out _presetKey)) _presetKey = Keys.F11;
-                _boot.Log.Info("TestMode", $"Test mode on: presets instead of rolls, saved to horses.test.json. {_presetKey} gives your horse the next preset.");
+                if (!Enum.TryParse(_boot.Settings.TestTrustKey, true, out _trustKey)) _trustKey = Keys.F12;
+                _boot.Log.Info("TestMode", $"Test mode on: presets instead of rolls, saved to horses.test.json. {_presetKey} gives your horse the next preset; {_trustKey} its next trust level.");
             }
             // A schema 1 save (natural stats as fractions) gets its stats re-rolled from each horse's seed, as whole ranks.
             _store = new HorseSaveStore(_boot.Paths.DataDir, _boot.Log, (breed, origin, seed) =>
@@ -146,6 +148,24 @@ namespace HorsePersonalities.Game
                 _game.ShowSubtitle("Horse Personalities: test-personalities.json is missing or broken; see log.txt");
                 return false;
             }
+        }
+
+        /// <summary>Test mode: the horse you ride (or your last horse within 15 m) goes to its next trust level.</summary>
+        private void NextTrust()
+        {
+            int player = _game.PlayerPed;
+            int horse = _mounts.CurrentMount != 0 ? _mounts.CurrentMount : _game.GetLastMount(player);
+            if (horse == 0 || !_game.Exists(horse) || (_mounts.CurrentMount == 0 && _game.DistanceBetween(horse, player) > 15f))
+            {
+                _game.ShowSubtitle("Test trust: ride a horse (or stand next to it) first.");
+                return;
+            }
+            string text = _behavior.StepTrustForTest(horse);
+            HorseDescription d = HorseDescriber.Describe(_game, _boot.Breeds, horse);
+            HorseRecord record = d.Breed != null ? _registry.Find(horse, Fingerprint(d)) : null;
+            if (record != null && _mounts.CurrentMount == horse) _overlay.SetLines(OverlayText.Build(WithTrust(horse, d, record), record, _boot.Breeds.Skills, IsFavorite(d)));
+            _game.ShowSubtitle(text);
+            SaveIfChanged("test trust changed");
         }
 
         /// <summary>Test mode: the horse you ride (or your last horse within 15 m) gets the next preset.</summary>
@@ -231,6 +251,11 @@ namespace HorsePersonalities.Game
             if (_presets != null && e.KeyCode == _presetKey)
             {
                 _guard.Run("TestMode", NextPreset);
+                return;
+            }
+            if (_presets != null && e.KeyCode == _trustKey)
+            {
+                _guard.Run("TestMode", NextTrust);
                 return;
             }
             if (e.KeyCode != _debugKey) return;

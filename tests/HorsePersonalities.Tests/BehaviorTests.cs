@@ -336,6 +336,40 @@ namespace HorsePersonalities.Tests
             new Core.Identity.HorseRecord(new Core.Identity.HorseFingerprint("a_c_horse_morgan_bay", true), p, status, "2026-11-28", "2026-11-28");
 
         [Fact]
+        public void TrustStopsAtTheLevel4Value()
+        {
+            var tracker = new TrustTracker(new BondPace(T, Catalog.Roller));
+            var r = Kept(Horse(q: HorseQuality.Bad));
+            tracker.Update(1, r, 1900, Scale);
+            tracker.Update(1, r, 2900, Scale); // trigger 42: +1000 from outside
+            Assert.Equal(1950, r.Trust.Value, 9);
+            tracker.Update(1, r, 2902, Scale);
+            Assert.Equal(1950, r.Trust.Value, 9);
+
+            var high = Kept(Horse(q: HorseQuality.Bad));
+            new TrustTracker(new BondPace(T, Catalog.Roller)).Update(2, high, 5000, Scale); // starts capped
+            Assert.Equal(1950, high.Trust.Value, 9);
+        }
+
+        [Fact]
+        public void TestTrustKeySetsALevelUpOrDownWithoutCountingTheGameXp()
+        {
+            var tracker = new TrustTracker(new BondPace(T, Catalog.Roller));
+            var r = Kept(Horse(q: HorseQuality.Bad));
+            tracker.Update(1, r, 1950, Scale);                           // trust 4
+            TrustUpdate down = tracker.SetLevel(1, r, 1, 300, Scale);
+            Assert.Equal((4, 1), (down.LevelBefore, down.Level));
+            Assert.Equal(0, r.Trust.Value, 9);
+            Assert.True(down.Save);
+            TrustUpdate up = tracker.SetLevel(1, r, 2, 300, Scale);
+            Assert.Equal((1, 2), (up.LevelBefore, up.Level));
+            Assert.Equal(350, r.Trust.Value, 9);
+            tracker.Update(1, r, 302, Scale);                            // counting goes on from the game's value
+            Assert.Equal(352, r.Trust.Value, 9);
+            Assert.Equal(TrustUpdateKind.None, tracker.SetLevel(2, Kept(Horse(), Core.Identity.PersonalityStatus.Temporary), 2, 0, Scale).Kind);
+        }
+
+        [Fact]
         public void TrustLevelsFollowTheGameThresholds()
         {
             Assert.Equal(1, TrustLevels.Level(0, Scale));

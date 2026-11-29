@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Trust test key and cap (Nov 29, 2026)
+- Test mode: `TestTrustKey` (default F12) moves the horse you ride or stand by to its next trust level (1, 2, 3, 4, then 1). Going up plays the level-up reaction, so one horse can test every preset's reaction.
+- Trust stops at the level 4 value for the horse's model. Trigger 42 had pushed one horse to 19,753; such values are cut back on the next gain.
+
 ### Trust: the mod's own bond (built Nov 28, 2026; needs the game)
 - Home test Stage 13 showed that bond XP a script sets never reaches the game's save, so bond pace had no lasting effect. The mod no longer writes bond XP at all: the game's bond is 100% vanilla.
 - Each permanent horse has a **trust** value in `horses.json`, in bond XP points, with levels 1-4 on the game's own thresholds for its model. Every rise in the game's bond XP is scaled by the horse's pace (Bond affinity, the slower climb to level 4 for good and prized horses, Hard wild horses) and added to trust. Drops (the game restoring its saved value) are ignored; jumps over 100 XP (trainers, DevTools trigger 42) are added as they are.

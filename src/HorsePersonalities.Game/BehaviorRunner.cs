@@ -960,6 +960,29 @@ namespace HorsePersonalities.Game
             if (u.Level > u.LevelBefore && u.LevelBefore > 0 && (u.Kind == TrustUpdateKind.Gained || u.Kind == TrustUpdateKind.FromOutside))
                 _trustPending[horse] = (record, u.Level, _game.GameTimeMs / 1000.0 + _t.TrustReactionWaitMinutes * 60);
         }
+
+        /// <summary>
+        /// Test mode (TestTrustKey): the horse's next trust level, 1 -> 2 -> 3 -> 4 -> 1. Going up queues the level-up
+        /// reaction like a real rise. Returns the text for the subtitle.
+        /// </summary>
+        public string StepTrustForTest(int horse)
+        {
+            if (!TryRecord(horse, out HorseRecord record, out _)) return "Test trust: this horse has no personality.";
+            if (record.Status != PersonalityStatus.Permanent) return "Test trust: saddle this horse first (only your own horses have trust).";
+            int[] needed = TrustScale(horse);
+            if (needed == null) return "Test trust: the game gives no bond thresholds for this model.";
+            int current = TrustLevel(horse, record);
+            int next = current >= 4 ? 1 : Math.Max(1, current) + 1;
+            AttributeReading bond = _game.ReadAttribute(horse, PedAttribute.Bonding);
+            TrustUpdate u = _trust.SetLevel(horse, record, next, bond.Points, needed);
+            if (u.Kind != TrustUpdateKind.SetForTest) return "Test trust: could not set it.";
+            _registry.TrustChanged(record);
+            _log.Info(Log, $"{record.Id}: test trust level {u.LevelBefore} -> {u.Level} ({record.Trust:0} points; the game's bond is {bond.Rank}).");
+            if (u.Level > u.LevelBefore && u.LevelBefore > 0)
+                _trustPending[horse] = (record, u.Level, _game.GameTimeMs / 1000.0 + _t.TrustReactionWaitMinutes * 60);
+            else _trustPending.Remove(horse);
+            return $"Test trust: level {u.LevelBefore} -> {u.Level}" + (u.Level > u.LevelBefore ? " (watch for the reaction)" : "");
+        }
     }
 
     /// <summary>An interval on the runner's own clock (seconds).</summary>

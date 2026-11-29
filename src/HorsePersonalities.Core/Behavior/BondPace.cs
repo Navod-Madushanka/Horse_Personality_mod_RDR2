@@ -54,7 +54,7 @@ namespace HorsePersonalities.Core.Behavior
         }
     }
 
-    public enum TrustUpdateKind { None, Started, Gained, FromOutside, GameRestored }
+    public enum TrustUpdateKind { None, Started, Gained, FromOutside, GameRestored, SetForTest }
 
     public struct TrustUpdate
     {
@@ -100,7 +100,7 @@ namespace HorsePersonalities.Core.Behavior
             if (!record.Trust.HasValue)
             {
                 // A horse saved before trust, or one that just became permanent: it keeps the bond it has.
-                record.Trust = Math.Max(0, bondPoints);
+                record.Trust = Capped(Math.Max(0, bondPoints), needed);
                 _seen[horse] = (record, bondPoints);
                 _unsaved.Remove(horse);
                 u.Kind = TrustUpdateKind.Started;
@@ -138,11 +138,38 @@ namespace HorsePersonalities.Core.Behavior
                 u.Multiplier = _pace.Multiplier(record.Personality, Math.Max(1, u.LevelBefore));
                 u.Added = change * u.Multiplier;
             }
-            record.Trust = trust + u.Added;
+            // Trust stops at the level 4 value: past it nothing changes, and trigger 42 could otherwise pile it up forever.
+            record.Trust = Capped(trust + u.Added, needed);
+            u.Added = record.Trust.Value - trust;
             u.Level = needed != null ? TrustLevels.Level(record.Trust.Value, needed) : 0;
             double unsaved = (_unsaved.TryGetValue(horse, out double s) ? s : 0) + u.Added;
             u.Save = u.Kind == TrustUpdateKind.FromOutside || u.Level != u.LevelBefore || unsaved >= SaveEveryPoints;
             _unsaved[horse] = u.Save ? 0 : unsaved;
+            return u;
+        }
+
+        /// <summary>The level 4 value: trust never goes past it.</summary>
+        private static double Capped(double trust, IReadOnlyList<int> needed) =>
+            needed != null && needed.Count > 0 ? Math.Min(trust, needed[needed.Count - 1]) : trust;
+
+        /// <summary>
+        /// Test mode only (TestTrustKey): puts the horse's trust at the start of the given level (1-4), up or down, and takes
+        /// the game's current bond XP as the new starting point so nothing is counted twice.
+        /// </summary>
+        public TrustUpdate SetLevel(int horse, HorseRecord record, int level, int bondPoints, IReadOnlyList<int> needed)
+        {
+            var u = new TrustUpdate();
+            if (record == null || record.Status != PersonalityStatus.Permanent || needed == null || needed.Count < 3) return u;
+            level = Math.Max(1, Math.Min(4, level));
+            u.LevelBefore = record.Trust.HasValue ? TrustLevels.Level(record.Trust.Value, needed) : 0;
+            double before = record.Trust ?? 0;
+            record.Trust = level == 1 ? 0 : needed[level - 2];
+            _seen[horse] = (record, bondPoints);
+            _unsaved.Remove(horse);
+            u.Kind = TrustUpdateKind.SetForTest;
+            u.Added = record.Trust.Value - before;
+            u.Level = level;
+            u.Save = true;
             return u;
         }
     }

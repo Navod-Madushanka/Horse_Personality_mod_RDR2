@@ -139,6 +139,8 @@ The rules:
 
   Wherever this plan or the sheet says "bond level" for a mod feature, it means the trust level. The sheet's setting names keep the word "bond".
 - **The trade-off:** a prized horse's slower climb no longer slows the game's own bond 4. The cost shows in the mod's features instead: its stats reveal later, and growth and compliments come later.
+- Trust stops at the level 4 value (Nov 29, 2026): past it nothing changes, and trigger 42 had piled one horse up to 19,753.
+- Test mode's `TestTrustKey` (F12) sets a horse's trust to the next level, up or down, so level-up reactions can be tested again on one horse.
 - `RestoreVanillaStats` and uninstalling need nothing extra: trust lives only in `horses.json`.
 - **Trust level-up reaction** (Navod, Nov 29, 2026). Players never see trust, so the moment it rises is shown by the horse: when a horse reaches trust 2, 3 or 4 it turns to look at you and reacts in its own character, using the care reaction styles (Phase 7):
   - affectionate: a contented nicker; at trust 4 a call as well;
@@ -323,6 +325,7 @@ Model names in the example are placeholders; the real list comes from `peds_list
 | DebugKey | F9 | Toggles the overlay |
 | TestPersonalities | false | Test mode: no random rolls; every horse gets a preset from `HorsePersonalities/test-personalities.json`, kept in `horses.test.json` so the real save is untouched |
 | TestPresetKey | F11 | In test mode, gives the horse you ride (or your last horse nearby) the next preset |
+| TestTrustKey | F12 | In test mode, moves the horse you ride (or your last horse nearby) to its next trust level: 1, 2, 3, 4, then 1. Going up plays the level-up reaction |
 | ResetAllHorses | false | Wipes saved personalities on next load, for a new playthrough |
 | LogLevel | Info | Lowest level written to log.txt: Debug, Info, Warn or Error |
 

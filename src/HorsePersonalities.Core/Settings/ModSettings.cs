@@ -36,6 +36,8 @@ namespace HorsePersonalities.Core.Settings
         public bool TestPersonalities { get; private set; } = false;
         /// <summary>In test mode, gives the horse you ride the next preset.</summary>
         public string TestPresetKey { get; private set; } = "F11";
+        /// <summary>In test mode, moves the horse you ride (or stand by) to its next trust level: 1, 2, 3, 4, then back to 1.</summary>
+        public string TestTrustKey { get; private set; } = "F12";
         /// <summary>Lowest level written to log.txt: Debug, Info, Warn or Error.</summary>
         public LogLevel LogLevel { get; private set; } = LogLevel.Info;
 
@@ -71,6 +73,7 @@ namespace HorsePersonalities.Core.Settings
             s.ResetAllHorses = ReadBool(ini, log, nameof(ResetAllHorses), s.ResetAllHorses);
             s.TestPersonalities = ReadBool(ini, log, nameof(TestPersonalities), s.TestPersonalities);
             s.TestPresetKey = ReadKeyName(ini, log, nameof(TestPresetKey), s.TestPresetKey);
+            s.TestTrustKey = ReadKeyName(ini, log, nameof(TestTrustKey), s.TestTrustKey);
             s.LogLevel = ReadEnum(ini, log, nameof(LogLevel), s.LogLevel);
 
             // Phase 9: a key the mod doesn't know is almost always a typo, which would otherwise be silently ignored.
@@ -89,7 +92,7 @@ namespace HorsePersonalities.Core.Settings
         {
             nameof(GoodHorseChance), nameof(UnbreakableChance), nameof(MaxStatRankChange), nameof(RestoreVanillaStats),
             nameof(SpookFrequency), nameof(ExperienceSpeed), nameof(QuirkCooldownSeconds), nameof(DisableDuringMissions), nameof(NpcCompliments),
-            nameof(DebugOverlay), nameof(DebugKey), nameof(ResetAllHorses), nameof(TestPersonalities), nameof(TestPresetKey),
+            nameof(DebugOverlay), nameof(DebugKey), nameof(ResetAllHorses), nameof(TestPersonalities), nameof(TestPresetKey), nameof(TestTrustKey),
             nameof(LogLevel), "MaxStatVariance", "RevealPerBondLevel",
         };
 
@@ -175,6 +178,8 @@ namespace HorsePersonalities.Core.Settings
             sb.AppendLine($"TestPersonalities = {Bool(d.TestPersonalities)}");
             sb.AppendLine("; In test mode, gives the horse you ride the next preset.");
             sb.AppendLine($"TestPresetKey = {d.TestPresetKey}");
+            sb.AppendLine("; In test mode, moves the horse you ride (or stand by) to its next trust level: 1, 2, 3, 4, then 1 again.");
+            sb.AppendLine($"TestTrustKey = {d.TestTrustKey}");
             sb.AppendLine("; How much goes in log.txt: Debug, Info, Warn or Error.");
             sb.AppendLine($"LogLevel = {d.LogLevel}");
             return sb.ToString();
