@@ -10,9 +10,9 @@ There's no menu. A new horse looks exactly like a vanilla horse of its breed; yo
 - **Quirks:** Chatterbox, Nosy, Shadow, Wanderer, Head-tosser, Picky eater and Kicker. A Kicker kicks whoever stands behind it, dogs included, in town too, and the law may come.
 - **Every coat has a character.** All 91 horse coats in the game have a hand-written personality and signature habits: the White Arabian snorts at peasants in Saint Denis, the Silver Dapple Pinto strolls off if you leave it untied, the Grullo Dun Mustang guards your saddlebags while you're in the saloon, the Gold Turkoman rears in front of a crowd.
 - **Care gets an answer:** affectionate horses nicker after a pat, aloof ones give nothing back, grumpy ones toss their heads at the brush.
-- **Stats reveal themselves as you bond:** small health and stamina differences show on the stat bars at bond 2 and 3.
+- **Stats reveal themselves as it comes to trust you:** the mod keeps its own hidden bond, *trust*, which grows from the game's bonding at each horse's own pace (the game's bond meter is untouched). Small health and stamina differences show on the stat bars at trust 2 and 3.
 - **Horses learn:** gunfights make a horse steadier under fire and predators steadier around predators, each only in its own situation. Speed and acceleration grow as you gallop and sprint, and a horse kept for the whole story grows past its natural ceiling.
-- **A looked-after horse gets noticed:** at bond 4, clean and well fed, any horse gets compliments from people as you ride slowly past, not just the Arabians and Turkomans.
+- **A looked-after horse gets noticed:** at full trust (4), clean and well fed, any horse gets compliments from people as you ride slowly past, not just the Arabians and Turkomans.
 - **Wild horses** can be hard to break, rarely unbreakable. **Prized horses** (stable-bought, bonus coats, rare wild coats, community favorites) always roll good.
 - **Nothing happens in story missions or cutscenes.**
 
@@ -50,7 +50,7 @@ Everything is optional and set in `scripts\HorsePersonalities.ini`; delete a lin
 | `SpookFrequency` | 1 | More or fewer random spooks (0 turns them off). |
 | `QuirkCooldownSeconds` | 120 | The shortest gap between quirks on one horse. |
 | `DisableDuringMissions` | true | Keeps behaviors out of story missions and cutscenes. |
-| `NpcCompliments` | true | People compliment your horse when it's at bond 4, clean and well fed, whatever its breed. |
+| `NpcCompliments` | true | People compliment your horse when it's at full trust (4), clean and well fed, whatever its breed. |
 | `RestoreVanillaStats` | false | Puts every horse's stats back to the game's own (for uninstalling). |
 | `ResetAllHorses` | false | A fresh start: every horse is rolled again, once. |
 | `DebugOverlay`, `DebugKey` | false, F9 | An on-screen panel with your horse's hidden values. |

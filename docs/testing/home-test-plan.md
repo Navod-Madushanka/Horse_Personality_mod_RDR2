@@ -245,7 +245,7 @@ The first stage where personalities change how horses act. Every behavior writes
 | 10.7 | On a Temper +1 or higher horse: sprint 30+ s, spur at low stamina, stop hard from a gallop | Log | An occasional throw, logged *pushed (...)*. An average horse only refuses, rarely |  |  |
 | 10.8 | Away from town, stand right behind a Temper +1.5 horse for 3 s, step away, repeat | Horse | Within a few tries it kicks you |  |  |
 | 10.9 | Find a wild horse; the overlay shows its breaking (Normal, Hard, Unbreakable). Try to break it | Horse, log | Hard: thrown about 2 extra times, then it breaks. Unbreakable: thrown every attempt (try 5) |  |  |
-| 10.10 | Ride a permanent horse with Bond affinity far from 0 for 10 min | `log.txt` (Debug) | *bond XP ... scaled* lines; the bond bar moves faster or slower than usual |  |  |
+| 10.10 | Ride a permanent horse with Bond affinity far from 0 for 10 min (trust replaced bond pace, Nov 28) | `log.txt` (Debug), overlay | *bond XP +N xM -> trust +...* lines: M above 1 for positive affinity, below 1 for negative; the overlay's Trust line grows at that pace; the game's own bond bar is untouched |  |  |
 | 10.11 | Ride your own horse 30 min as usual | You | It feels alive, not annoying. Note anything that fired too often |  |  |
 
 ## Stage 11: Phase 7 quirks, care reactions and demeanor (added Nov 26)
@@ -530,7 +530,7 @@ The Mahogany Bay is Arthur's first horse (Adler Ranch); the Flaxen Roan is sold 
 | --- | --- | --- | --- | --- | --- |
 | 12.82 | In camp, stand next to Cain and run DevTools trigger 63 (read only) | Panel | Shows a model code; if it isn't 0xC5C5D255 (`a_c_doghobo_01`), copy it into Notes so Cain can be kept off the dog list |  |  |
 
-## Stage 13: bond XP that lasts (added Nov 28)
+## Stage 13: bond XP that lasts (added Nov 28; done Nov 28, replaced by trust, see 13b)
 
 Phase 6's bond pace changes the bond XP the game gives, but in Stage 9 the game put the XP back within about three minutes. These two triggers check whether adding XP (instead of setting it) is kept. Use a test save. For each: stand by your horse, press the trigger, then do nothing to it for 5 minutes (no patting, brushing, feeding or hard riding). The log writes a line every 30 s ending in *kept*, *partly kept* or *gone*.
 
@@ -539,6 +539,17 @@ Phase 6's bond pace changes the bond XP the game gives, but in Stage 9 the game 
 | 13.1 | DevTools trigger 64 (*Bond XP +50, added*), then wait 5 minutes | Log | Every line says *kept* | | Copy the last line into Notes |
 | 13.2 | DevTools trigger 65 (*Bond XP +50, set*, the control), then wait 5 minutes | Log | Expected to end in *gone*, as in Stage 9 | | Copy the last line into Notes |
 | 13.3 | If 13.1 kept it: save, quit, reload | Overlay or trigger 32 | The bond XP is still the higher number | | |
+
+## Stage 13b: trust, the mod's own bond (added Nov 29)
+
+The original Stage 13 (does bond XP a script adds last?) ran on Nov 28: it doesn't survive a reload, so bond pace became **trust** (Build plan: Trust), which passed its first in-game checks the same day (Phase 6 report). These are the trust checks not yet run. Keep `LogLevel = Debug`.
+
+| # | Do this | Look at | Pass if | Result | Notes |
+| --- | --- | --- | --- | --- | --- |
+| 13.1b | Raise a permanent horse to trust 3 (trigger 42 twice; the overlay's Trust line says 3), save the game, quit, reload, mount | Overlay, bars | Trust is still 3 and the health and stamina reveal stays, whatever the game's own bond shows |  |  |
+| 13.2b | Break a wild horse the overlay shows as **Hard**, saddle it, pat and brush it | `log.txt` | Its *bond XP ... x* lines include the Hard pace (0.80 times its Bond affinity pace) |  |  |
+| 13.3b | Own two horses with trust. At a stable, swap from one to the other a few times, mounting each | `log.txt`, overlay | No *bond XP jumped ... set from outside* line on a swap, and each horse's Trust only moves by normal gains (the Nov 29 fix) |  |  |
+| 13.4b | Off your saddle horse: pat and brush it | `log.txt` | A *trust +* line for each, so care on foot counts |  |  |
 
 ## Stage 14: Phase 8 skills and long-use growth (added Nov 28)
 

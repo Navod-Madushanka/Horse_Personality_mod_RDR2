@@ -1,5 +1,5 @@
-<!-- Exported from the shared test cases doc (claude.ai artifact DbfpyLBvLjbuL9NkK8Zfyf) on Nov 28, 2026.
-     The doc is the working copy (Result dropdowns, notes); this file is the snapshot kept with the code. -->
+<!-- Exported from the shared test cases doc (claude.ai artifact DbfpyLBvLjbuL9NkK8Zfyf) on Nov 29, 2026.
+     The doc is the working copy (Result dropdowns, comments); this file is the snapshot kept with the code. -->
 
 # Horse Personalities: Test Cases Left To Do
 
@@ -59,7 +59,7 @@ The first behaviors driven by personality. Check each horse's traits on the over
 | 10.7 Hot-tempered horse fights pushing | Temper should punish riding it too hard | On a Temper +1 or higher horse: sprint 30+ s, spur when stamina is low, stop hard from a gallop | `log.txt` | Now and then it throws you, logged *pushed (...)*. An average horse only refuses, rarely |  |
 | 10.8 Kick from behind | Standing behind a bad-tempered horse should be risky | Away from town, stand right behind a Temper +1.5 horse for 3 s, step away, repeat | The horse | Within a few tries it kicks you |  |
 | 10.9 Hard and Unbreakable wild horses | Breaking difficulty is rolled per wild horse | Find a wild horse; the overlay shows Normal, Hard or Unbreakable. Try to break it | The horse, `log.txt` | Hard: throws you about 2 extra times, then breaks. Unbreakable: throws you every time (try 5) |  |
-| 10.10 Bond speed by affinity | Bond affinity should change how fast bond grows | Ride a horse with Bond affinity far from 0 for 10 minutes | `log.txt` | *bond XP ... scaled* lines. Note: Stage 13 checks whether the game keeps the change |  |
+| 10.10 Trust speed by affinity | Bond affinity should change how fast trust (the mod's bond) grows | Ride a horse with Bond affinity far from 0 for 10 minutes | `log.txt` | *bond XP +N xM -> trust +* lines: M above 1 for positive affinity, below 1 for negative. The overlay's Trust line grows at that pace; the game's own bond bar is untouched |  |
 | 10.11 Feels right overall | Behaviors must feel alive, not annoying | Ride your own horse 30 minutes as you normally play | You | It feels alive. Note anything that happened too often |  |
 
 ## Stage 11: quirks, care and demeanor (Phase 7)
@@ -346,15 +346,16 @@ The Mahogany Bay is Arthur's first horse (Adler Ranch); the Flaxen Roan is sold 
 | 12.93 Rachel's model | Rachel's game model is a guess | In the epilogue, ride Rachel with the overlay (F9) open | Overlay | The model reads `a_c_horse_john_endlesssummer` and she shows *Coat: The Loyal Veteran*. If not, copy the model into Notes |  |
 | 12.82 Cain's model | Cain must stay safe from Kickers | In camp, stand next to Cain and run trigger 63 (read only) | Panel | Shows a model code. If it isn't 0xC5C5D255, copy it into Notes |  |
 
-## Stage 13: bond XP that lasts
+## Stage 13: trust, the mod's own bond
 
-The game put back bond XP the mod changed within about 3 minutes (Stage 9). These tests check if adding XP instead of setting it is kept. Use a test save. After pressing the trigger, leave the horse alone for 5 minutes: no patting, brushing, feeding or hard riding.
+The old Stage 13 ran on Nov 28: bond XP a script adds doesn't survive a reload. So the mod now keeps its own bond, called **trust**, in `horses.json`; the game's bond stays vanilla. Trust passed its first in-game checks the same day. These are the trust checks still left. Keep `LogLevel = Debug`.
 
 | Test | Why test it | How to do it | Look at | Should happen | Result |
 | --- | --- | --- | --- | --- | --- |
-| 13.1 Added XP stays | If yes, bond speed per horse can work | Stand by your horse, run trigger 64, wait 5 minutes | `log.txt` (a line every 30 s) | Every line ends in *kept*. Copy the last line into Notes |  |
-| 13.2 Set XP (control) | Confirms the old way still fails | Same with trigger 65 | `log.txt` | Expected to end in *gone*. Copy the last line into Notes |  |
-| 13.3 Kept after reload | The change must survive saving | Only if 13.1 kept it: save, quit, reload | Overlay or trigger 32 | The bond XP is still the higher number |  |
+| 13.1 Trust 3 survives a reload | Only a trust 2 reload was tried so far | Raise a permanent horse to trust 3 (trigger 42 twice; the overlay's Trust line says 3). Save the game, quit, reload, mount | Overlay, stat bars | Trust is still 3 and the health and stamina reveal stays, whatever the game's own bond shows |  |
+| 13.2 Hard wild horse trusts slower | The Hard pace hasn't been seen in game yet | Break a wild horse the overlay shows as **Hard**, saddle it, then pat and brush it | `log.txt` | Its *bond XP ... x* lines include the Hard pace (0.80 times its Bond affinity pace) |  |
+| 13.3 Stable swap gives no fake trust | Checks the Nov 29 fix: the game can give one horse's ID to another | Own two horses with trust. At a stable, swap between them a few times, mounting each | `log.txt`, overlay | No *bond XP jumped ... set from outside* line on a swap; each horse's Trust only moves by normal gains |  |
+| 13.4 Care on foot counts | Pats and brushing happen off the horse | Off your saddle horse: pat it, then brush it | `log.txt` | A *trust +* line for each |  |
 
 ## Stage 14: skills and growth (Phase 8)
 
@@ -416,4 +417,4 @@ After each session, send these so failures can be fixed and numbers tuned:
 - [ ] `horses.json`
 - [ ] This doc with Results and comments filled in
 
-The values to leave as comments along the way: treat item codes (11.7, 12.21), the sigh sound (12.9), the climb speed (12.10), Rachel's and Cain's models (12.93, 12.82), which speech trigger worked (16.2, 16.3), the dirt ranks (16.4), and the bond XP lines (13.1, 13.2).
+The values to leave as comments along the way: treat item codes (11.7, 12.21), the sigh sound (12.9), the climb speed (12.10), Rachel's and Cain's models (12.93, 12.82), which speech trigger worked (16.2, 16.3), the dirt ranks (16.4), and the trust lines (13.1 to 13.4).

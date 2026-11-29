@@ -125,6 +125,7 @@ The rules:
   - Bond affinity: e^(*Bond affinity slope* x affinity), so +2 is about 1.5 times and -2 about 0.67 (Behavior tab);
   - from trust level 3 to 4, *Good bond 4 speed* or *Prized bond 4 speed* (Roller tab);
   - a wild horse that broke Hard: *Hard bond speed* (Behavior tab).
+- **One horse's XP is never compared with another's.** The game can hand a horse's handle to another horse after the first despawns (a stable swap), so the mod keeps the last bond XP with the horse it belongs to; a different horse on the same handle starts from its own value (fixed Nov 29, 2026; before, the difference could count as a gain).
 - **A drop is never counted.** When the game puts its saved value back (after a load, or a reset like the one in Stage 9), the mod takes the new value as its starting point. The mod saves trust itself, so trust survives every reload.
 - **A jump of more than 100 XP in one read** (the largest natural gain seen in game is +35) comes from outside (a trainer, DevTools trigger 42, another mod). It is added to trust as it is, not scaled, so a trainer that maxes the bond maxes trust too.
 - **Where trust starts:** when a horse becomes permanent, at its bond XP at that moment. Horses the player already owns keep the bond they have, and a newly broken wild horse starts near 0. Temporary personalities have no trust.

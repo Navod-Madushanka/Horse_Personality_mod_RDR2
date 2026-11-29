@@ -397,6 +397,25 @@ namespace HorsePersonalities.Tests
         }
 
         [Fact]
+        public void AHandleTheGameGivesAnotherHorseStartsFresh()
+        {
+            // A stable swap: horse A (900 XP) despawns and horse B (1100 XP, trust 1500 already kept) gets its handle.
+            var tracker = new TrustTracker(new BondPace(T, Catalog.Roller));
+            var a = Kept(Horse(q: HorseQuality.Bad));
+            var b = Kept(Horse(q: HorseQuality.Bad));
+            a.Trust = 900;
+            b.Trust = 1500;
+            tracker.Update(5, a, 900, Scale);
+            Assert.Equal(TrustUpdateKind.None, tracker.Update(5, b, 1100, Scale).Kind); // no fake +200 from A's value
+            Assert.Equal(1500, b.Trust.Value, 9);
+            Assert.Equal(TrustUpdateKind.None, tracker.Update(5, a, 900, Scale).Kind);  // back to A: fresh again
+            Assert.Equal(900, a.Trust.Value, 9);
+            TrustUpdate u = tracker.Update(5, a, 910, Scale);
+            Assert.Equal(TrustUpdateKind.Gained, u.Kind);
+            Assert.Equal(910, a.Trust.Value, 9);
+        }
+
+        [Fact]
         public void AnOutsideJumpCountsAsItIs()
         {
             var tracker = new TrustTracker(new BondPace(T, Catalog.Roller));

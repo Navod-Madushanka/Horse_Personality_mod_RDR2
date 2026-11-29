@@ -84,7 +84,9 @@ namespace HorsePersonalities.Core.Behavior
         public const double SaveEveryPoints = 50;
 
         private readonly BondPace _pace;
-        private readonly Dictionary<int, int> _seen = new Dictionary<int, int>();
+        // Keyed by handle, but the game can give a handle to another horse after the first despawns (a stable swap), so
+        // the record the points belong to is kept with them: a different horse starts from its own value.
+        private readonly Dictionary<int, (HorseRecord Record, int Points)> _seen = new Dictionary<int, (HorseRecord, int)>();
         private readonly Dictionary<int, double> _unsaved = new Dictionary<int, double>();
 
         public TrustTracker(BondPace pace) { _pace = pace ?? throw new ArgumentNullException(nameof(pace)); }
@@ -99,19 +101,21 @@ namespace HorsePersonalities.Core.Behavior
             {
                 // A horse saved before trust, or one that just became permanent: it keeps the bond it has.
                 record.Trust = Math.Max(0, bondPoints);
-                _seen[horse] = bondPoints;
+                _seen[horse] = (record, bondPoints);
+                _unsaved.Remove(horse);
                 u.Kind = TrustUpdateKind.Started;
                 u.Level = u.LevelBefore = needed != null ? TrustLevels.Level(record.Trust.Value, needed) : 0;
                 u.Save = true;
                 return u;
             }
-            if (!_seen.TryGetValue(horse, out int before))
+            if (!_seen.TryGetValue(horse, out var seen) || !ReferenceEquals(seen.Record, record))
             {
-                _seen[horse] = bondPoints;
+                _seen[horse] = (record, bondPoints);
+                _unsaved.Remove(horse);
                 return u;
             }
-            _seen[horse] = bondPoints;
-            int change = bondPoints - before;
+            _seen[horse] = (record, bondPoints);
+            int change = bondPoints - seen.Points;
             if (change == 0) return u;
             u.BondChange = change;
             double trust = record.Trust.Value;

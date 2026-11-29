@@ -8,6 +8,7 @@
 - Trust starts at the horse's bond XP the first time the mod reads it, so existing horses keep their bond. No schema change.
 - The stat reveal, spook weighting, care reactions, signatures, long-use growth and admired horses follow the trust level. Temporary personalities use the game's bond level.
 - The overlay shows a Trust line. The saddle horse's bond is read as well as the ridden horse's, so pats on foot count.
+- Fixed (Nov 29): when the game gave a despawned horse's handle to another horse (a stable swap), the difference between their bond XP could be added to the new horse's trust. Each horse now starts from its own value.
 
 ### Phase 8b: admired horses (built Nov 28, 2026; needs the game)
 - People now compliment any horse at bond 4 that is clean and fit (both cores at 70 or more), not just the breeds the game already praises. A person within 8 m glances at the horse and says the game's own *NICE_HORSE* line (the gang in camp: *PLAYER_HORSE_IN_GOOD_CONDITION*) while you ride slowly or stand beside it. At most one compliment every 3 minutes, and each person once in 10 minutes; held in missions.
