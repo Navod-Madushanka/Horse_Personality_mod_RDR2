@@ -212,5 +212,34 @@ namespace HorsePersonalities.Tests
             var r = Care(0.2).React(Horse(1.5, 0), DemeanorTraits.None, CareKind.Brush, 2, 0);
             Assert.Contains("Grumpy Brush, bond 2: roll 0.200 vs", r.Cause);
         }
+
+        // ---- Trust level-up reaction (Build plan: Trust, Nov 29, 2026) ----
+
+        [Theory]
+        [InlineData(0.0, 1.5, 2, BehaviorAction.Content, BehaviorAction.None, "Affectionate")]
+        [InlineData(0.0, 1.5, 4, BehaviorAction.Content, BehaviorAction.Call, "Affectionate")]
+        [InlineData(0.0, 0.0, 3, BehaviorAction.Content, BehaviorAction.None, "Neutral")]
+        [InlineData(0.0, -1.5, 4, BehaviorAction.None, BehaviorAction.None, "Aloof")]
+        [InlineData(1.5, 0.0, 2, BehaviorAction.Snort, BehaviorAction.None, "Grumpy")]
+        [InlineData(1.5, 0.0, 4, BehaviorAction.Snort, BehaviorAction.Content, "Grumpy")]
+        public void TrustLevelUpReactsInCharacter(double temper, double bond, int level, BehaviorAction first, BehaviorAction second, string style)
+        {
+            var care = new CareReactor(T, () => 0.99); // no roll: it always plays, even where a care reaction wouldn't
+            var (a, b, cause) = care.TrustLevelUp(Horse(temper, bond), null, level);
+            Assert.Equal(first, a);
+            Assert.Equal(second, b);
+            Assert.Contains(style, cause);
+            Assert.Contains($"trust {level}", cause);
+        }
+
+        [Fact]
+        public void AStoicHorseOnlyLooks()
+        {
+            var stoic = new Personality("Missouri Fox Trotter", HorseOrigin.Stable, 1, HorseQuality.Good, new Traits(0, 0, 0, 2), new Quirk[0],
+                new NaturalStats(0, 0, 0, 0), BreakingDifficulty.Normal, false, "test", new[] { Signature.Stoic });
+            var (a, b, cause) = new CareReactor(T, () => 0).TrustLevelUp(stoic, null, 4);
+            Assert.Equal((BehaviorAction.None, BehaviorAction.None), (a, b));
+            Assert.Contains("Stoic", cause);
+        }
     }
 }

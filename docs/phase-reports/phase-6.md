@@ -129,5 +129,6 @@ Notes:
 - A trigger 42 jump of +92 (from 258 to 350) was under the 100 limit, so it was scaled like a natural gain (x0.55). Only DevTools and trainer jumps of 36 to 100 XP are affected; natural gains seen are at most +35. Left at 100.
 - Not yet seen: a reload after trust 3 (the trust 2 reload passed), and a Hard wild horse's x0.8.
 - **Fixed Nov 29, 2026 (code review):** the last bond XP seen was kept by handle only. When the game gives a despawned horse's handle to another horse (a stable swap), the difference between the two horses' XP counted as a gain, unscaled if over 100. It is now kept with the horse's record, and a different horse starts fresh. New unit test; 576 pass. Home test 13.3 checks it in game.
+- **Trust level-up reaction (Nov 29, 2026, Navod):** players never see trust, so a horse that reaches trust 2, 3 or 4 turns to look at you and reacts in its care style (affectionate and neutral: a nicker, a call too at trust 4; grumpy: a snort, a nicker too at trust 4; aloof or Stoic: only the look). Plays once per level when you ride it or are within 10 m, waits up to 30 minutes, held in missions. `CareReactor.TrustLevelUp`; 7 new unit tests (583 pass). Home test 13.5 and 13.6.
 - Gains under 50 points since the last write are lost if the game closes (the hook never says when it exits); at most about 2 minutes of riding.
 

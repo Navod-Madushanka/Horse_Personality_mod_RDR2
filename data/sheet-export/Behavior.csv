@@ -175,3 +175,5 @@ Admire range,8,Admired horses: people within this range (m) of the horse may com
 Admire rate,2,Admired horses: compliments per minute while someone is in range (after the cooldown).
 Admire cooldown,180,Admired horses: shortest gap (s) between two compliments.
 Admire same person minutes,10,Admired horses: one person compliments the horse at most once in this many minutes.
+Trust reaction range,10,"Trust level-up: you within this range (m) of the horse, or riding it, to see its reaction."
+Trust reaction wait minutes,30,Trust level-up: how long a reaction waits for you to come back before it is dropped (trust still rose).

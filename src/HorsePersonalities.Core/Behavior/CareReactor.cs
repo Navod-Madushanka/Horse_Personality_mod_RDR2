@@ -115,5 +115,25 @@ namespace HorsePersonalities.Core.Behavior
                     return (BehaviorAction.Agitate, kind == CareKind.Brush || kind == CareKind.Calm ? BehaviorAction.Snort : BehaviorAction.None, why);
             }
         }
+
+        /// <summary>
+        /// Build plan, Trust level-up reaction (Navod, Nov 29, 2026): what a horse does, after turning to look at you, when it
+        /// reaches trust <paramref name="level"/> (2-4). Always plays (no roll): it happens once per level.
+        /// </summary>
+        public (BehaviorAction First, BehaviorAction Second, string Cause) TrustLevelUp(Personality p, DemeanorTraits demeanor, int level)
+        {
+            bool full = level >= 4;
+            if (p.Has(Signature.Stoic)) return (BehaviorAction.None, BehaviorAction.None, $"trust {level}, Stoic: a long look, nothing more");
+            ReactionStyle style = Style(p, demeanor);
+            switch (style)
+            {
+                case ReactionStyle.Aloof:
+                    return (BehaviorAction.None, BehaviorAction.None, $"trust {level}, Aloof: a long look, warming up despite itself");
+                case ReactionStyle.Grumpy:
+                    return (BehaviorAction.Snort, full ? BehaviorAction.Content : BehaviorAction.None, $"trust {level}, Grumpy: a gruff snort{(full ? ", then a nicker" : "")}");
+                default:
+                    return (BehaviorAction.Content, full ? BehaviorAction.Call : BehaviorAction.None, $"trust {level}, {style}: a contented nicker{(full ? " and a call" : "")}");
+            }
+        }
     }
 }

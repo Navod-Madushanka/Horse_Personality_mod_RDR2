@@ -8,6 +8,7 @@
 - Trust starts at the horse's bond XP the first time the mod reads it, so existing horses keep their bond. No schema change.
 - The stat reveal, spook weighting, care reactions, signatures, long-use growth and admired horses follow the trust level. Temporary personalities use the game's bond level.
 - The overlay shows a Trust line. The saddle horse's bond is read as well as the ridden horse's, so pats on foot count.
+- **Trust level-up reaction (Nov 29):** when a horse reaches trust 2, 3 or 4 it turns to look at you and reacts in character: a contented nicker (affectionate and neutral horses, plus a call at trust 4), a snort (grumpy, plus a nicker at trust 4), or only a long look (aloof and Stoic). It waits up to 30 minutes for you to ride it or come within 10 m, and is held in missions. Two new Behavior tab rows (*Trust reaction range*, *Trust reaction wait minutes*). Home test 13.5 and 13.6.
 - Fixed (Nov 29): when the game gave a despawned horse's handle to another horse (a stable swap), the difference between their bond XP could be added to the new horse's trust. Each horse now starts from its own value.
 
 ### Phase 8b: admired horses (built Nov 28, 2026; needs the game)

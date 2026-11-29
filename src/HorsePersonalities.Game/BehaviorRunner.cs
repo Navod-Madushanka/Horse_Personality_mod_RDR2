@@ -51,6 +51,8 @@ namespace HorsePersonalities.Game
         private const string AdmireSpeechParams = "speech_params_force_normal"; // guess until trigger 67 passes
         private readonly Dictionary<int, BreakingDirector> _breaking = new Dictionary<int, BreakingDirector>();
         private readonly TrustTracker _trust;
+        // Trust level-ups waiting for you to be with the horse (Build plan: Trust level-up reaction).
+        private readonly Dictionary<int, (HorseRecord Record, int Level, double Until)> _trustPending = new Dictionary<int, (HorseRecord, int, double)>();
         private readonly Dictionary<uint, int[]> _trustScale = new Dictionary<uint, int[]>();
         private readonly Dictionary<int, double> _stillSeconds = new Dictionary<int, double>();
         private readonly Dictionary<int, double> _lastSpook = new Dictionary<int, double>();
@@ -352,6 +354,7 @@ namespace HorsePersonalities.Game
             _stillSeconds[horse] = still;
             bool walkedAway = !mounted && _lastPlayerDistance >= 0 && _lastPlayerDistance < _t.ShadowTriggerDistance && playerDistance >= _t.ShadowTriggerDistance;
             _lastPlayerDistance = mounted || far ? -1 : playerDistance;
+            if (!far) TrustReaction(horse, player, record, d, mounted, playerDistance, nowSeconds);
             if (far)
             {
                 if (p.Has(Signature.GuardDog) && _scan.Due(nowSeconds)) _lastScan = Scan(horse, player, p, nowSeconds, d.Breed);
@@ -592,6 +595,29 @@ namespace HorsePersonalities.Game
                 bool said = _game.Say(admirer, line, AdmireSpeechParams, player);
                 _log.Info(Log, $"{record.Id}: complimented by person {admirer} ({line}{(said ? "" : ", the game said no")}).");
             });
+        }
+
+        /// <summary>
+        /// Build plan, Trust level-up reaction: once a horse reaches a new trust level, it turns to look at you and reacts in
+        /// character the next time you ride it or stand within range (behaviors not held), or the reaction is dropped.
+        /// </summary>
+        private void TrustReaction(int horse, int player, HorseRecord record, HorseDescription d, bool mounted, double playerDistance, double now)
+        {
+            if (!_trustPending.TryGetValue(horse, out var pending)) return;
+            if (!ReferenceEquals(pending.Record, record)) { _trustPending.Remove(horse); return; }
+            if (now > pending.Until)
+            {
+                _trustPending.Remove(horse);
+                _log.Debug(Log, $"{record.Id}: trust {pending.Level} reaction dropped (you weren't with the horse within {_t.TrustReactionWaitMinutes:0} min).");
+                return;
+            }
+            if (!mounted && playerDistance > _t.TrustReactionRange) return;
+            _trustPending.Remove(horse);
+            var (first, second, cause) = _care.TrustLevelUp(record.Personality, DemeanorOf(record.Personality, d), pending.Level);
+            Play(horse, BehaviorAction.LookAt, player);
+            if (first != BehaviorAction.None) Schedule(0.5, "trust reaction", () => Play(horse, first, player));
+            if (second != BehaviorAction.None) Schedule(1.8, "trust reaction", () => Play(horse, second, player));
+            _log.Info(Log, $"{record.Id}: trust level-up reaction ({cause}).");
         }
 
         private double TurnClock(int horse, bool watching, double now)
@@ -930,6 +956,9 @@ namespace HorsePersonalities.Game
             if (u.Level != u.LevelBefore && u.Kind != TrustUpdateKind.Started)
                 _log.Info(Log, $"{record.Id}: trust level {u.LevelBefore} -> {u.Level} ({record.Trust:0} points; the game's bond is {bond.Rank}).");
             if (u.Save) _registry.TrustChanged(record);
+            // A rise to a new level (not trust starting, not the game restoring its value) earns a reaction, once.
+            if (u.Level > u.LevelBefore && u.LevelBefore > 0 && (u.Kind == TrustUpdateKind.Gained || u.Kind == TrustUpdateKind.FromOutside))
+                _trustPending[horse] = (record, u.Level, _game.GameTimeMs / 1000.0 + _t.TrustReactionWaitMinutes * 60);
         }
     }
 

@@ -239,7 +239,9 @@
     "admireRange": 8,
     "admireRate": 2,
     "admireCooldown": 180,
-    "admireSamePersonMinutes": 10
+    "admireSamePersonMinutes": 10,
+    "trustReactionRange": 10,
+    "trustReactionWaitMinutes": 30
   },
   "skills": {
     "gunfightStep": 0.08,

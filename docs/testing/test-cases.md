@@ -356,6 +356,8 @@ The old Stage 13 ran on Nov 28: bond XP a script adds doesn't survive a reload. 
 | 13.2 Hard wild horse trusts slower | The Hard pace hasn't been seen in game yet | Break a wild horse the overlay shows as **Hard**, saddle it, then pat and brush it | `log.txt` | Its *bond XP ... x* lines include the Hard pace (0.80 times its Bond affinity pace) |  |
 | 13.3 Stable swap gives no fake trust | Checks the Nov 29 fix: the game can give one horse's ID to another | Own two horses with trust. At a stable, swap between them a few times, mounting each | `log.txt`, overlay | No *bond XP jumped ... set from outside* line on a swap; each horse's Trust only moves by normal gains |  |
 | 13.4 Care on foot counts | Pats and brushing happen off the horse | Off your saddle horse: pat it, then brush it | `log.txt` | A *trust +* line for each |  |
+| 13.5 Trust level-up reaction | Players never see trust, so the horse shows the moment it rises | Stand by a permanent horse and run trigger 42 to raise trust one level. Try a **Gentle**, an **Aloof** and a **Grumpy** preset, and once up to trust 4 | The horse, `log.txt` | It turns to look at you. Gentle: a nicker (and a call at trust 4). Aloof: only the look. Grumpy: a snort (and a nicker at trust 4). The log says *trust level-up reaction* |  |
+| 13.6 Reaction waits for you | A level-up while you're away still plays when you come back | Raise trust (trigger 42), walk 20 m away at once, wait a minute, walk back | The horse, `log.txt` | The reaction plays once you're within 10 m, not while you're away |  |
 
 ## Stage 14: skills and growth (Phase 8)
 

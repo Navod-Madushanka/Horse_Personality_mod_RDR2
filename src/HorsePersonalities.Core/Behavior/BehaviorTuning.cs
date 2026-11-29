@@ -194,6 +194,8 @@ namespace HorsePersonalities.Core.Behavior
         public double AdmireRate => _v["admireRate"];
         public double AdmireCooldown => _v["admireCooldown"];
         public double AdmireSamePersonMinutes => _v["admireSamePersonMinutes"];
+        public double TrustReactionRange => _v["trustReactionRange"];
+        public double TrustReactionWaitMinutes => _v["trustReactionWaitMinutes"];
 
         public static readonly IReadOnlyList<(string Key, string Label, double Min, double Max, bool Whole)> Fields = new[]
         {
@@ -373,6 +375,8 @@ namespace HorsePersonalities.Core.Behavior
             ("admireRate", "Admire rate", 0.0, 60.0, false),
             ("admireCooldown", "Admire cooldown", 0.0, 3600.0, false),
             ("admireSamePersonMinutes", "Admire same person minutes", 0.0, 1440.0, false),
+            ("trustReactionRange", "Trust reaction range", 1.0, 100.0, false),
+            ("trustReactionWaitMinutes", "Trust reaction wait minutes", 0.0, 1440.0, false),
         };
 
         /// <summary>Every value at its Behavior tab default, with overrides; for tests.</summary>

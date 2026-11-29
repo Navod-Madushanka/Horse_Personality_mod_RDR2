@@ -140,6 +140,12 @@ The rules:
   Wherever this plan or the sheet says "bond level" for a mod feature, it means the trust level. The sheet's setting names keep the word "bond".
 - **The trade-off:** a prized horse's slower climb no longer slows the game's own bond 4. The cost shows in the mod's features instead: its stats reveal later, and growth and compliments come later.
 - `RestoreVanillaStats` and uninstalling need nothing extra: trust lives only in `horses.json`.
+- **Trust level-up reaction** (Navod, Nov 29, 2026). Players never see trust, so the moment it rises is shown by the horse: when a horse reaches trust 2, 3 or 4 it turns to look at you and reacts in its own character, using the care reaction styles (Phase 7):
+  - affectionate: a contented nicker; at trust 4 a call as well;
+  - neutral: a contented nicker; at trust 4 a call as well;
+  - aloof (or a coat with Stoic): only the look, a long one; it's warming up despite itself;
+  - grumpy: a gruff snort, then the look; at trust 4 a contented nicker after.
+  It plays once per level, as soon as you're riding it or within *Trust reaction range* (10 m) of it and behaviors aren't held (missions, cutscenes). A level-up while you're away waits up to *Trust reaction wait minutes* (30), then is dropped (trust still rose). A start of trust or the game restoring its value never plays it. The log names the level and the style.
 
 ### Skills and learning speed
 

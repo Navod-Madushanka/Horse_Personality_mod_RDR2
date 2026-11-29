@@ -550,6 +550,8 @@ The original Stage 13 (does bond XP a script adds last?) ran on Nov 28: it doesn
 | 13.2b | Break a wild horse the overlay shows as **Hard**, saddle it, pat and brush it | `log.txt` | Its *bond XP ... x* lines include the Hard pace (0.80 times its Bond affinity pace) |  |  |
 | 13.3b | Own two horses with trust. At a stable, swap from one to the other a few times, mounting each | `log.txt`, overlay | No *bond XP jumped ... set from outside* line on a swap, and each horse's Trust only moves by normal gains (the Nov 29 fix) |  |  |
 | 13.4b | Off your saddle horse: pat and brush it | `log.txt` | A *trust +* line for each, so care on foot counts |  |  |
+| 13.5b | Stand by a permanent horse, trigger 42 to raise trust one level. Try the **Gentle**, **Aloof** and **Grumpy** presets, and once up to trust 4 | Horse, `log.txt` | It turns to look at you. Gentle: a nicker (a call too at trust 4). Aloof: only the look. Grumpy: a snort (a nicker too at trust 4). Log: *trust level-up reaction* |  |  |
+| 13.6b | Trigger 42, walk 20 m away at once, wait a minute, walk back | Horse, `log.txt` | The reaction plays once you're within 10 m, not while you're away |  |  |
 
 ## Stage 14: Phase 8 skills and long-use growth (added Nov 28)
 
