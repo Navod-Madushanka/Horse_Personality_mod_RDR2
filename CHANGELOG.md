@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Faster testing: habit packs (Nov 30, 2026)
+- Ten new test presets, *Pack: Town*, *Trail*, *Tough*, *Slowpoke*, *Standing*, *Left alone*, *Scaredy*, *Runner*, *Care A* and *Care B*, give any horse a group of coat habits. All 66 habits are covered, each in one pack, so they can be tested on one horse with F11 instead of finding every coat. Presets take an optional `signatures` list.
+- New fast test route doc: 8 sessions grouped by place, about 2 reloads in all.
+
 ### Trust test key and cap (Nov 29, 2026)
 - Test mode: `TestTrustKey` (default F12) moves the horse you ride or stand by to its next trust level (1, 2, 3, 4, then 1). Going up plays the level-up reaction, so one horse can test every preset's reaction.
 - Trust stops at the level 4 value for the horse's model. Trigger 42 had pushed one horse to 19,753; such values are cut back on the next gain.

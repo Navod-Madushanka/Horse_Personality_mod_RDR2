@@ -23,11 +23,18 @@ namespace HorsePersonalities.Core.Testing
         /// <summary>Phase 7b: a horse with a coat design gets exactly that design (traits, signature quirks, signatures), no dice.</summary>
         public bool CoatDesign { get; }
 
+        /// <summary>
+        /// Coat habits this preset gives any horse (Nov 30, 2026: "habit packs"), so every signature can be tested on one horse
+        /// instead of finding each coat. The coat-to-habit mapping itself is data, covered by the unit tests.
+        /// </summary>
+        public IReadOnlyList<Signature> Signatures { get; }
+
         internal TestPreset(string name, string purpose, HorseQuality quality, bool prized, Traits traits, IReadOnlyList<Quirk> quirks,
-            NaturalStats stats, BreakingDifficulty breaking, HorseOrigin? origin, bool coatDesign = false)
+            NaturalStats stats, BreakingDifficulty breaking, HorseOrigin? origin, bool coatDesign = false, IReadOnlyList<Signature> signatures = null)
         {
             Name = name; Purpose = purpose; _quality = quality; _prized = prized; _traits = traits; _quirks = quirks;
             _stats = stats; _breaking = breaking; _origin = origin; CoatDesign = coatDesign;
+            Signatures = signatures ?? Array.Empty<Signature>();
         }
 
         /// <summary>
@@ -42,7 +49,9 @@ namespace HorsePersonalities.Core.Testing
                 return new Personality(d.Breed, d.Origin, seed, d.Quality, new Traits(coat.Leans.Courage, coat.Leans.Nerves, coat.Leans.Temper, coat.Leans.BondAffinity),
                     d.Quirks, _stats, _breaking, d.Prized, d.Archetype, d.Signatures);
             }
-            return new Personality(breed.Name, _origin ?? origin, seed, _quality, _traits, _quirks, _stats, _breaking, _prized);
+            return Signatures.Count == 0
+                ? new Personality(breed.Name, _origin ?? origin, seed, _quality, _traits, _quirks, _stats, _breaking, _prized)
+                : new Personality(breed.Name, _origin ?? origin, seed, _quality, _traits, _quirks, _stats, _breaking, _prized, Name, Signatures);
         }
     }
 
@@ -111,9 +120,13 @@ namespace HorsePersonalities.Core.Testing
                     }
                     if (!Enum.TryParse(p.GetString("quality", "Good"), true, out HorseQuality quality)) throw new JsonException("quality must be Good or Bad.");
                     if (!Enum.TryParse(p.GetString("breaking", "Normal"), true, out BreakingDifficulty breaking)) throw new JsonException("breaking must be Normal, Hard or Unbreakable.");
+                    var signatures = new List<Signature>();
+                    foreach (JsonValue g in p["signatures"].Kind == JsonKind.Array ? p["signatures"].Items : Array.Empty<JsonValue>())
+                        if (g.Kind == JsonKind.String && SignatureNames.TryParse(g.AsString(), out Signature sig)) signatures.Add(sig);
+                        else throw new JsonException($"unknown signature {g}.");
                     presets.Add(new TestPreset(name, p.GetString("purpose", ""), quality, p.GetBool("prized", false),
                         new Traits(T("courage"), T("nerves"), T("temper"), T("bondAffinity")), quirks, stats, breaking, origin,
-                        p.GetBool("coatDesign", false)));
+                        p.GetBool("coatDesign", false), signatures));
                 }
                 catch (JsonException ex) { problems.Add($"Preset {name}: {ex.Message}"); }
             }

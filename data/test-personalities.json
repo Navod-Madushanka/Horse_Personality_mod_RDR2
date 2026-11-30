@@ -292,6 +292,292 @@
         "stamina": 0
       },
       "breaking": "Normal"
+    },
+    {
+      "name": "Pack: Town",
+      "purpose": "Habit pack for a ride through town: disdain, city lover, bumpkin, dawdler, crowd shy, stranger danger, guard dog, deadpan.",
+      "quality": "Good",
+      "prized": false,
+      "traits": {
+        "courage": 0,
+        "nerves": 0,
+        "temper": 0,
+        "bondAffinity": 0
+      },
+      "quirks": [],
+      "naturalStats": {
+        "speed": 0,
+        "acceleration": 0,
+        "health": 0,
+        "stamina": 0
+      },
+      "breaking": "Normal",
+      "signatures": [
+        "TownDisdain",
+        "CityLover",
+        "CountryBumpkin",
+        "TownDawdler",
+        "CrowdShy",
+        "StrangerDanger",
+        "GuardDog",
+        "Deadpan"
+      ]
+    },
+    {
+      "name": "Pack: Trail",
+      "purpose": "Habit pack for riding a trail: trail snob, moody refusal, clumsy, snack magnet, scatterbrain, no brakes, winded, spur snob, turn grumble, strict, roadside grazer.",
+      "quality": "Good",
+      "prized": false,
+      "traits": {
+        "courage": 0,
+        "nerves": 0,
+        "temper": 0,
+        "bondAffinity": 0
+      },
+      "quirks": [],
+      "naturalStats": {
+        "speed": 0,
+        "acceleration": 0,
+        "health": 0,
+        "stamina": 0
+      },
+      "breaking": "Normal",
+      "signatures": [
+        "TrailSnob",
+        "MoodyRefusal",
+        "Clumsy",
+        "SnackMagnet",
+        "Scatterbrain",
+        "NoBrakes",
+        "Winded",
+        "SpurSnob",
+        "TurnGrumble",
+        "Strict",
+        "RoadsideGrazer"
+      ]
+    },
+    {
+      "name": "Pack: Tough",
+      "purpose": "Habit pack for other horses, riders and fights (Courage +2): showboat, racer, must lead, spoiled, short king, snob, jealous, war horse, wolf brawler.",
+      "quality": "Good",
+      "prized": false,
+      "traits": {
+        "courage": 2,
+        "nerves": 0,
+        "temper": 0,
+        "bondAffinity": 0
+      },
+      "quirks": [],
+      "naturalStats": {
+        "speed": 0,
+        "acceleration": 0,
+        "health": 0,
+        "stamina": 0
+      },
+      "breaking": "Normal",
+      "signatures": [
+        "Showboat",
+        "Racer",
+        "MustLead",
+        "Spoiled",
+        "ShortKing",
+        "Snob",
+        "Jealous",
+        "WarHorse",
+        "WolfBrawler"
+      ]
+    },
+    {
+      "name": "Pack: Slowpoke",
+      "purpose": "Habit pack for hills and water: lazy pace, unhurried, hill crawler, hill sigh, balker, water sigh, downhill snob, cliff nerves, bribable.",
+      "quality": "Good",
+      "prized": false,
+      "traits": {
+        "courage": 0,
+        "nerves": 0,
+        "temper": 0,
+        "bondAffinity": 0
+      },
+      "quirks": [],
+      "naturalStats": {
+        "speed": 0,
+        "acceleration": 0,
+        "health": 0,
+        "stamina": 0
+      },
+      "breaking": "Normal",
+      "signatures": [
+        "LazyPace",
+        "Unhurried",
+        "HillCrawler",
+        "HillSigh",
+        "Balker",
+        "WaterSigh",
+        "DownhillSnob",
+        "CliffNerves",
+        "Bribable"
+      ]
+    },
+    {
+      "name": "Pack: Standing",
+      "purpose": "Habit pack for standing still with it: restless, bored buck, dramatic rear, apple beggar, night stare, night owl, saddle hater, selective hearing, prankster.",
+      "quality": "Good",
+      "prized": false,
+      "traits": {
+        "courage": 0,
+        "nerves": 0,
+        "temper": 0,
+        "bondAffinity": 0
+      },
+      "quirks": [],
+      "naturalStats": {
+        "speed": 0,
+        "acceleration": 0,
+        "health": 0,
+        "stamina": 0
+      },
+      "breaking": "Normal",
+      "signatures": [
+        "Restless",
+        "BoredBuck",
+        "DramaticRear",
+        "AppleBeggar",
+        "NightStare",
+        "NightOwl",
+        "SaddleHater",
+        "SelectiveHearing",
+        "Prankster"
+      ]
+    },
+    {
+      "name": "Pack: Left alone",
+      "purpose": "Habit pack for walking away from it: escape artist, wanderlust, separation anxiety, camp creeper, curious, bounty stomper, soul stare, silent stealth.",
+      "quality": "Good",
+      "prized": false,
+      "traits": {
+        "courage": 0,
+        "nerves": 0,
+        "temper": 0,
+        "bondAffinity": 0
+      },
+      "quirks": [],
+      "naturalStats": {
+        "speed": 0,
+        "acceleration": 0,
+        "health": 0,
+        "stamina": 0
+      },
+      "breaking": "Normal",
+      "signatures": [
+        "EscapeArtist",
+        "Wanderlust",
+        "SeparationAnxiety",
+        "CampCreeper",
+        "Curious",
+        "BountyStomper",
+        "SoulStare",
+        "SilentStealth"
+      ]
+    },
+    {
+      "name": "Pack: Scaredy",
+      "purpose": "Habit pack (Courage -2): snake drama, freeze.",
+      "quality": "Good",
+      "prized": false,
+      "traits": {
+        "courage": -2,
+        "nerves": 0,
+        "temper": 0,
+        "bondAffinity": 0
+      },
+      "quirks": [],
+      "naturalStats": {
+        "speed": 0,
+        "acceleration": 0,
+        "health": 0,
+        "stamina": 0
+      },
+      "breaking": "Normal",
+      "signatures": [
+        "SnakeDrama",
+        "Freeze"
+      ]
+    },
+    {
+      "name": "Pack: Runner",
+      "purpose": "Habit pack (Courage -2): bail out, sixth sense, needs soothing.",
+      "quality": "Good",
+      "prized": false,
+      "traits": {
+        "courage": -2,
+        "nerves": 0,
+        "temper": 0,
+        "bondAffinity": 0
+      },
+      "quirks": [],
+      "naturalStats": {
+        "speed": 0,
+        "acceleration": 0,
+        "health": 0,
+        "stamina": 0
+      },
+      "breaking": "Normal",
+      "signatures": [
+        "BailOut",
+        "SixthSense",
+        "NeedsSoothing"
+      ]
+    },
+    {
+      "name": "Pack: Care A",
+      "purpose": "Habit pack for care: vain, stoic, grudge, treat tantrum, mud tantrum.",
+      "quality": "Good",
+      "prized": false,
+      "traits": {
+        "courage": 0,
+        "nerves": 0,
+        "temper": 0,
+        "bondAffinity": 0
+      },
+      "quirks": [],
+      "naturalStats": {
+        "speed": 0,
+        "acceleration": 0,
+        "health": 0,
+        "stamina": 0
+      },
+      "breaking": "Normal",
+      "signatures": [
+        "Vain",
+        "Stoic",
+        "Grudge",
+        "TreatTantrum",
+        "MudTantrum"
+      ]
+    },
+    {
+      "name": "Pack: Care B",
+      "purpose": "Habit pack for brushing: hates brushing, brush excitement.",
+      "quality": "Good",
+      "prized": false,
+      "traits": {
+        "courage": 0,
+        "nerves": 0,
+        "temper": 0,
+        "bondAffinity": 0
+      },
+      "quirks": [],
+      "naturalStats": {
+        "speed": 0,
+        "acceleration": 0,
+        "health": 0,
+        "stamina": 0
+      },
+      "breaking": "Normal",
+      "signatures": [
+        "HatesBrushing",
+        "BrushExcitement"
+      ]
     }
   ],
   "assign": {

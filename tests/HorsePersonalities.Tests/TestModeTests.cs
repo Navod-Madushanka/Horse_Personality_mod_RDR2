@@ -20,6 +20,29 @@ namespace HorsePersonalities.Tests
         private static Breed B(string n) { Catalog.TryGetBreed(n, out Breed b); return b; }
 
         [Fact]
+        public void HabitPacksCoverEverySignatureOnAnyHorse()
+        {
+            // Nov 30, 2026: one horse + F11 tests every coat habit; each habit is in exactly one pack.
+            var packs = Shipped.Presets.Where(p => p.Name.StartsWith("Pack: ")).ToList();
+            Assert.Equal(10, packs.Count);
+            var all = packs.SelectMany(p => p.Signatures).ToList();
+            foreach (Signature s in Enum.GetValues(typeof(Signature))) Assert.Single(all, x => x == s);
+            Personality town = Shipped.Find("Pack: Town").For(B("Shire"), HorseOrigin.Stable, 1);   // any breed, no coat needed
+            Assert.True(town.Has(Signature.TownDisdain));
+            Assert.Equal("Pack: Town", town.Archetype);
+            Assert.Equal(-2, Shipped.Find("Pack: Runner").For(B("Shire"), HorseOrigin.Stable, 1).Traits.Courage);
+            Assert.Empty(Shipped.Find("Average").For(B("Shire"), HorseOrigin.Stable, 1).Signatures);
+        }
+
+        [Fact]
+        public void AnUnknownHabitInAPresetIsRejected()
+        {
+            string json = TestData.Read("data", "test-personalities.json").Replace("\"TownDisdain\"", "\"TownDisdane\"");
+            var ex = Assert.Throws<BreedDataException>(() => TestPresets.Load(json, new MemoryLog()));
+            Assert.Contains("unknown signature", ex.Message);
+        }
+
+        [Fact]
         public void ShippedPresetsCoverEveryQuirkAndEveryCase()
         {
             var all = Shipped.Presets.Select(p => p.For(B("Morgan"), HorseOrigin.Stable, 1)).ToList();

@@ -385,6 +385,7 @@ Decided Nov 26, 2026, so each behavior can be tested on a horse whose personalit
 - `TestPersonalities = true` turns the randomizer off. A new horse gets the preset named for its model in `test-personalities.json` (its `assign` list), or the *Average* preset.
 - `TestPresetKey` (F11) gives the horse you ride the next preset. Its old personality is replaced on the spot, and the overlay shows the preset's name and what it is for.
 - Presets cover every trait extreme, every quirk, Hard and Unbreakable wild horses, a prized horse and a Phase 5 stat test. They are data, edited without rebuilding.
+- **Habit packs** (Navod, Nov 30, 2026: testing must be quick). Ten presets named *Pack: ...* give any horse a group of coat habits that show in the same place: Town, Trail, Tough, Slowpoke, Standing, Left alone, Scaredy, Runner, Care A, Care B. Every one of the 66 habits is in exactly one pack, so one horse and F11 test them all; nobody has to find 91 coats. Which coat has which habits is data, checked by unit tests; the game only needs to show each habit works once. A preset's `signatures` list is optional and checked on load.
 - Test mode saves to `horses.test.json` and never touches `horses.json`.
 
 ### Debug overlay (development only)
