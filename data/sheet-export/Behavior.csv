@@ -177,3 +177,8 @@ Admire cooldown,180,Admired horses: shortest gap (s) between two compliments.
 Admire same person minutes,10,Admired horses: one person compliments the horse at most once in this many minutes.
 Trust reaction range,10,"Trust level-up: you within this range (m) of the horse, or riding it, to see its reaction."
 Trust reaction wait minutes,30,Trust level-up: how long a reaction waits for you to come back before it is dropped (trust still rose).
+Pace cap cooldown,1200,"Pace caps (tired sulk, Hill crawler, Town dawdler, Strict): seconds after one ends before the same cap can start again."
+Pace cap max seconds,60,"Hill crawler, Town dawdler and Strict: the longest one cap episode lasts."
+Tired stamina,0.1,Lazy pace and Unhurried: the stamina bar (0-1) at or below which the horse is tired and starts to sulk.
+Rested stamina,0.95,Lazy pace and Unhurried: the stamina bar (0-1) it needs back before the sulk ends.
+Tired rest seconds,90,"Lazy pace and Unhurried: the sulk lasts at least this long, however fast a pat or calming refills the bar."

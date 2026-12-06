@@ -241,7 +241,12 @@
     "admireCooldown": 180,
     "admireSamePersonMinutes": 10,
     "trustReactionRange": 10,
-    "trustReactionWaitMinutes": 30
+    "trustReactionWaitMinutes": 30,
+    "paceCapCooldown": 1200,
+    "paceCapMaxSeconds": 60,
+    "tiredStamina": 0.1,
+    "restedStamina": 0.95,
+    "tiredRestSeconds": 90
   },
   "skills": {
     "gunfightStep": 0.08,

@@ -69,6 +69,7 @@ namespace HorsePersonalities.Tests
         public Vec3 GetVelocity(int entity) => new Vec3(0, 0, 0);
         public bool IsHogtied(int ped) => false;
         public bool IsInWater(int entity) => false;
+        public float GetStaminaNormalized(int ped) => 1f;
         public HashSet<(int, string)> SpeechLines { get; } = new HashSet<(int, string)>();
         public HashSet<int> Speaking { get; } = new HashSet<int>();
         public List<(int Ped, string Line, string Params, int Listener)> Said { get; } = new List<(int, string, string, int)>();

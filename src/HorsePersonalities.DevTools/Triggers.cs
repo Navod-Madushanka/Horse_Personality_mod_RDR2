@@ -475,6 +475,16 @@ namespace HorsePersonalities.DevTools
                 }, needsHorse: false));
             t.Add(SpeechTest("speech.nice", "Nearest person says \"Nice horse\"", "speech_params_force_normal", true));
             t.Add(SpeechTest("speech.nice.force", "Nearest person says \"Nice horse\" (other params)", "speech_params_force", false));
+
+            // ---- Dec 6, 2026: 69, the stamina bar for tired Lazy pace and Unhurried horses ----
+            t.Add(new Trigger("stamina.readout", "Stamina bar readout (15 s)", "Lazy pace and Unhurried: runs until tired",
+                "Press, then gallop hard. Read the log: does the value fall from about 1.0 toward 0 as the stamina bar empties?",
+                ctx =>
+                {
+                    int h = ctx.Horse;
+                    for (int i = 1; i <= 15; i++) { int n = i; ctx.After(i * 1000, () => ctx.Log($"Stamina {n}/15: {ctx.Game.GetStaminaNormalized(h):0.00}")); }
+                    return $"_GET_PED_STAMINA_NORMALIZED now {ctx.Game.GetStaminaNormalized(h):0.00}; once a second for 15 s (see the log)";
+                }));
             return t;
         }
 

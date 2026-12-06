@@ -662,6 +662,10 @@ The history:
   - Cut: modest speed and average stamina (its stats), nervous around campfires (no campfire check; explosions already scare a low-Courage horse more), birds taking off (no bird check; Nerves +1 spooks it at nothing now and then), keeping a straight line (no steering).
   - With this, every breed in the game has its coat personalities.
   - Fixed with this: the behavior runner stopped looking at a horse once you were 15 m away, so Escape artist (20 m) could never fire. A horse with Escape artist or Wanderlust is now watched at any distance, for those two habits only.
+- **Pace caps stay rare, and slow horses run until they're tired** (Navod, Dec 6, 2026, after in-game testing: a horse that won't run felt useless):
+  - **Lazy pace and Unhurried** no longer cap the pace all the time. The horse gallops normally when spurred until its stamina bar runs low (*Tired stamina*, 10%, read with `_GET_PED_STAMINA_NORMALIZED`). Then it's tired: a snort, and it holds a trot when spurred and a walk when not, until its stamina is back to *Rested stamina* (95%) and at least *Tired rest seconds* (90 s) have passed. A pat or calming may refill the game's stamina bar, but it can't end the sulk sooner than the rest time. Danger (Unhurried) and a loved treat (Bribable) still lift it.
+  - **Every pace cap has a long cooldown:** once a cap episode ends (tired, Hill crawler on a climb, Town dawdler in a town, Strict after a crash), the same cap can't start again for *Pace cap cooldown* (20 min). Hill crawler, Town dawdler and Strict episodes also end after *Pace cap max seconds* (60 s) at most. In between, the horse rides like any other.
+  - New DevTools trigger 69 logs the stamina reading for 15 s, to check the scale.
 
 ### Phase 8: Skills and experience
 

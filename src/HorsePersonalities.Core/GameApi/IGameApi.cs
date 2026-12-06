@@ -163,6 +163,8 @@ namespace HorsePersonalities.Core.GameApi
         /// </summary>
         int BondPointsForRank(int horse, int rank);
         int GetCoreValue(int ped, AttributeCore core);
+        /// <summary>_GET_PED_STAMINA_NORMALIZED: the stamina bar, 0 to 1 (Dec 6, 2026: Lazy pace and Unhurried tire; trigger 69 checks the scale).</summary>
+        float GetStaminaNormalized(int ped);
 
         // ---- Behaviors (Phase 1 trigger candidates) ----
         void PlayVocalization(int ped, string vocalizationName);

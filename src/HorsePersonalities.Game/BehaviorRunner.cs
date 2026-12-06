@@ -44,6 +44,8 @@ namespace HorsePersonalities.Game
         private readonly ThreatMemory _threats;
         private readonly PushDetector _push;
         private readonly LingerTracker _linger;
+        private readonly PaceGate _pace;
+        private readonly Tiredness _tiredness;
         private readonly AdmirationBrain _admire;
         private readonly IntervalGateSeconds _admireGate = new IntervalGateSeconds(1.0);
         private double _lastAdmireCheck = -1;
@@ -97,7 +99,6 @@ namespace HorsePersonalities.Game
         private readonly Queue<double> _spurPresses = new Queue<double>();
         private double _lastDangerAt = double.NegativeInfinity;
         private float _unhurriedRatio;
-        private bool _unhurriedSnorted;
         private readonly HashSet<int> _silent = new HashSet<int>();
         private double _aimSeconds;
         private double _playerFiredAt = double.NegativeInfinity;
@@ -134,6 +135,8 @@ namespace HorsePersonalities.Game
             _threats = new ThreatMemory(_t);
             _push = new PushDetector(_t);
             _linger = new LingerTracker(_t);
+            _pace = new PaceGate(_t);
+            _tiredness = new Tiredness(_t);
             _admire = new AdmirationBrain(_t, rng);
             _trust = new TrustTracker(new BondPace(_t, catalog.Roller));
         }
@@ -295,7 +298,6 @@ namespace HorsePersonalities.Game
             _lazyHorse = 0;
             if (horse == 0 || !_game.Exists(horse) || _game.IsDead(horse)) return;
             bool justMounted = mounted && horse != _lastMounted;
-            if (!mounted || horse != _lastMounted) _unhurriedSnorted = false;
             _lastMounted = mounted ? horse : 0;
             double playerDistance = mounted ? 0 : _game.DistanceBetween(horse, player);
             bool near = !mounted && playerDistance <= NearDistance;
@@ -429,21 +431,31 @@ namespace HorsePersonalities.Game
             _aimSeconds = aiming ? _aimSeconds + dt : 0;
             bool spurring = mounted && _game.IsSprintPressed;
             bool bribedNow = _bribedUntil.TryGetValue(horse, out double bribedTill) && nowSeconds < bribedTill;
-            double? cap = _signatures.LazyCap(p, mounted, spurring, bribedNow);
-            double? hurry = _signatures.UnhurriedCap(p, mounted, spurring, nowSeconds - _lastDangerAt, bribedNow)
-                ?? _signatures.StrictCap(p, mounted, spurring, _strictUntil.TryGetValue(horse, out double strict) && nowSeconds < strict);
-            double climb = p.Has(Signature.HillSigh) || p.Has(Signature.DownhillSnob) || p.Has(Signature.HillCrawler) || p.Has(Signature.Balker) || p.Has(Signature.CliffNerves) ? _game.GetVelocity(horse).Z : 0;
-            double? crawl = _signatures.HillCap(p, mounted, climb, _bribedUntil.TryGetValue(horse, out double bribe) && nowSeconds < bribe);
-            double? dawdle = _signatures.TownCap(p, mounted, p.Has(Signature.TownDawdler) && mounted && InTown(horse));
-            _lazyRatio = dawdle.HasValue ? (float)dawdle.Value : crawl.HasValue ? (float)crawl.Value : cap.HasValue ? (float)cap.Value : 0f;
-            _unhurriedRatio = dawdle.HasValue ? (float)dawdle.Value : crawl.HasValue ? (float)crawl.Value : hurry.HasValue ? (float)hurry.Value : 0f;
-            if (cap.HasValue || crawl.HasValue || dawdle.HasValue || p.Has(Signature.Unhurried) || p.Has(Signature.Strict)) _lazyHorse = horse;
-            if (hurry.HasValue && !_unhurriedSnorted)
+            // Pace caps (Build plan: Pace caps stay rare, Dec 6, 2026): each is an episode with a long cooldown after it.
+            bool slow = SignatureBrain.SlowRunner(p);
+            double stamina = slow && mounted ? _game.GetStaminaNormalized(horse) : -1;
+            bool wantsTired = slow && _tiredness.Wants(horse, mounted, stamina, !_pace.CoolingDown(horse, PaceCapKind.Tired, nowSeconds), nowSeconds);
+            bool tired = _pace.Allow(horse, PaceCapKind.Tired, wantsTired, nowSeconds, out bool tiredStarted);
+            if (tiredStarted)
             {
-                _unhurriedSnorted = true;
                 Vocal(horse, "SNORT");
-                _log.Info(Log, $"{record.Id}: Unhurried: no danger for {Math.Min(9999, nowSeconds - _lastDangerAt):0} s, so it trots");
+                _log.Info(Log, $"{record.Id}: tired (stamina {stamina:0.00}): {(p.Has(Signature.Unhurried) ? "Unhurried" : "Lazy pace")} sulks at a trot until it has rested");
             }
+            bool strictSulk = p.Has(Signature.Strict) && mounted && _strictUntil.TryGetValue(horse, out double strict) && nowSeconds < strict;
+            double? hurry = _signatures.StrictCap(p, mounted, spurring, _pace.Allow(horse, PaceCapKind.Strict, strictSulk, nowSeconds, out _));
+            double climb = p.Has(Signature.HillSigh) || p.Has(Signature.DownhillSnob) || p.Has(Signature.HillCrawler) || p.Has(Signature.Balker) || p.Has(Signature.CliffNerves) ? _game.GetVelocity(horse).Z : 0;
+            bool bribedHill = _bribedUntil.TryGetValue(horse, out double bribe) && nowSeconds < bribe;
+            bool wantsHill = _signatures.HillCap(p, mounted, climb, bribedHill).HasValue;
+            double? crawl = _pace.Allow(horse, PaceCapKind.Hill, wantsHill, nowSeconds, out bool hillStarted) ? _t.HillCrawlRatio : (double?)null;
+            if (hillStarted) _log.Info(Log, $"{record.Id}: Hill crawler: walks this climb (then not again for {_t.PaceCapCooldown / 60:0} min)");
+            bool wantsTown = p.Has(Signature.TownDawdler) && mounted && _signatures.TownCap(p, mounted, InTown(horse)).HasValue;
+            double? dawdle = _pace.Allow(horse, PaceCapKind.Town, wantsTown, nowSeconds, out bool townStarted) ? _t.TownDawdleRatio : (double?)null;
+            if (townStarted) _log.Info(Log, $"{record.Id}: Town dawdler: dawdles in town for up to {_t.PaceCapMaxSeconds:0} s");
+            double? tiredWalk = tired ? _signatures.TiredCap(p, mounted, false, true, nowSeconds - _lastDangerAt, bribedNow) : null;
+            double? tiredTrot = tired ? _signatures.TiredCap(p, mounted, true, true, nowSeconds - _lastDangerAt, bribedNow) : null;
+            _lazyRatio = dawdle.HasValue ? (float)dawdle.Value : crawl.HasValue ? (float)crawl.Value : tiredWalk.HasValue ? (float)tiredWalk.Value : 0f;
+            _unhurriedRatio = dawdle.HasValue ? (float)dawdle.Value : crawl.HasValue ? (float)crawl.Value : tiredTrot.HasValue ? (float)tiredTrot.Value : hurry.HasValue ? (float)hurry.Value : 0f;
+            if (_lazyRatio > 0 || _unhurriedRatio > 0) _lazyHorse = horse;
             if (decision.IsNone && p.Signatures.Count > 0)
             {
                 bool town = (p.Has(Signature.TownDisdain) || p.Has(Signature.CountryBumpkin)) && InTown(horse);

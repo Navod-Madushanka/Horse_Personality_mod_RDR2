@@ -89,7 +89,7 @@ namespace HorsePersonalities.Core.Behavior
     /// answer and logs the cause. Held in missions and cutscenes with everything else, so Roadside grazer never grazes
     /// mid-mission (hard rule). Rates are per minute, turned into a chance per check.
     ///
-    /// Lazy pace is not here: it is a speed cap the runner applies while you aren't spurring (<see cref="LazyCap"/>).
+    /// Lazy pace and Unhurried are not here: they are a speed cap the runner applies once the horse is tired (<see cref="TiredCap"/>).
     /// Snake drama, Night owl, City lover and Wolf brawler change the threat and spook rules (runner scan, BehaviorBrain).
     /// Brush excitement is a care reaction (CareReactor.BrushStarted).
     /// </summary>
@@ -109,10 +109,23 @@ namespace HorsePersonalities.Core.Behavior
             _random = random ?? throw new ArgumentNullException(nameof(random));
         }
 
-        /// <summary>Lazy pace: the move blend ratio to cap it at while you aren't spurring, or null for no cap.</summary>
-        /// <param name="bribed">Bribable: a loved treat in the last Bribe seconds lifts the cap (Belgian Mealy Chestnut, Nov 28).</param>
-        public double? LazyCap(Personality p, bool mounted, bool spurring, bool bribed = false) =>
-            p != null && p.Has(Signature.LazyPace) && mounted && !spurring && !(bribed && p.Has(Signature.Bribable)) ? _t.LazyWalkRatio : (double?)null;
+        /// <summary>Lazy pace or Unhurried: a horse that would rather not run (Dec 6, 2026: it runs until it's tired, then sulks).</summary>
+        public static bool SlowRunner(Personality p) => p != null && (p.Has(Signature.LazyPace) || p.Has(Signature.Unhurried));
+
+        /// <summary>
+        /// The tired sulk of Lazy pace and Unhurried (Build plan: Pace caps stay rare): only once its stamina ran low (and the
+        /// Pace cap cooldown allowed it). A trot when you spur, a walk when you don't; null for no cap.
+        /// </summary>
+        /// <param name="tired">The Tiredness tracker wants the cap and the PaceGate allows it.</param>
+        /// <param name="secondsSinceDanger">Unhurried: danger in the last Danger memory seconds lifts the cap (it sprints).</param>
+        /// <param name="bribed">Bribable: a loved treat in the last Bribe seconds lifts the cap.</param>
+        public double? TiredCap(Personality p, bool mounted, bool spurring, bool tired, double secondsSinceDanger, bool bribed = false)
+        {
+            if (!SlowRunner(p) || !mounted || !tired) return null;
+            if (bribed && p.Has(Signature.Bribable)) return null;
+            if (p.Has(Signature.Unhurried) && secondsSinceDanger <= _t.DangerMemorySeconds) return null;
+            return spurring ? _t.UnhurriedRatio : _t.LazyWalkRatio;
+        }
 
         public Decision Decide(int horse, Personality p, SignatureSituation s, double dt, CooldownBook cooldowns, double now)
         {
@@ -308,12 +321,6 @@ namespace HorsePersonalities.Core.Behavior
         public double? HillCap(Personality p, bool mounted, double climbSpeed, bool bribed = false) =>
             p != null && p.Has(Signature.HillCrawler) && mounted && climbSpeed >= _t.HillClimbSpeed && !(bribed && p.Has(Signature.Bribable))
                 ? _t.HillCrawlRatio : (double?)null;
-
-        /// <summary>Unhurried: the cap while you spur with no danger in Danger memory seconds, or null.</summary>
-        /// <param name="bribed">Bribable: a loved treat in the last Bribe seconds lifts the cap (Suffolk Sorrel, Nov 28).</param>
-        public double? UnhurriedCap(Personality p, bool mounted, bool spurring, double secondsSinceDanger, bool bribed = false) =>
-            p != null && p.Has(Signature.Unhurried) && mounted && spurring && secondsSinceDanger > _t.DangerMemorySeconds && !(bribed && p.Has(Signature.Bribable))
-                ? _t.UnhurriedRatio : (double?)null;
 
         /// <summary>Town dawdler: the cap in a town, spurred or not, or null.</summary>
         public double? TownCap(Personality p, bool mounted, bool inTown) =>

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Slow horses stay useful (Dec 6, 2026, after in-game testing)
+- **Lazy pace and Unhurried** no longer cap the pace all the time. The horse gallops normally until its stamina bar runs low (10%), then sulks at a trot (a walk unspurred) until it's back to 95% and at least 90 s have passed, so a pat or calming that refills the bar can't cut it short. Danger and a loved treat still lift it.
+- **Every pace cap has a 20-minute cooldown** after it ends: the tired sulk, Hill crawler, Town dawdler and Strict. Hill crawler, Town dawdler and Strict also last at most 60 s each time.
+- Five new Behavior tab rows (*Pace cap cooldown*, *Pace cap max seconds*, *Tired stamina*, *Rested stamina*, *Tired rest seconds*). DevTools trigger 69 logs the stamina bar for 15 s.
+
 ### Faster testing: habit packs (Nov 30, 2026)
 - Ten new test presets, *Pack: Town*, *Trail*, *Tough*, *Slowpoke*, *Standing*, *Left alone*, *Scaredy*, *Runner*, *Care A* and *Care B*, give any horse a group of coat habits. All 66 habits are covered, each in one pack, so they can be tested on one horse with F11 instead of finding every coat. Presets take an optional `signatures` list.
 - New fast test route doc: 8 sessions grouped by place, about 2 reloads in all.

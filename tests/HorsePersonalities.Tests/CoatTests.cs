@@ -255,12 +255,13 @@ namespace HorsePersonalities.Tests
         }
 
         [Fact]
-        public void LazyPaceCapsOnlyWithoutSpurs()
+        public void LazyPaceOnlySulksWhenTired()
         {
             var brain = new SignatureBrain(T, () => 0);
-            Assert.Equal(T.LazyWalkRatio, brain.LazyCap(With(Signature.LazyPace), true, false));
-            Assert.Null(brain.LazyCap(With(Signature.LazyPace), true, true));
-            Assert.Null(brain.LazyCap(With(), true, false));
+            Assert.Null(brain.TiredCap(With(Signature.LazyPace), true, true, false, 999));          // fresh: it gallops
+            Assert.Equal(T.LazyWalkRatio, brain.TiredCap(With(Signature.LazyPace), true, false, true, 999));
+            Assert.Equal(T.UnhurriedRatio, brain.TiredCap(With(Signature.LazyPace), true, true, true, 999));
+            Assert.Null(brain.TiredCap(With(), true, false, true, 999));
         }
 
         [Fact]
@@ -415,14 +416,14 @@ namespace HorsePersonalities.Tests
         }
 
         [Fact]
-        public void UnhurriedCapsTheSpurOnlyWithoutDanger()
+        public void UnhurriedSulksWhenTiredUnlessThereIsDanger()
         {
             var brain = new SignatureBrain(T, () => 0);
             var p = With(Signature.Unhurried);
-            Assert.Equal(T.UnhurriedRatio, brain.UnhurriedCap(p, true, true, T.DangerMemorySeconds + 1));
-            Assert.Null(brain.UnhurriedCap(p, true, true, 5)); // danger a moment ago: it runs
-            Assert.Null(brain.UnhurriedCap(p, true, false, 999));
-            Assert.Null(brain.UnhurriedCap(With(), true, true, 999));
+            Assert.Null(brain.TiredCap(p, true, true, false, T.DangerMemorySeconds + 1));             // not tired: full gallop
+            Assert.Equal(T.UnhurriedRatio, brain.TiredCap(p, true, true, true, T.DangerMemorySeconds + 1));
+            Assert.Null(brain.TiredCap(p, true, true, true, 5)); // danger a moment ago: it runs
+            Assert.Null(brain.TiredCap(p, false, true, true, 999));
         }
 
         [Fact]
@@ -819,9 +820,9 @@ namespace HorsePersonalities.Tests
         {
             var brain = new SignatureBrain(T, () => 0);
             var p = With(Signature.LazyPace, Signature.Bribable);
-            Assert.Equal(T.LazyWalkRatio, brain.LazyCap(p, true, false));
-            Assert.Null(brain.LazyCap(p, true, false, bribed: true));
-            Assert.Equal(T.LazyWalkRatio, brain.LazyCap(With(Signature.LazyPace), true, false, bribed: true)); // not bribable
+            Assert.Equal(T.LazyWalkRatio, brain.TiredCap(p, true, false, true, 999));
+            Assert.Null(brain.TiredCap(p, true, false, true, 999, bribed: true));
+            Assert.Equal(T.LazyWalkRatio, brain.TiredCap(With(Signature.LazyPace), true, false, true, 999, bribed: true)); // not bribable
         }
             // ---- Shire coats ----
 
@@ -865,8 +866,8 @@ namespace HorsePersonalities.Tests
             turn.TurnedDegrees = 30;
             Assert.True(S(With(Signature.TurnGrumble), turn).IsNone);
             var p = With(Signature.Unhurried, Signature.Bribable);
-            Assert.Equal(T.UnhurriedRatio, brain.UnhurriedCap(p, true, true, 999));
-            Assert.Null(brain.UnhurriedCap(p, true, true, 999, bribed: true));
+            Assert.Equal(T.UnhurriedRatio, brain.TiredCap(p, true, true, true, 999));
+            Assert.Null(brain.TiredCap(p, true, true, true, 999, bribed: true));
         }
             // ---- Kentucky Saddler coats ----
 
@@ -924,6 +925,45 @@ namespace HorsePersonalities.Tests
             Assert.True(Catalog.TryGetCoat("a_c_horse_tennesseewalker_mahoganybay", out Coat first));
             Assert.Equal("The Humble First Partner", first.Archetype);
             Assert.Contains(Signature.Jealous, first.Signatures);
+        }
+
+        // ---- Pace caps stay rare (Navod, Dec 6, 2026) ----
+
+        [Fact]
+        public void APaceCapEpisodeIsFollowedByALongCooldown()
+        {
+            var gate = new PaceGate(T);
+            Assert.True(gate.Allow(1, PaceCapKind.Hill, true, 0, out bool started));
+            Assert.True(started);
+            Assert.True(gate.Allow(1, PaceCapKind.Hill, true, 10, out started));
+            Assert.False(started);
+            Assert.False(gate.Allow(1, PaceCapKind.Hill, false, 20, out _));                         // the climb ended
+            Assert.False(gate.Allow(1, PaceCapKind.Hill, true, 20 + T.PaceCapCooldown - 1, out _));  // next hill: still cooling down
+            Assert.True(gate.Allow(1, PaceCapKind.Town, true, 30, out _));                           // each cap has its own cooldown
+            Assert.True(gate.Allow(1, PaceCapKind.Hill, true, 20 + T.PaceCapCooldown, out _));
+        }
+
+        [Fact]
+        public void HillTownAndStrictEpisodesEndAtTheMaximum()
+        {
+            var gate = new PaceGate(T);
+            Assert.True(gate.Allow(1, PaceCapKind.Town, true, 0, out _));
+            Assert.False(gate.Allow(1, PaceCapKind.Town, true, T.PaceCapMaxSeconds, out _));  // still in town, but done
+            Assert.True(gate.CoolingDown(1, PaceCapKind.Town, T.PaceCapMaxSeconds + 1));
+            Assert.True(gate.Allow(1, PaceCapKind.Tired, true, 0, out _));
+            Assert.True(gate.Allow(1, PaceCapKind.Tired, true, 10000, out _));                // tired ends by resting, not by time
+        }
+
+        [Fact]
+        public void ATiredHorseRestsBeforeItRunsAgainAndAPatCannotCutItShort()
+        {
+            var tired = new Tiredness(T);
+            Assert.False(tired.Wants(1, true, 0.5, true, 0));                          // plenty of stamina: it gallops
+            Assert.False(tired.Wants(1, true, T.TiredStamina, false, 1));              // cooling down: runs itself dry, no sulk
+            Assert.True(tired.Wants(1, true, T.TiredStamina, true, 2));                // out of breath: sulks
+            Assert.True(tired.Wants(1, true, 1.0, true, 2 + T.TiredRestSeconds - 1));  // a pat refilled the bar: still sulking
+            Assert.False(tired.Wants(1, true, 1.0, true, 2 + T.TiredRestSeconds));     // rested
+            Assert.False(tired.Wants(1, true, -1, true, 500));                         // unknown stamina never starts it
         }
     }
 }
