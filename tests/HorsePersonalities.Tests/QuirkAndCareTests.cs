@@ -116,9 +116,23 @@ namespace HorsePersonalities.Tests
         public void ImpatientBreedsFidgetWhenKeptStanding()
         {
             var turkoman = new DemeanorTraits(2, 0, 0, 0);
-            Assert.Equal(BehaviorAction.Agitate, Q(Horse(), Near(still: T.ImpatientAfterSeconds), demeanor: turkoman).Action);
+            Assert.Equal(BehaviorAction.Fidget, Q(Horse(), Near(still: T.ImpatientAfterSeconds), demeanor: turkoman).Action);
             Assert.True(Q(Horse(), Near(still: T.ImpatientAfterSeconds - 1), demeanor: turkoman).IsNone);
             Assert.True(Q(Horse(), Near(still: 600), demeanor: DemeanorTraits.None).IsNone);
+        }
+
+        [Fact]
+        public void StandingRestlessnessSharesOneLongCooldown()
+        {
+            var turkoman = new DemeanorTraits(2, 0, 0, 0);
+            var cd = new CooldownBook(T, 0);
+            var horse = Horse(Quirk.HeadTosser);
+            Assert.Equal(BehaviorAction.Agitate, Q(horse, Near(still: 100), demeanor: turkoman, cd: cd).Action);
+            // Neither another head toss nor an impatient fidget comes back until the Standing fidget cooldown is over.
+            var brain = new QuirkBrain(T, () => 0);
+            Assert.True(brain.Decide(1, horse, turkoman, Near(still: 100), 0.25, cd, T.StandingFidgetCooldown - 1).IsNone);
+            Assert.Equal(BehaviorAction.Agitate, brain.Decide(1, horse, null, Near(still: 100), 0.25, cd, T.StandingFidgetCooldown + 1).Action);
+            Assert.Equal(BehaviorAction.Fidget, brain.Decide(2, Horse(), turkoman, Near(still: 100), 0.25, new CooldownBook(T, 0), 0).Action);
         }
 
         [Fact]

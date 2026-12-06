@@ -51,6 +51,7 @@ namespace HorsePersonalities.Core.Behavior
         public double BuckCooldown => _v["buckCooldown"];
         public double KickCooldown => _v["kickCooldown"];
         public double TellCooldown => _v["tellCooldown"];
+        public double StandingFidgetCooldown => _v["standingFidgetCooldown"];
         public double BehaviorGap => _v["behaviorGap"];
         public double ThreatQuietSeconds => _v["threatQuietSeconds"];
         // Phase 7: quirks, care reactions, demeanor.
@@ -166,6 +167,7 @@ namespace HorsePersonalities.Core.Behavior
         public double StrictSeconds => _v["strictSeconds"];
         public double StrictRatio => _v["strictRatio"];
         public double SixthSenseRange => _v["sixthSenseRange"];
+        public double SixthSenseGapSeconds => _v["sixthSenseGapSeconds"];
         public double NightStareRate => _v["nightStareRate"];
         public double NightStareSeconds => _v["nightStareSeconds"];
         public double CuriousRange => _v["curiousRange"];
@@ -239,6 +241,7 @@ namespace HorsePersonalities.Core.Behavior
             ("buckCooldown", "Buck cooldown", 0.0, 3600.0, false),
             ("kickCooldown", "Kick cooldown", 0.0, 3600.0, false),
             ("tellCooldown", "Tell cooldown", 0.0, 3600.0, false),
+            ("standingFidgetCooldown", "Standing fidget cooldown", 0.0, 7200.0, false),
             ("behaviorGap", "Behavior gap", 0.0, 3600.0, false),
             ("threatQuietSeconds", "Threat quiet seconds", 1.0, 600.0, false),
             ("standingStillSpeed", "Standing still speed", 0.0, 5.0, false),
@@ -352,6 +355,7 @@ namespace HorsePersonalities.Core.Behavior
             ("strictSeconds", "Strict seconds", 1.0, 600.0, false),
             ("strictRatio", "Strict ratio", 0.1, 3.0, false),
             ("sixthSenseRange", "Sixth sense range", 1.0, 300.0, false),
+            ("sixthSenseGapSeconds", "Sixth sense gap seconds", 0.0, 600.0, false),
             ("nightStareRate", "Night stare rate", 0.0, 20.0, false),
             ("nightStareSeconds", "Night stare seconds", 0.5, 60.0, false),
             ("curiousRange", "Curious range", 1.0, 200.0, false),

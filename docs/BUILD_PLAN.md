@@ -521,7 +521,7 @@ The history:
     - Anything else: vanilla only.
     Each reaction is less likely as trust grows.
   - **Breed demeanor** is four numbers per breed in the sheet's new Demeanor tab, from each breed's demeanor text:
-    - Impatient: fidgets when kept standing.
+    - Impatient: fidgets when kept standing (a snort and a glance to each side; shares the Standing fidget cooldown with Restless and Head-tosser).
     - Alert: watches its surroundings.
     - Affectionate: leans toward affectionate care reactions.
     - Fussy: unhappy when dirty, if the game's dirtiness attribute can be read.
@@ -565,7 +565,7 @@ The history:
   - Cut: refusing your path for its own shortcut, charging through brush and taking cliffs like stairs (no script control over steering or terrain), getting stuck between trees and walking into campfires (no control; Clumsy stands in), nipping as you tighten the girth (no girth moment; Saddle hater plays on mounting).
   - Prized (Navod, Nov 27): Tiger Striped Bay (Rare).
 - **Turkoman coats** (Navod, Nov 27, 2026): a baseline *Elite Adrenaline Junkie* for the four coats without a design, *The Aristocratic Assassin* (Dark Bay), *The Hollywood Action Star* (Gold) and *The Stoic Ghost* (Silver). Seven new signatures from tested pieces, so no new DevTools triggers:
-  - **Restless** (all): standing still 10 s with you on it or near: stomps, snorts, tosses its head, 1.5/min (sooner and more often than the breed's Impatient demeanor).
+  - **Restless** (all): standing still 10 s with you on it or near: a snort and a glance to one side, then the other, 1.5/min (sooner and more often than the breed's Impatient demeanor). Changed Dec 6, 2026: it no longer plays the agitated state, and Restless, Impatient and Head-tosser share one *Standing fidget cooldown* (120 s), so a standing Standardbred shows restlessness now and then instead of agitating constantly.
   - **Trail snob** (baseline, Gold): 30 s of walking: an insulted snort, 0.5/min.
   - **War horse** (Dark Bay): in a fight it never spooks; off it, it goes for an enemy within 5 m for 4 s.
   - **Snob** (Dark Bay): ears back (snort and glare) at a cheaper horse within 8 m: any breed of its own stat tier or lower (the Turkoman is Standard), other than Turkomans, 0.5/min.
@@ -615,7 +615,7 @@ The history:
   - Prized (Navod, Nov 28): Piebald Tobiano (Rare).
   - Cut: plowing through roadblocks, slow off the line and turning like a stagecoach (no movement control), kicking passing dogs (dogs aren't watched; its Kicker quirk kicks people behind it, witnesses or not), refusing to be hitched by smaller breeds (no hitching control; Snob glares at them).
 - **American Paint coats** (Navod, Nov 28, 2026): *The Mystic Wanderer* (Splashed White), *The Trailblazer* (Overo), *The Ranch Hand* (Tobiano) and *The Desert Scout* (Grey Overo); the baseline's Snack magnet (it wanders off for wild carrots) is on all four, which are the only Paint coats. Five new signatures; DevTools trigger 62 checks the look-at-a-spot native:
-  - **Sixth sense** (Splashed White): a predator within 60 m, before it's close enough to scare a horse: a warning snort and a look its way, once per predator.
+  - **Sixth sense** (Splashed White): a predator within 60 m, before it's close enough to scare a horse: a warning snort and a look its way, once per predator but at most one warning per *Sixth sense gap* (20 s), so a pack gets one snort (Dec 6, 2026: five wolves had made five snorts a quarter of a second apart).
   - **Night stare** (Splashed White): at night, standing near you, it stares at an empty spot for 6 s, 0.5/min (trigger 62).
   - **Curious** (Overo): off it, a predator within 30 m: it walks a few steps toward it instead of backing away, 1/min.
   - **Country bumpkin** (Tobiano): ridden in a town: it stops dead and snorts, 1/min.
@@ -673,7 +673,7 @@ The history:
 - **Test (unit):** growth curves and caps. In game: about 10 gunfights make a timid horse visibly calmer under fire but not around bears.
 - **Design (Nov 28, 2026, built ahead of game testing by decision).** Tuning numbers are in the sheet's new **Skills** tab.
   - **Experience is counted, skills are worked out from it.** Each permanent horse keeps five counts in `horses.json` (`experience`): gunfights it was in, predator encounters, minutes ridden, minutes at a gallop, sprints. A skill (0 to 1) is count x step x the breed's learning rate (combat for gunfire and predators, physical for speed, acceleration and handling), so retuning a step or a class rate changes every horse at once, no save upgrade.
-  - **Counting:** a gunfight is gunfire or an explosion near the horse while you ride it or stand by it, at most one per *Gunfight gap* (60 s). A predator encounter is a predator first seen within Predator range. Ridden and gallop minutes count while you ride a permanent horse. A sprint is a press of the sprint button from below a gallop, at most one per *Sprint gap*. Counting is held in missions and cutscenes like everything else. The INI's `ExperienceSpeed` (default 1) multiplies all of it, for testing.
+  - **Counting:** a gunfight is gunfire or an explosion near the horse while you ride it or stand by it, at most one per *Gunfight gap* (60 s). A predator encounter is a predator first seen within Predator range, at most one per *Predator gap* (60 s), so a pack of wolves counts once (changed Dec 6, 2026: seven wolves in ten seconds had filled a horse's whole predator skill). Every wolf still gets its own fear check. Ridden and gallop minutes count while you ride a permanent horse. A sprint is a press of the sprint button from below a gallop, at most one per *Sprint gap*. Counting is held in missions and cutscenes like everything else. The INI's `ExperienceSpeed` (default 1) multiplies all of it, for testing.
   - **Skills ease fear in their own situation only.** Gunfire skill adds up to *Skill courage bonus* (2) Courage against gunfire and explosions; predator skill the same against predators. A timid horse with 10 gunfights is calm under fire and still timid around a bear.
   - **Speed and acceleration grow toward the natural ceiling.** A horse with a positive natural stat shows it once that skill reaches *Skill rank at* (0.5); a zero or negative natural stat shows from the start (there's nothing to grow toward). So natural speed and acceleration, rolled since Phase 3, finally appear on the stat bars.
   - **Long-use growth:** +1 rank of speed and acceleration once the horse is at trust 3 and ridden 10 hours (*Long use rank 1 bond / hours*); community favorites get a second rank at trust 4 and 30 hours. Any horse stops at its tier's up cap above the breed's usual value; community favorites stop at +2 (*Favorite max ranks*), past the tier. Nothing passes the game's rank 9.

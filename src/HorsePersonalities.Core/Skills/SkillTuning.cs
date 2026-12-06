@@ -17,6 +17,7 @@ namespace HorsePersonalities.Core.Skills
         public double GunfightStep => _v["gunfightStep"];
         public double PredatorStep => _v["predatorStep"];
         public double GunfightGapSeconds => _v["gunfightGapSeconds"];
+        public double PredatorGapSeconds => _v["predatorGapSeconds"];
         public double SkillCourageBonus => _v["skillCourageBonus"];
         public double SpeedPerGallopMinute => _v["speedPerGallopMinute"];
         public double AccelerationPerSprint => _v["accelerationPerSprint"];
@@ -38,6 +39,7 @@ namespace HorsePersonalities.Core.Skills
             ("gunfightStep", "Gunfight step", 0.0, 1.0, false),
             ("predatorStep", "Predator step", 0.0, 1.0, false),
             ("gunfightGapSeconds", "Gunfight gap seconds", 1.0, 3600.0, false),
+            ("predatorGapSeconds", "Predator gap seconds", 1.0, 3600.0, false),
             ("skillCourageBonus", "Skill courage bonus", 0.0, 4.0, false),
             ("speedPerGallopMinute", "Speed per gallop minute", 0.0, 1.0, false),
             ("accelerationPerSprint", "Acceleration per sprint", 0.0, 1.0, false),

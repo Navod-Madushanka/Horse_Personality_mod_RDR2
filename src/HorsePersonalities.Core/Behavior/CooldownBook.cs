@@ -49,6 +49,7 @@ namespace HorsePersonalities.Core.Behavior
                 case BehaviorGroup.Kick: return _t.KickCooldown;
                 case BehaviorGroup.Quirk: return _quirkCooldown;
                 case BehaviorGroup.Signature: return _t.SignatureCooldown;
+                case BehaviorGroup.Standing: return _t.StandingFidgetCooldown;
                 default: return _t.TellCooldown;
             }
         }

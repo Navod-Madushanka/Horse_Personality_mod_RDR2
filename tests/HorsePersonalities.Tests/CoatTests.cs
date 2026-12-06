@@ -454,7 +454,9 @@ namespace HorsePersonalities.Tests
         [Fact]
         public void RestlessAndTrailSnob()
         {
-            Assert.Equal(BehaviorAction.Agitate, S(With(Signature.Restless), Riding(still: T.RestlessSeconds)).Action);
+            var book = new CooldownBook(T, 0);
+            Assert.Equal(BehaviorAction.Fidget, S(With(Signature.Restless), Riding(still: T.RestlessSeconds), cd: book).Action);
+            Assert.True(new SignatureBrain(T, () => 0).Decide(1, With(Signature.Restless), Riding(still: T.RestlessSeconds), 0.25, book, T.StandingFidgetCooldown - 1).IsNone);
             Assert.True(S(With(Signature.Restless), Riding(still: T.RestlessSeconds - 1)).IsNone);
             var walk = Riding(speed: 1.5); walk.WalkingSeconds = T.TrailSnobSeconds;
             Assert.Equal(BehaviorAction.Snub, S(With(Signature.TrailSnob), walk).Action);

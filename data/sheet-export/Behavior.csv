@@ -33,6 +33,7 @@ Unbreakable throw after seconds,5,Seconds into breaking before an Unbreakable ho
 Spook cooldown,60,Seconds between two spooks of one horse.
 Buck cooldown,90,Seconds between two bucks or refusals.
 Kick cooldown,60,Seconds between two kicks.
+Standing fidget cooldown,120,"After one standing-still restlessness (Restless, Impatient, Head-tosser) a horse has none of the three again for this many seconds."
 Tell cooldown,30,"Seconds between small tells (a snort, a look at a threat)."
 Behavior gap,20,Shortest gap between any two behaviors of one horse.
 Threat quiet seconds,20,"A horse judges a threat once: each predator when it comes in range, gunfire once per gunfight. The gunfight is over after this many quiet seconds."
@@ -56,7 +57,7 @@ Reaction bond soften,0.2,Each bond level above 1 lowers the reaction chance by t
 Picky love share,0.34,Picky eater: share of treats it loves (by its seed and the item).
 Picky dislike share,0.33,Picky eater: share of treats it ignores; the rest are ordinary.
 Impatient after seconds,45,Demeanor Impatient: starts fidgeting after standing this long with you nearby.
-Impatient rate,0.5,Demeanor Impatient: fidgets per minute per point of Impatient.
+Impatient rate,0.5,Demeanor Impatient: snort-and-glance fidgets per minute per point of Impatient (at most one per Standing fidget cooldown).
 Alert rate,0.4,Demeanor Alert: looks around per minute per point of Alert.
 Fussy dirt rank,2,Demeanor Fussy: dirtiness rank at or above which it is unhappy (guess: Phase 7 checks the scale).
 Fussy rate,0.5,Demeanor Fussy: unhappy snorts per minute per point of Fussy while dirty.
@@ -111,7 +112,7 @@ Danger memory seconds,60,"Unhurried: seconds after a threat, gunfire or fight th
 Jealous range,20,Jealous: it notices you with another horse within this range (m).
 Jealous chance,0.8,"Jealous: chance it calls and stamps when you pat, brush, feed or ride another horse."
 Restless seconds,10,Restless: seconds standing still (you on it or near) before it starts fidgeting.
-Restless rate,1.5,"Restless: stomps, snorts and head tosses per minute while it's kept standing."
+Restless rate,1.5,"Restless: snort-and-glance fidgets per minute while it's kept standing (at most one per Standing fidget cooldown)."
 Trail snob seconds,30,Trail snob: seconds of walking before a casual ride insults it.
 Trail snob rate,0.5,Trail snob: insulted snorts per minute after that.
 War horse range,5,War horse: an enemy within this range (m) gets attacked while you're off it.
@@ -146,6 +147,7 @@ Beggar rate,1,Apple beggar: asks per minute after that.
 Balk rate,2,"Balker: refusals per minute on a steep climb (Hill climb speed) or in water, however hard you spur."
 Strict seconds,30,Strict: seconds it refuses to sprint after you ride it into something.
 Strict ratio,2,Strict: the pace cap when you spur during that time (move blend ratio: 2 trot).
+Sixth sense gap seconds,20,"Sixth sense: a warning snort at most this often, so a pack of predators gets one snort, not one each."
 Sixth sense range,60,"Sixth sense: a predator within this range (m), but beyond Predator range, gets a warning snort and a look."
 Night stare rate,0.5,Night stare: stares at an empty spot per minute at night while standing near you.
 Night stare seconds,6,Night stare: how long the stare lasts.

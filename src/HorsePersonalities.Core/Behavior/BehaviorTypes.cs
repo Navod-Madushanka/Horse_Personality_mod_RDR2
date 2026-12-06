@@ -28,13 +28,15 @@ namespace HorsePersonalities.Core.Behavior
         SideStep,
         // Kentucky Saddler coats: BailOut (throw the rider, then trot away from the threat).
         BailOut,
+        // Standing-still restlessness (Restless, Impatient): a snort and a few glances about, not the agitated state.
+        Fidget,
     }
 
     [Flags]
     public enum PushKind { None = 0, LowStaminaSpur = 1, LongSprint = 2, HardStop = 4 }
 
     /// <summary>Cooldown groups (Behavior tab: Spook, Buck, Kick, Tell cooldowns).</summary>
-    public enum BehaviorGroup { Spook, Buck, Kick, Tell, Quirk, Signature }
+    public enum BehaviorGroup { Spook, Buck, Kick, Tell, Quirk, Signature, Standing }
 
     /// <summary>One check's view of a horse, built by the game layer every 250 ms.</summary>
     public struct HorseSituation

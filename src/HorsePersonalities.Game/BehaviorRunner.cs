@@ -92,6 +92,8 @@ namespace HorsePersonalities.Game
         private readonly Queue<(double At, double Heading)> _headings = new Queue<(double, double)>();
         // Phase 8: experience counting.
         private readonly Dictionary<int, double> _lastGunfightAt = new Dictionary<int, double>();
+        private readonly Dictionary<int, double> _lastPredatorEncounterAt = new Dictionary<int, double>();
+        private readonly Dictionary<int, double> _lastSensedAt = new Dictionary<int, double>();
         private readonly Dictionary<int, double> _lastSprintAt = new Dictionary<int, double>();
         private readonly Dictionary<int, double> _minutesSinceSave = new Dictionary<int, double>();
         private bool _wasSprinting;
@@ -550,9 +552,12 @@ namespace HorsePersonalities.Game
                 _registry.ExperienceChanged(record);
                 _log.Info(Log, $"{record.Id}: gunfight counted ({e.Gunfights:0.#} so far)");
             }
-            if (predator)
+            // A pack is one encounter: each wolf still judges the horse's fear on its own, but the experience counts once
+            // per Predator gap (seven wolves in ten seconds had filled a horse's whole predator skill).
+            if (predator && (!_lastPredatorEncounterAt.TryGetValue(horse, out double lp) || now - lp >= st.PredatorGapSeconds))
             {
                 e.Predators += k;
+                _lastPredatorEncounterAt[horse] = now;
                 _registry.ExperienceChanged(record);
                 _log.Info(Log, $"{record.Id}: predator encounter counted ({e.Predators:0.#} so far)");
             }
@@ -696,7 +701,14 @@ namespace HorsePersonalities.Game
                     double reach = _catalog.IsSnake(model) ? snakeRange : _t.PredatorRange;
                     if (dist <= reach && _threats.IsNew(horse, "predator " + ped, now) && r.NewPredator == 0) r.NewPredator = ped;
                     else if (p.Has(Signature.SixthSense) && dist > reach && dist <= _t.SixthSenseRange && r.SensedPredator == 0
-                        && _threats.IsNew(horse, "sensed " + ped, now)) r.SensedPredator = ped;
+                        && _threats.IsNew(horse, "sensed " + ped, now)
+                        // A pack is one warning: every animal is marked as sensed above, but only the first one within the
+                        // gap gets the snort (five wolves had made five snorts a quarter of a second apart).
+                        && (!_lastSensedAt.TryGetValue(horse, out double ls) || now - ls >= _t.SixthSenseGapSeconds))
+                    {
+                        r.SensedPredator = ped;
+                        _lastSensedAt[horse] = now;
+                    }
                     if (p.Has(Signature.Curious) && dist <= _t.CuriousRange && r.CuriousTarget == 0) r.CuriousTarget = ped;
                     continue;
                 }
@@ -867,6 +879,17 @@ namespace HorsePersonalities.Game
                     _game.HorseAgitate(horse, false);
                     if (target != 0) _game.LookAtEntity(horse, target, 4000);
                     break;
+                case BehaviorAction.Fidget:
+                {
+                    // Restlessness without the agitated state: a snort, then a glance off to one side and back to the other.
+                    Vocal(horse, "SNORT");
+                    Vec3 at = _game.GetPosition(horse), f = _game.GetForward(horse);
+                    double side = _random.NextDouble() < 0.5 ? -1 : 1;
+                    Vec3 SpotAt(double s) => new Vec3((float)(at.X + 4 * f.X - s * 4 * f.Y), (float)(at.Y + 4 * f.Y + s * 4 * f.X), at.Z + 1.5f);
+                    _game.LookAtPoint(horse, SpotAt(side), 1600);
+                    Schedule(1.8, "fidget glance", () => _game.LookAtPoint(horse, SpotAt(-side), 1600));
+                    break;
+                }
                 case BehaviorAction.StareAtNothing:
                 {
                     // Trigger 62: a spot about 6 m away, off to one side, where there is nothing to see.

@@ -57,8 +57,11 @@ namespace HorsePersonalities.Core.Behavior
                     if (roll < _t.KickerChance)
                         return Use(horse, BehaviorAction.KickNpc, BehaviorGroup.Quirk, $"Kicker: someone (or a dog) behind it, witnesses or not; the law may come: roll {F3(roll)} vs {F3(_t.KickerChance)}", s.NpcBehind, cd, now);
                 }
-                if (Has(p, Quirk.HeadTosser) && still && Chance(_t.HeadTosserRate, dt))
+                if (Has(p, Quirk.HeadTosser) && still && cd.Ready(horse, BehaviorGroup.Standing, now) && Chance(_t.HeadTosserRate, dt))
+                {
+                    cd.Used(horse, BehaviorGroup.Standing, now);
                     return Use(horse, BehaviorAction.Agitate, BehaviorGroup.Quirk, "Head-tosser: standing still", 0, cd, now);
+                }
                 if (Has(p, Quirk.Nosy) && s.PasserBy != 0 && Chance(_t.NosyRate, dt))
                     return Use(horse, BehaviorAction.LookAt, BehaviorGroup.Quirk, "Nosy: someone passing", s.PasserBy, cd, now);
                 if (Has(p, Quirk.Chatterbox) && Chance(_t.ChatterboxRate * (s.OtherHorseNear ? _t.ChatterboxHorseNearMultiplier : 1), dt))
@@ -68,8 +71,12 @@ namespace HorsePersonalities.Core.Behavior
 
             if (demeanor != null && cd.Ready(horse, BehaviorGroup.Tell, now))
             {
-                if (demeanor.Impatient > 0 && s.StandingStillSeconds >= _t.ImpatientAfterSeconds && Chance(_t.ImpatientRate * demeanor.Impatient, dt))
-                    return Use(horse, BehaviorAction.Agitate, BehaviorGroup.Tell, $"demeanor Impatient {demeanor.Impatient:0.#}: kept standing {s.StandingStillSeconds:0} s", 0, cd, now);
+                if (demeanor.Impatient > 0 && s.StandingStillSeconds >= _t.ImpatientAfterSeconds && cd.Ready(horse, BehaviorGroup.Standing, now)
+                    && Chance(_t.ImpatientRate * demeanor.Impatient, dt))
+                {
+                    cd.Used(horse, BehaviorGroup.Standing, now);
+                    return Use(horse, BehaviorAction.Fidget, BehaviorGroup.Tell, $"demeanor Impatient {demeanor.Impatient:0.#}: kept standing {s.StandingStillSeconds:0} s", 0, cd, now);
+                }
                 if (demeanor.Fussy > 0 && s.DirtRank >= _t.FussyDirtRank && Chance(_t.FussyRate * demeanor.Fussy, dt))
                     return Use(horse, BehaviorAction.Snort, BehaviorGroup.Tell, $"demeanor Fussy {demeanor.Fussy:0.#}: dirty (rank {s.DirtRank})", 0, cd, now);
                 if (demeanor.Alert > 0 && s.PasserBy != 0 && Chance(_t.AlertRate * demeanor.Alert, dt))

@@ -1,7 +1,8 @@
 Setting,Value,What it does
 Gunfight step,0.08,Gunfire skill per gunfight at learning rate 1: about 12 gunfights for a full skill (War breeds 1.5: 8).
-Predator step,0.08,Predator skill per predator encounter at learning rate 1.
+Predator step,0.08,Predator skill per predator encounter at learning rate 1 (a pack counts once, see Predator gap seconds).
 Gunfight gap seconds,60,Gunfire within this many seconds of the last counted gunfight is the same gunfight.
+Predator gap seconds,60,"A predator within this many seconds of the last counted encounter is the same encounter: a pack of wolves counts once."
 Skill courage bonus,2,Courage a full skill adds in its own situation only (gunfire skill: gunfire and explosions; predator skill: predators).
 Speed per gallop minute,0.02,Speed skill per minute at a gallop at learning rate 1: about 50 minutes for a full skill.
 Acceleration per sprint,0.02,Acceleration skill per sprint at learning rate 1: about 50 sprints.

@@ -6,7 +6,7 @@ Written Nov 28, 2026. Built and unit tested (539 tests pass); not run in game ye
 
 - **Experience, per permanent horse,** saved in `horses.json` as `experience`: gunfights, predator encounters, minutes ridden, minutes at a gallop, sprints. Older files load with none.
   - A gunfight is gunfire or an explosion near the horse while you ride it or stand by it, at most one per *Gunfight gap* (60 s).
-  - A predator encounter is a predator first seen within Predator range.
+  - A predator encounter is a predator first seen within Predator range, at most one per *Predator gap* (60 s) so a pack counts once (Dec 6, 2026).
   - Ridden and gallop minutes count while you ride. A sprint is a sprint press from below a gallop, at most one per *Sprint gap* (10 s).
   - Nothing counts in missions or cutscenes. The file is written after each gunfight or predator, and every 5 minutes of riding.
   - `ExperienceSpeed` in the INI (default 1, up to 100) multiplies everything, to test growth without riding for hours.

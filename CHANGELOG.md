@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Standing still is calmer (Dec 6, 2026, after in-game testing)
+- Standardbreds (Restless, the breed's Impatient demeanor and Head-tosser) were agitated again and again whenever you stood still. Restless and Impatient now show their restlessness as a snort and a glance to each side instead of the agitated state, and all three share one long *Standing fidget cooldown* (300 s, a new Behavior tab row), so a standing horse fidgets once in a while.
+
+### Sixth sense warns once per pack (Dec 6, 2026, after in-game testing)
+- A pack of predators made one snort each, three to five a quarter of a second apart. The warning now plays at most once per *Sixth sense gap seconds* (20, a new Behavior tab row). Every animal still counts as sensed, so none warns again later.
+
+### Predator skill counts a pack once (Dec 6, 2026, after in-game testing)
+- Each wolf used to count as its own predator encounter, so one pack (seven wolves in ten seconds) nearly filled a horse's predator skill. Encounters now count at most once per *Predator gap seconds* (60, a new Skills tab row). Every wolf still gets its own fear check.
+
 ### Slow horses stay useful (Dec 6, 2026, after in-game testing)
 - **Lazy pace and Unhurried** no longer cap the pace all the time. The horse gallops normally until its stamina bar runs low (10%), then sulks at a trot (a walk unspurred) until it's back to 95% and at least 90 s have passed, so a pat or calming that refills the bar can't cut it short. Danger and a loved treat still lift it.
 - **Every pace cap has a 20-minute cooldown** after it ends: the tired sulk, Hill crawler, Town dawdler and Strict. Hill crawler, Town dawdler and Strict also last at most 60 s each time.

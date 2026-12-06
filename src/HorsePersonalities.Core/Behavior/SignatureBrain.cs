@@ -236,8 +236,9 @@ namespace HorsePersonalities.Core.Behavior
                 candidates.Add((BehaviorAction.SnackStop, _t.SnackMagnetRate, "Snack magnet: spotted something tasty", 0));
             if (p.Has(Signature.Clumsy) && s.Mounted && s.SpeedMs >= _t.WalkSpeed && s.SpeedMs < _t.GallopSpeed)
                 candidates.Add((BehaviorAction.Skid, _t.ClumsyRate, "Clumsy: tripped over its own hooves", 0));
-            if (p.Has(Signature.Restless) && (s.Mounted || s.PlayerNear) && s.StandingStillSeconds >= _t.RestlessSeconds)
-                candidates.Add((BehaviorAction.Agitate, _t.RestlessRate, $"Restless: kept standing {s.StandingStillSeconds:0} s", 0));
+            if (p.Has(Signature.Restless) && (s.Mounted || s.PlayerNear) && s.StandingStillSeconds >= _t.RestlessSeconds
+                && cooldowns.Ready(horse, BehaviorGroup.Standing, now))
+                candidates.Add((BehaviorAction.Fidget, _t.RestlessRate, $"Restless: kept standing {s.StandingStillSeconds:0} s", 0));
             if (p.Has(Signature.TrailSnob) && walking && s.WalkingSeconds >= _t.TrailSnobSeconds)
                 candidates.Add((BehaviorAction.Snub, _t.TrailSnobRate, $"Trail snob: {s.WalkingSeconds:0} s of walking is beneath it", 0));
             if (p.Has(Signature.Snob) && s.LowerTierHorse != 0)
@@ -301,6 +302,7 @@ namespace HorsePersonalities.Core.Behavior
                 if (roll < chance)
                 {
                     Decision d = Use(horse, c.Action, $"{c.Why}: {F3(c.PerMinute)}/min", cooldowns, now);
+                    if (c.Action == BehaviorAction.Fidget) cooldowns.Used(horse, BehaviorGroup.Standing, now);
                     d.Target = c.Target;
                     return d;
                 }
