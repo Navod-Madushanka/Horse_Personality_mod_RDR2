@@ -409,6 +409,9 @@ namespace HorsePersonalities.Tests
         public void GuardDogStompsAtStrangersEvenWithYouFarAway()
         {
             Assert.True(SignatureBrain.WatchedFar(With(Signature.GuardDog)));
+            Assert.True(SignatureBrain.KeepsFollowing(With(Signature.GuardDog)));
+            Assert.True(SignatureBrain.KeepsFollowing(With(Signature.WarHorse)));
+            Assert.False(SignatureBrain.KeepsFollowing(With(Signature.Vain)));
             var away = new SignatureSituation { PlayerDistance = 200, GuardTarget = 3 };
             Assert.Equal(BehaviorAction.SquareUp, S(With(Signature.GuardDog), away).Action);
             var riding = Riding(); riding.GuardTarget = 3;
@@ -471,6 +474,16 @@ namespace HorsePersonalities.Tests
             var fight = new HorseSituation { Mounted = true, Threat = Threat.Gunfire, InFight = true, GameHour = 12, BondLevel = 2 };
             Assert.True(brain.Decide(1, With(Signature.WarHorse), fight, 0.25, new CooldownBook(T, 120), 0).IsNone);
             Assert.False(brain.Decide(1, With(), fight, 0.25, new CooldownBook(T, 120), 0).IsNone);
+            // Hard riding in a fight doesn't buck you either (the log: ThrowRider, pushed HardStop, mid-gunfight).
+            var pushed = new HorseSituation { Mounted = true, InFight = true, Pushed = PushKind.HardStop, GameHour = 12, BondLevel = 2 };
+            Assert.True(brain.Decide(1, With(Signature.WarHorse), pushed, 0.25, new CooldownBook(T, 120), 0).IsNone);
+            Assert.False(brain.Decide(1, With(), pushed, 0.25, new CooldownBook(T, 120), 0).IsNone);
+            pushed.Pushed = PushKind.LongSprint;
+            Assert.True(brain.Decide(1, With(Signature.WarHorse), pushed, 0.25, new CooldownBook(T, 120), 0).IsNone);
+            // A Racer is never slowed for being pushed, in a fight or not: it runs until its stamina ends.
+            var run = new HorseSituation { Mounted = true, Pushed = PushKind.LongSprint, GameHour = 12, BondLevel = 2 };
+            Assert.NotEqual(BehaviorAction.WindDown, brain.Decide(1, With(Signature.Racer), run, 0.25, new CooldownBook(T, 120), 0).Action);
+            Assert.Equal(BehaviorAction.WindDown, brain.Decide(1, With(), run, 0.25, new CooldownBook(T, 120), 0).Action);
             var off = new SignatureSituation { PlayerNear = true, NearEnemy = 21 };
             var d = S(With(Signature.WarHorse), off);
             Assert.Equal(BehaviorAction.Brawl, d.Action);

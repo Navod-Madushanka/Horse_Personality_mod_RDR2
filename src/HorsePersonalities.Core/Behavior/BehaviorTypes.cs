@@ -30,6 +30,8 @@ namespace HorsePersonalities.Core.Behavior
         BailOut,
         // Standing-still restlessness (Restless, Impatient): a snort and a few glances about, not the agitated state.
         Fidget,
+        // Pushed hard (a long sprint, spurring when tired): a snort, then a gradual slowdown to a walk instead of a buck.
+        WindDown,
     }
 
     [Flags]

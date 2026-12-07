@@ -152,6 +152,8 @@ namespace HorsePersonalities.Game
         public const ulong IS_ANY_SPEECH_PLAYING = 0x729072355FA39EC9;
         /// <summary>AUDIO::PLAY_PED_AMBIENT_SPEECH_NATIVE(int speaker, ScriptedSpeechParams* params) -> bool. Struct: 8 slots of 8 bytes.</summary>
         public const ulong PLAY_PED_AMBIENT_SPEECH_NATIVE = 0x8E04FEDD28D42462;
+        /// <summary>ATTRIBUTE::_SET_ATTRIBUTE_CORE_VALUE(int ped, int coreIndex, int value) -> void (hash from the community native list; UNVERIFIED here, Racer calm stamina tests it)</summary>
+        public const ulong SET_ATTRIBUTE_CORE_VALUE = 0xC6258F41D86676E0;
         /// <summary>PED::_GET_PED_STAMINA_NORMALIZED(int ped) -> float (stamina / unlocked max)</summary>
         public const ulong GET_PED_STAMINA_NORMALIZED = 0x22F2A386D43048A9;
         /// <summary>ENTITY::IS_ENTITY_IN_WATER(int entity) -> bool</summary>

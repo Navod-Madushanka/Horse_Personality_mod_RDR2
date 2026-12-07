@@ -165,6 +165,8 @@ namespace HorsePersonalities.Core.GameApi
         int GetCoreValue(int ped, AttributeCore core);
         /// <summary>_GET_PED_STAMINA_NORMALIZED: the stamina bar, 0 to 1 (Dec 6, 2026: Lazy pace and Unhurried tire; trigger 69 checks the scale).</summary>
         float GetStaminaNormalized(int ped);
+        /// <summary>Gives the ped's stamina core points back (0-100 scale, clamped). Racer: calming refills stamina.</summary>
+        void AddStamina(int ped, int points);
 
         // ---- Behaviors (Phase 1 trigger candidates) ----
         void PlayVocalization(int ped, string vocalizationName);

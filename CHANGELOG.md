@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Pushing a horse slows it down; it never bucks you for it (Dec 7, 2026)
+- Pushed hard (a long sprint, spurring at low stamina) a horse now snorts and slows down gradually, from a gallop to a walk over 8 seconds, holds that for 6, then lets you run again. It no longer throws you or stops dead. A hard stop only earns a snort. The roll (Push buck chance, Temper slope) is unchanged. New Behavior rows *Wind down seconds*, *Wind down hold seconds* and *Wind down ratio*.
+- A War horse in a fight is never slowed for being pushed. A Racer is never slowed at all: it runs until its stamina ends, and any calming gives back 35 stamina points (*Racer calm stamina*; the stamina-setting native is unverified until tested).
+- Scared horses (a Temper +1 or more horse spooked by gunfire or a predator, outside a War horse fight) can still buck you; only the push buck is gone.
+
+### Bodyguards keep following; feeding never agitates (Dec 7, 2026)
+- Horses with the Shadow quirk, Guard dog or War horse keep following you on foot (within 80 m, re-told every 5 s) instead of stopping after 6 seconds. New Behavior rows *Bodyguard follow range* and *Bodyguard follow refresh*.
+- A grumpy horse no longer agitates when fed: a gruff snort at most.
+
+### Grumpy horses snort at brushing (Dec 7, 2026, after in-game testing)
+- A grumpy horse (Temper +0.75 or more) used to stamp and agitate at every brushing. It now only snorts, and loses its patience on the third brushing in a row (two new Behavior tab rows: *Brush streak agitate*, 3, and *Brush streak seconds*, 120). A pat, a treat or calming in between starts the count again. Hates brushing still agitates every time.
+
 ### Standing still is calmer (Dec 6, 2026, after in-game testing)
 - Standardbreds (Restless, the breed's Impatient demeanor and Head-tosser) were agitated again and again whenever you stood still. Restless and Impatient now show their restlessness as a snort and a glance to each side instead of the agitated state, and all three share one long *Standing fidget cooldown* (300 s, a new Behavior tab row), so a standing horse fidgets once in a while.
 

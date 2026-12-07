@@ -188,6 +188,9 @@ namespace HorsePersonalities.Game
             Function.Call<int>(Natives.GET_DEFAULT_ATTRIBUTE_POINTS_NEEDED_FOR_RANK, GetModel(horse), (int)PedAttribute.Bonding, rank);
 
         public int GetCoreValue(int ped, AttributeCore core) => Function.Call<int>(Natives.GET_ATTRIBUTE_CORE_VALUE, ped, (int)core);
+        public void AddStamina(int ped, int points) =>
+            Function.Call(Natives.SET_ATTRIBUTE_CORE_VALUE, ped, (int)AttributeCore.Stamina,
+                System.Math.Max(0, System.Math.Min(100, GetCoreValue(ped, AttributeCore.Stamina) + points)));
         public float GetStaminaNormalized(int ped) => Function.Call<float>(Natives.GET_PED_STAMINA_NORMALIZED, ped);
 
         // ---- Phase 8b: people admiring the horse ----

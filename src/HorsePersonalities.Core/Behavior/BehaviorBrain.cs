@@ -82,14 +82,17 @@ namespace HorsePersonalities.Core.Behavior
                     return Use(horse, BehaviorAction.LookAtThreat, BehaviorGroup.Tell, $"tell: {s.Threat}, timid (Courage {F(t.Courage)})", cooldowns, now);
             }
 
-            // 2. Pushed while ridden.
-            if (s.Mounted && s.Pushed != PushKind.None && cooldowns.Ready(horse, BehaviorGroup.Buck, now))
+            // 2. Pushed while ridden (a War horse in a fight never bucks you for hard riding either).
+            // Pushing never bucks or stops the horse dead: a sprint push winds it down gradually, a hard stop earns a snort.
+            // A War horse in a fight and a Racer ignore it.
+            if (!battle && !p.Has(Breeds.Signature.Racer) && s.Mounted && s.Pushed != PushKind.None && cooldowns.Ready(horse, BehaviorGroup.Buck, now))
             {
                 double chance = Math.Min(_t.MaxPushBuckChance, _t.PushBuckChance * Math.Exp(_t.TemperSlope * t.Temper));
                 double roll = _random();
                 if (roll < chance)
                 {
-                    BehaviorAction a = t.Temper >= 1 ? BehaviorAction.ThrowRider : BehaviorAction.QuickStop;
+                    bool sprint = (s.Pushed & (PushKind.LongSprint | PushKind.LowStaminaSpur)) != 0;
+                    BehaviorAction a = sprint ? BehaviorAction.WindDown : BehaviorAction.Snort;
                     return Use(horse, a, BehaviorGroup.Buck, $"pushed ({s.Pushed}), Temper {F(t.Temper)}: roll {F3(roll)} vs {F3(chance)}", cooldowns, now);
                 }
             }

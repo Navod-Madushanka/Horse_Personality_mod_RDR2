@@ -361,7 +361,7 @@ Reactions come from Bond affinity and Temper, soften as trust grows, and play ri
 |  | Affectionate | Aloof | Grumpy |
 | --- | --- | --- | --- |
 | Pat | Ears up, soft nicker | Looks away | Ears back, head toss |
-| Brush | Stands still | Fidgets | Stamps, may kick if you go behind |
+| Brush | Stands still | Fidgets | A gruff snort; the third brushing in a row (within 2 minutes of each other) stamps. May kick if you go behind |
 | Feed | Happy sound, bigger for its favorite | Eats, no reaction | Head toss after |
 | Calm when spooked | Settles fast | Settles slowly | Fights it |
 

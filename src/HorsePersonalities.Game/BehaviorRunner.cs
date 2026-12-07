@@ -94,6 +94,10 @@ namespace HorsePersonalities.Game
         private readonly Dictionary<int, double> _lastGunfightAt = new Dictionary<int, double>();
         private readonly Dictionary<int, double> _lastPredatorEncounterAt = new Dictionary<int, double>();
         private readonly Dictionary<int, double> _lastSensedAt = new Dictionary<int, double>();
+        private readonly Dictionary<int, double> _followedAt = new Dictionary<int, double>();
+        private int _windHorse;
+        private double _windStart = -1;
+        private readonly Dictionary<int, (int Count, double At)> _brushStreak = new Dictionary<int, (int, double)>();
         private readonly Dictionary<int, double> _lastSprintAt = new Dictionary<int, double>();
         private readonly Dictionary<int, double> _minutesSinceSave = new Dictionary<int, double>();
         private bool _wasSprinting;
@@ -165,10 +169,16 @@ namespace HorsePersonalities.Game
                 }
                 else if (e.Hash == GameEvents.PedAnimalInteraction.Hash && e.Data.Length >= 3 && e.Data[0] == player)
                     OnInteraction((int)e.Data[1], unchecked((uint)e.Data[2]));
-                else if (e.Hash == GameEvents.CalmPed.Hash && e.Data.Length >= 4 && e.Data[0] == player && e.Data[3] != 0)
+                else if (e.Hash == GameEvents.CalmPed.Hash && e.Data.Length >= 4 && e.Data[0] == player)
                 {
                     int horse = (int)e.Data[1];
-                    if (_lastSpook.TryGetValue(horse, out double at) && _now - at <= CalmAfterSpookWindow) Care(horse, CareKind.Calm, 0);
+                    // Racer: any calming gives stamina back (it runs until its stamina ends, calming refills it).
+                    if (_lastHold == null && TryRecord(horse, out HorseRecord racer, out _) && racer.Personality.Has(Signature.Racer) && _t.RacerCalmStamina > 0)
+                    {
+                        _game.AddStamina(horse, _t.RacerCalmStamina);
+                        _log.Info(Log, $"{racer.Id}: Racer: calming gives back {_t.RacerCalmStamina} stamina");
+                    }
+                    if (e.Data[3] != 0 && _lastSpook.TryGetValue(horse, out double at) && _now - at <= CalmAfterSpookWindow) Care(horse, CareKind.Calm, 0);
                 }
             }
         }
@@ -259,9 +269,18 @@ namespace HorsePersonalities.Game
                 sulking = false;
                 _log.Info(Log, $"{record.Id}: Grudge: forgiven for a treat");
             }
+            // Brushings in a row: each within Brush streak seconds of the last, with no pat, treat or calming between.
+            int streak = 1;
+            if (kind == CareKind.Brush)
+            {
+                if (_brushStreak.TryGetValue(horse, out var bs) && _now - bs.At <= _t.BrushStreakSeconds) streak = bs.Count + 1;
+                _brushStreak[horse] = (streak, _now);
+            }
+            else _brushStreak.Remove(horse);
             var (first, second, cause) = _care.React(record.Personality, DemeanorOf(record.Personality, d), kind, d.FeatureBond, item,
                 CoatOf(record.Personality, d), _catalog.TreatName(item), sulking,
-                record.Personality.Has(Signature.CrowdShy) && _game.GetClosestHumanPed(horse, (float)_t.CrowdShyStrangerRange, _game.PlayerPed) != 0);
+                record.Personality.Has(Signature.CrowdShy) && _game.GetClosestHumanPed(horse, (float)_t.CrowdShyStrangerRange, _game.PlayerPed) != 0,
+                streak);
             // Bribable: a treat it loves buys a couple of minutes of sprinting uphill.
             string fed = _catalog.TreatName(item);
             Coat coatFed = CoatOf(record.Personality, d);
@@ -307,6 +326,13 @@ namespace HorsePersonalities.Game
             Personality p = record.Personality;
             // Far away, only Escape artist and Wanderlust are watched (they need you gone).
             bool far = !mounted && !near;
+            // Bodyguards (Shadow, Guard dog, War horse) keep following you on foot, re-told every few seconds.
+            if (!mounted && _lastHold == null && SignatureBrain.KeepsFollowing(p) && playerDistance <= _t.BodyguardFollowRange
+                && playerDistance > _t.ShadowTriggerDistance && (!_followedAt.TryGetValue(horse, out double lf) || nowSeconds - lf >= _t.BodyguardFollowRefresh))
+            {
+                _followedAt[horse] = nowSeconds;
+                _game.FollowEntity(horse, player, 2.0f, (int)(_t.BodyguardFollowRefresh * 2000));
+            }
             if (far) _lastPlayerDistance = -1;
             if (far && !SignatureBrain.WatchedFar(p)) return;
 
@@ -457,6 +483,15 @@ namespace HorsePersonalities.Game
             double? tiredTrot = tired ? _signatures.TiredCap(p, mounted, true, true, nowSeconds - _lastDangerAt, bribedNow) : null;
             _lazyRatio = dawdle.HasValue ? (float)dawdle.Value : crawl.HasValue ? (float)crawl.Value : tiredWalk.HasValue ? (float)tiredWalk.Value : 0f;
             _unhurriedRatio = dawdle.HasValue ? (float)dawdle.Value : crawl.HasValue ? (float)crawl.Value : tiredTrot.HasValue ? (float)tiredTrot.Value : hurry.HasValue ? (float)hurry.Value : 0f;
+            // Pushed hard: a gradual slowdown from a gallop to the wind down ratio, held a few seconds, then released.
+            if (_windStart >= 0 && (!mounted || _windHorse != horse || nowSeconds - _windStart >= _t.WindDownSeconds + _t.WindDownHoldSeconds)) _windStart = -1;
+            if (_windStart >= 0)
+            {
+                double f = Math.Min(1.0, (nowSeconds - _windStart) / _t.WindDownSeconds);
+                float wind = (float)(3.0 + (_t.WindDownRatio - 3.0) * f);
+                _lazyRatio = _lazyRatio > 0 ? Math.Min(_lazyRatio, wind) : wind;
+                _unhurriedRatio = _unhurriedRatio > 0 ? Math.Min(_unhurriedRatio, wind) : wind;
+            }
             if (_lazyRatio > 0 || _unhurriedRatio > 0) _lazyHorse = horse;
             if (decision.IsNone && p.Signatures.Count > 0)
             {
@@ -833,8 +868,9 @@ namespace HorsePersonalities.Game
                     Schedule(1.5, "end kick", () => _game.ClearTasks(horse));
                     break;
                 case BehaviorAction.Follow:
-                    _game.FollowEntity(horse, player, 2.0f, (int)(_t.ShadowFollowSeconds * 1000));
-                    Schedule(_t.ShadowFollowSeconds, "end follow", () => _game.ClearTasks(horse));
+                    // Shadow keeps following you (see Update); the old timed end would cut it off.
+                    _game.FollowEntity(horse, player, 2.0f, (int)(_t.BodyguardFollowRefresh * 2000));
+                    _followedAt[horse] = _now;
                     break;
                 // ---- Phase 7b ----
                 case BehaviorAction.Snub:
@@ -878,6 +914,11 @@ namespace HorsePersonalities.Game
                     Vocal(horse, "CALL");
                     _game.HorseAgitate(horse, false);
                     if (target != 0) _game.LookAtEntity(horse, target, 4000);
+                    break;
+                case BehaviorAction.WindDown:
+                    Vocal(horse, "SNORT");
+                    _windHorse = horse;
+                    _windStart = _now;
                     break;
                 case BehaviorAction.Fidget:
                 {

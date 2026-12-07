@@ -166,12 +166,16 @@ namespace HorsePersonalities.Tests
         // ---- Pushed ----
 
         [Fact]
-        public void PushedHotheadThrowsYouAnAverageHorseRefuses()
+        public void PushedHorsesWindDownAndNeverBuck()
         {
             var s = Riding(speed: 10);
             s.Pushed = PushKind.LongSprint;
-            Assert.Equal(BehaviorAction.ThrowRider, Brain(() => 0).Decide(1, Horse(temper: 1.5), s, 0.25, new CooldownBook(T), 0).Action);
-            Assert.Equal(BehaviorAction.QuickStop, Brain(() => 0).Decide(1, Horse(temper: 0), s, 0.25, new CooldownBook(T), 0).Action);
+            Assert.Equal(BehaviorAction.WindDown, Brain(() => 0).Decide(1, Horse(temper: 1.5), s, 0.25, new CooldownBook(T), 0).Action);
+            Assert.Equal(BehaviorAction.WindDown, Brain(() => 0).Decide(1, Horse(temper: 0), s, 0.25, new CooldownBook(T), 0).Action);
+            s.Pushed = PushKind.LowStaminaSpur;
+            Assert.Equal(BehaviorAction.WindDown, Brain(() => 0).Decide(1, Horse(temper: 2), s, 0.25, new CooldownBook(T), 0).Action);
+            s.Pushed = PushKind.HardStop; // the rider braked hard: a complaint, not another stop
+            Assert.Equal(BehaviorAction.Snort, Brain(() => 0).Decide(1, Horse(temper: 2), s, 0.25, new CooldownBook(T), 0).Action);
         }
 
         [Fact]

@@ -179,14 +179,29 @@ namespace HorsePersonalities.Tests
         [InlineData(0, 1.5, CareKind.Pat, BehaviorAction.Content)]
         [InlineData(0, 1.5, CareKind.Feed, BehaviorAction.Content)]
         [InlineData(0, 1.5, CareKind.Calm, BehaviorAction.None)]
+        [InlineData(1.5, 0, CareKind.Feed, BehaviorAction.Snort)]
         [InlineData(1.5, 0, CareKind.Pat, BehaviorAction.Agitate)]
-        [InlineData(1.5, 0, CareKind.Brush, BehaviorAction.Agitate)]
+        [InlineData(1.5, 0, CareKind.Brush, BehaviorAction.Snort)]
         [InlineData(1.5, 0, CareKind.Calm, BehaviorAction.Agitate)]
         [InlineData(0, -1.5, CareKind.Pat, BehaviorAction.None)]
         [InlineData(0, -1.5, CareKind.Brush, BehaviorAction.Agitate)]
         [InlineData(0, 0, CareKind.Pat, BehaviorAction.None)]
         public void ReactionsMatchThePlansTable(double temper, double bond, CareKind kind, BehaviorAction expected) =>
             Assert.Equal(expected, Care().React(Horse(temper, bond), DemeanorTraits.None, kind, 1, 0).First);
+
+        [Fact]
+        public void AGrumpyHorseOnlySnortsAtBrushingUntilTheThirdInARow()
+        {
+            var care = Care();
+            var grumpy = Horse(1.5, 0);
+            Assert.Equal((BehaviorAction.Snort, BehaviorAction.None), Drop(care.React(grumpy, DemeanorTraits.None, CareKind.Brush, 1, 0, brushStreak: 1)));
+            Assert.Equal((BehaviorAction.Snort, BehaviorAction.None), Drop(care.React(grumpy, DemeanorTraits.None, CareKind.Brush, 1, 0, brushStreak: 2)));
+            Assert.Equal((BehaviorAction.Agitate, BehaviorAction.Snort), Drop(care.React(grumpy, DemeanorTraits.None, CareKind.Brush, 1, 0, brushStreak: 3)));
+            // Pats still toss its head straight away.
+            Assert.Equal(BehaviorAction.Agitate, care.React(grumpy, DemeanorTraits.None, CareKind.Pat, 1, 0).First);
+        }
+
+        private static (BehaviorAction, BehaviorAction) Drop((BehaviorAction First, BehaviorAction Second, string Cause) r) => (r.First, r.Second);
 
         [Fact]
         public void ReactionsSoftenAsTheBondGrows()

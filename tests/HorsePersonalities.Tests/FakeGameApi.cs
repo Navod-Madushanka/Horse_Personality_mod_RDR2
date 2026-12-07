@@ -70,6 +70,8 @@ namespace HorsePersonalities.Tests
         public bool IsHogtied(int ped) => false;
         public bool IsInWater(int entity) => false;
         public float GetStaminaNormalized(int ped) => 1f;
+        public int StaminaAdded;
+        public void AddStamina(int ped, int points) => StaminaAdded += points;
         public HashSet<(int, string)> SpeechLines { get; } = new HashSet<(int, string)>();
         public HashSet<int> Speaking { get; } = new HashSet<int>();
         public List<(int Ped, string Line, string Params, int Listener)> Said { get; } = new List<(int, string, string, int)>();

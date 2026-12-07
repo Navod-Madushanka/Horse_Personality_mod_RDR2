@@ -19,7 +19,7 @@ namespace HorsePersonalities.Core.Behavior
     ///
     ///         | Affectionate          | Aloof           | Grumpy
     ///   Pat   | soft nicker (Content) | looks away (-)  | head toss (Agitate)
-    ///   Brush | stands still, nicker  | fidgets         | stamps (Agitate)
+    ///   Brush | stands still, nicker  | fidgets         | gruff snort; the 3rd in a row stamps (Agitate)
     ///   Feed  | happy, bigger if fav  | eats, nothing   | head toss after
     ///   Calm  | settles (-)           | settles slowly  | fights it (Agitate)
     ///
@@ -70,7 +70,7 @@ namespace HorsePersonalities.Core.Behavior
         /// <param name="coat">The horse's coat design, if it has one: its loved and ignored treats come first.</param>
         /// <param name="treatName">The fed treat's name (data/treats.csv), when the item code is known.</param>
         public (BehaviorAction First, BehaviorAction Second, string Cause) React(Personality p, DemeanorTraits demeanor, CareKind kind, int bondLevel, uint itemHash,
-            Coat coat = null, string treatName = null, bool sulking = false, bool strangerNear = false)
+            Coat coat = null, string treatName = null, bool sulking = false, bool strangerNear = false, int brushStreak = 1)
         {
             if (kind == CareKind.Feed && strangerNear && p.Has(Signature.CrowdShy))
                 return (BehaviorAction.Snort, BehaviorAction.None, "Crowd shy: won't eat in front of strangers");
@@ -112,7 +112,15 @@ namespace HorsePersonalities.Core.Behavior
                     return kind == CareKind.Brush ? (BehaviorAction.Agitate, BehaviorAction.None, why + ": fidgets")
                                                   : (BehaviorAction.None, BehaviorAction.None, why + ": gives nothing back");
                 default: // Grumpy
-                    return (BehaviorAction.Agitate, kind == CareKind.Brush || kind == CareKind.Calm ? BehaviorAction.Snort : BehaviorAction.None, why);
+                    // A brushing only earns a gruff snort; the same brushing again and again (Brush streak agitate in a row)
+                    // finally gets the agitated stamp.
+                    if (kind == CareKind.Brush)
+                        return brushStreak >= _t.BrushStreakAgitate
+                            ? (BehaviorAction.Agitate, BehaviorAction.Snort, why + $": brushing number {brushStreak} in a row is too much")
+                            : (BehaviorAction.Snort, BehaviorAction.None, why + $": a gruff snort (brushing {brushStreak} of {_t.BrushStreakAgitate} before it loses patience)");
+                    // Feeding never agitates a horse: at most a gruff snort.
+                    if (kind == CareKind.Feed) return (BehaviorAction.Snort, BehaviorAction.None, why + ": a gruff snort at the treat");
+                    return (BehaviorAction.Agitate, kind == CareKind.Calm ? BehaviorAction.Snort : BehaviorAction.None, why);
             }
         }
 

@@ -63,6 +63,12 @@ namespace HorsePersonalities.Core.Behavior
         public double NosyRange => _v["nosyRange"];
         public double ShadowTriggerDistance => _v["shadowTriggerDistance"];
         public double ShadowFollowSeconds => _v["shadowFollowSeconds"];
+        public double WindDownSeconds => _v["windDownSeconds"];
+        public double WindDownHoldSeconds => _v["windDownHoldSeconds"];
+        public double WindDownRatio => _v["windDownRatio"];
+        public int RacerCalmStamina => (int)_v["racerCalmStamina"];
+        public double BodyguardFollowRange => _v["bodyguardFollowRange"];
+        public double BodyguardFollowRefresh => _v["bodyguardFollowRefresh"];
         public double WandererDelaySeconds => _v["wandererDelaySeconds"];
         public double WandererPlayerDistance => _v["wandererPlayerDistance"];
         public double WanderSeconds => _v["wanderSeconds"];
@@ -71,6 +77,8 @@ namespace HorsePersonalities.Core.Behavior
         public double ReactionDelaySeconds => _v["reactionDelaySeconds"];
         public double ReactionTraitThreshold => _v["reactionTraitThreshold"];
         public double ReactionChance => _v["reactionChance"];
+        public int BrushStreakAgitate => (int)_v["brushStreakAgitate"];
+        public double BrushStreakSeconds => _v["brushStreakSeconds"];
         public double ReactionBondSoften => _v["reactionBondSoften"];
         public double PickyLoveShare => _v["pickyLoveShare"];
         public double PickyDislikeShare => _v["pickyDislikeShare"];
@@ -252,6 +260,12 @@ namespace HorsePersonalities.Core.Behavior
             ("nosyRange", "Nosy range", 1.0, 100.0, false),
             ("shadowTriggerDistance", "Shadow trigger distance", 0.5, 50.0, false),
             ("shadowFollowSeconds", "Shadow follow seconds", 0.5, 60.0, false),
+            ("windDownSeconds", "Wind down seconds", 1.0, 60.0, false),
+            ("windDownHoldSeconds", "Wind down hold seconds", 0.0, 120.0, false),
+            ("windDownRatio", "Wind down ratio", 0.1, 3.0, false),
+            ("racerCalmStamina", "Racer calm stamina", 0.0, 100.0, true),
+            ("bodyguardFollowRange", "Bodyguard follow range", 5.0, 300.0, false),
+            ("bodyguardFollowRefresh", "Bodyguard follow refresh", 1.0, 60.0, false),
             ("wandererDelaySeconds", "Wanderer delay seconds", 1.0, 600.0, false),
             ("wandererPlayerDistance", "Wanderer player distance", 0.0, 100.0, false),
             ("wanderSeconds", "Wander seconds", 1.0, 120.0, false),
@@ -260,6 +274,8 @@ namespace HorsePersonalities.Core.Behavior
             ("reactionDelaySeconds", "Reaction delay seconds", 0.0, 10.0, false),
             ("reactionTraitThreshold", "Reaction trait threshold", 0.0, 2.0, false),
             ("reactionChance", "Reaction chance", 0.0, 1.0, false),
+            ("brushStreakAgitate", "Brush streak agitate", 1.0, 20.0, true),
+            ("brushStreakSeconds", "Brush streak seconds", 1.0, 3600.0, false),
             ("reactionBondSoften", "Reaction bond soften", 0.0, 0.33, false),
             ("pickyLoveShare", "Picky love share", 0.0, 1.0, false),
             ("pickyDislikeShare", "Picky dislike share", 0.0, 1.0, false),
