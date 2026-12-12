@@ -30,10 +30,10 @@ namespace HorsePersonalities.Tests
         // ---- Quirks ----
 
         [Fact]
-        public void ShadowFollowsWhenYouWalkAway()
+        public void ShadowNoLongerFollowsWhenYouWalkAway()
         {
             var s = Near(); s.PlayerWalkedAway = true;
-            Assert.Equal(BehaviorAction.Follow, Q(Horse(Quirk.Shadow), s).Action);
+            Assert.NotEqual(BehaviorAction.Follow, Q(Horse(Quirk.Shadow), s).Action);
             Assert.True(Q(Horse(Quirk.Nosy), s).IsNone);
         }
 

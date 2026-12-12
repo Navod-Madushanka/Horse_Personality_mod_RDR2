@@ -72,7 +72,7 @@ namespace HorsePersonalities.Core.Behavior
                         else if (s.Mounted)
                         {
                             if (t.Temper >= _t.ScaredBuckTemper && cooldowns.Ready(horse, BehaviorGroup.Buck, now)) { a = BehaviorAction.ThrowRider; g = BehaviorGroup.Buck; why += $", Temper {F(t.Temper)} bucks instead of rearing"; }
-                            else a = t.Courage < _t.RearCourage ? BehaviorAction.Rear : BehaviorAction.Agitate;
+                            else a = RearOrAgitate(horse, t.Courage, cooldowns, now, ref why);
                         }
                         else a = t.Courage < _t.BoltCourage ? BehaviorAction.Bolt : BehaviorAction.LookAtThreat;
                         return Use(horse, a, g, "scared: " + why, cooldowns, now);
@@ -106,10 +106,11 @@ namespace HorsePersonalities.Core.Behavior
                 if (roll < chance)
                 {
                     BehaviorAction a;
+                    string cause = $"spooked at nothing: Nerves {F(t.Nerves)}{factors}, {F3(perMinute)}/min";
                     if (!s.Mounted) a = BehaviorAction.Agitate;
                     else if (s.SpeedMs >= _t.GallopSpeed) a = BehaviorAction.Skid;
-                    else a = t.Courage < _t.RearCourage ? BehaviorAction.Rear : BehaviorAction.Agitate;
-                    return Use(horse, a, BehaviorGroup.Spook, $"spooked at nothing: Nerves {F(t.Nerves)}{factors}, {F3(perMinute)}/min", cooldowns, now);
+                    else a = RearOrAgitate(horse, t.Courage, cooldowns, now, ref cause);
+                    return Use(horse, a, BehaviorGroup.Spook, cause, cooldowns, now);
                 }
             }
 
@@ -122,6 +123,19 @@ namespace HorsePersonalities.Core.Behavior
                     return Use(horse, BehaviorAction.Kick, BehaviorGroup.Kick, $"you lingered behind it, Temper {F(t.Temper)}: roll {F3(roll)} vs {F3(chance)}", cooldowns, now);
             }
             return Decision.None;
+        }
+
+        /// <summary>A timid horse rears, but only once per Rear cooldown: later scares in that time are an agitated stamp.</summary>
+        private BehaviorAction RearOrAgitate(int horse, double courage, CooldownBook cooldowns, double now, ref string why)
+        {
+            if (courage >= _t.RearCourage) return BehaviorAction.Agitate;
+            if (!cooldowns.RearReady(horse, now))
+            {
+                why += $", already reared within {_t.RearCooldown / 60:0.#} min: stamps instead";
+                return BehaviorAction.Agitate;
+            }
+            cooldowns.RearUsed(horse, now);
+            return BehaviorAction.Rear;
         }
 
         /// <summary>Chance to spook at a threat: logistic in Courage, Threat spook chance at Courage 0.</summary>

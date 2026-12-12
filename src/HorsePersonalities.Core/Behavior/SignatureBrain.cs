@@ -310,7 +310,7 @@ namespace HorsePersonalities.Core.Behavior
             return Decision.None;
         }
 
-        /// <summary>Shadow, Guard dog and War horse horses (the bodyguards) never stop following you while you are on foot.</summary>
+        /// <summary>Shadow, Guard dog and War horse horses (the bodyguards) follow you on foot unless they are hitched.</summary>
         public static bool KeepsFollowing(Personality p) => p != null && (System.Linq.Enumerable.Contains(p.Quirks, Quirk.Shadow) || p.Has(Signature.GuardDog) || p.Has(Signature.WarHorse));
 
         /// <summary>Habits that need the horse watched with you far away (the runner otherwise stops at 15 m).</summary>

@@ -14,6 +14,7 @@ Predator range,20,Metres within which a predator counts as a threat.
 Rider gunfire scale,0.4,Your own shots count this much of a stranger's: horses are used to their rider.
 Explosion courage penalty,1,An explosion is judged as if the horse had this much less Courage.
 Push buck chance,0.05,"Chance an average-Temper horse reacts when pushed (spurred at low stamina, a long sprint, a hard stop): a snort and a gradual slowdown (a hard stop is only a snort). It never bucks. A War horse in a fight and a Racer never do."
+Rear cooldown,300,"A timid horse rears at most once in this many seconds; other scares in that time are an agitated stamp."
 Wind down seconds,8,"Pushed hard: seconds the horse takes to slow from a gallop down to the wind down ratio, gradually."
 Wind down hold seconds,6,Pushed hard: seconds the horse then stays at the wind down ratio before it lets you run again.
 Wind down ratio,1,"Pushed hard: the pace it slows to (move blend ratio: 1 walk, 2 trot, 3 run)."
@@ -48,8 +49,8 @@ Head-tosser rate,0.8,Head-tosser: restless head tosses per minute while standing
 Nosy rate,1,Nosy: looks per minute while people or animals are within range.
 Nosy range,12,Nosy: metres within which it turns to watch people and animals.
 Shadow trigger distance,4,Shadow: follows when you walk this many metres away from it.
-Shadow follow seconds,6,Shadow: how long its first follow lasts (after that the keep-following rule takes over).
-Bodyguard follow range,80,"Shadow, Guard dog and War horse horses keep following you on foot while you are within this many metres."
+Shadow follow seconds,6,Shadow: how long it follows you after you walk away from it.
+Bodyguard follow range,80,"Shadow, Guard dog and War horse horses follow you on foot while you are within this many metres, unless they are hitched."
 Bodyguard follow refresh,5,How often (seconds) a following horse is told again to follow you.
 Wanderer delay seconds,25,Wanderer: seconds standing with you away before it wanders off.
 Wanderer player distance,6,Wanderer: you must be at least this far away (m).

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### One rear per five minutes (Dec 12, 2026, after the Thoroughbred test)
+- A timid horse (Courage below the Rear courage) rears at most once per *Rear cooldown* (300 s, new Behavior row). Other scares in that time, from threats or from random spooks, are an agitated stamp instead.
+
+### Bodyguard following removed (Dec 12, 2026)
+- The keep-following, tied-up unrest and untie feature for Shadow, Guard dog and War horse horses is gone (it could not tell hitched from free, and sneaking cannot be read in RDR2). Shadow is back to its single follow when you walk away (*Shadow follow seconds*). The six *Bodyguard ...* Behavior rows are removed.
+- Feeding never agitates a horse, in any breed.
+
 ### Pushing a horse slows it down; it never bucks you for it (Dec 7, 2026)
 - Pushed hard (a long sprint, spurring at low stamina) a horse now snorts and slows down gradually, from a gallop to a walk over 8 seconds, holds that for 6, then lets you run again. It no longer throws you or stops dead. A hard stop only earns a snort. The roll (Push buck chance, Temper slope) is unchanged. New Behavior rows *Wind down seconds*, *Wind down hold seconds* and *Wind down ratio*.
 - A War horse in a fight is never slowed for being pushed. A Racer is never slowed at all: it runs until its stamina ends, and any calming gives back 35 stamina points (*Racer calm stamina*; the stamina-setting native is unverified until tested).

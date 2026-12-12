@@ -47,8 +47,7 @@ namespace HorsePersonalities.Core.Behavior
             if (cd.Ready(horse, BehaviorGroup.Quirk, now))
             {
                 // Events first: they happen once, rates can wait.
-                if (Has(p, Quirk.Shadow) && s.PlayerWalkedAway && !s.Mounted)
-                    return Use(horse, BehaviorAction.Follow, BehaviorGroup.Quirk, "Shadow: you walked away", 0, cd, now);
+                // Shadow no longer follows you off on its own (Dec 12, 2026): hitched or free, the horse stays where you leave it.
                 if (Has(p, Quirk.Wanderer) && !s.Mounted && s.StandingStillSeconds >= _t.WandererDelaySeconds && s.PlayerDistance >= _t.WandererPlayerDistance)
                     return Use(horse, BehaviorAction.Wander, BehaviorGroup.Quirk, $"Wanderer: left standing {s.StandingStillSeconds:0} s with you {s.PlayerDistance:0} m away", 0, cd, now);
                 if (Has(p, Quirk.Kicker) && !s.Mounted && still && s.NpcBehind != 0)

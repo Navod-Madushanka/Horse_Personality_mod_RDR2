@@ -28,6 +28,9 @@ namespace HorsePersonalities.Core.GameApi
     public static class GameEvents
     {
         public static readonly GameEventType PedAnimalInteraction = new GameEventType("EVENT_PED_ANIMAL_INTERACTION", 3, "ped, animal, interaction type hash");
+        // eEventType.HitchAnimal / HitchingPost in ScriptHookRDRNetAPI.dll (hashes match joaat of these names). Field layout is a guess: the runner logs the data.
+        public static readonly GameEventType HitchAnimal = new GameEventType("EVENT_HITCH_ANIMAL", 3, "ped, animal, ? (guess)");
+        public static readonly GameEventType HitchingPost = new GameEventType("EVENT_HITCHING_POST", 3, "? (guess)");
         public static readonly GameEventType CalmPed = new GameEventType("EVENT_CALM_PED", 4, "calmer ped, mount, calm type, fully calmed");
         public static readonly GameEventType HorseBroken = new GameEventType("EVENT_HORSE_BROKEN", 3, "rider, horse, broken event type");
         public static readonly GameEventType HorseStartedBreaking = new GameEventType("EVENT_HORSE_STARTED_BREAKING", 0, "");
@@ -44,7 +47,7 @@ namespace HorsePersonalities.Core.GameApi
 
         public static readonly IReadOnlyList<GameEventType> All = new[]
         {
-            PedAnimalInteraction, CalmPed, HorseBroken, HorseStartedBreaking, PlayerMountWildHorse,
+            PedAnimalInteraction, HitchAnimal, HitchingPost, CalmPed, HorseBroken, HorseStartedBreaking, PlayerMountWildHorse,
             PlayerHorseAgitatedByAnimal, ShotFiredWhizzedBy, ShotFired, EntityDamaged, LootComplete, EntityExplosion, InventoryItemRemoved,
         };
 

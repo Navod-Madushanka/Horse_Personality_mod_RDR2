@@ -63,12 +63,13 @@ namespace HorsePersonalities.Core.Behavior
         public double NosyRange => _v["nosyRange"];
         public double ShadowTriggerDistance => _v["shadowTriggerDistance"];
         public double ShadowFollowSeconds => _v["shadowFollowSeconds"];
+        public double BodyguardFollowRange => _v["bodyguardFollowRange"];
+        public double BodyguardFollowRefresh => _v["bodyguardFollowRefresh"];
+        public double RearCooldown => _v["rearCooldown"];
         public double WindDownSeconds => _v["windDownSeconds"];
         public double WindDownHoldSeconds => _v["windDownHoldSeconds"];
         public double WindDownRatio => _v["windDownRatio"];
         public int RacerCalmStamina => (int)_v["racerCalmStamina"];
-        public double BodyguardFollowRange => _v["bodyguardFollowRange"];
-        public double BodyguardFollowRefresh => _v["bodyguardFollowRefresh"];
         public double WandererDelaySeconds => _v["wandererDelaySeconds"];
         public double WandererPlayerDistance => _v["wandererPlayerDistance"];
         public double WanderSeconds => _v["wanderSeconds"];
@@ -260,12 +261,13 @@ namespace HorsePersonalities.Core.Behavior
             ("nosyRange", "Nosy range", 1.0, 100.0, false),
             ("shadowTriggerDistance", "Shadow trigger distance", 0.5, 50.0, false),
             ("shadowFollowSeconds", "Shadow follow seconds", 0.5, 60.0, false),
+            ("bodyguardFollowRange", "Bodyguard follow range", 5.0, 300.0, false),
+            ("bodyguardFollowRefresh", "Bodyguard follow refresh", 1.0, 60.0, false),
+            ("rearCooldown", "Rear cooldown", 0.0, 7200.0, false),
             ("windDownSeconds", "Wind down seconds", 1.0, 60.0, false),
             ("windDownHoldSeconds", "Wind down hold seconds", 0.0, 120.0, false),
             ("windDownRatio", "Wind down ratio", 0.1, 3.0, false),
             ("racerCalmStamina", "Racer calm stamina", 0.0, 100.0, true),
-            ("bodyguardFollowRange", "Bodyguard follow range", 5.0, 300.0, false),
-            ("bodyguardFollowRefresh", "Bodyguard follow refresh", 1.0, 60.0, false),
             ("wandererDelaySeconds", "Wanderer delay seconds", 1.0, 600.0, false),
             ("wandererPlayerDistance", "Wanderer player distance", 0.0, 100.0, false),
             ("wanderSeconds", "Wander seconds", 1.0, 120.0, false),

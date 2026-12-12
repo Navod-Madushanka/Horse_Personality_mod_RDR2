@@ -34,6 +34,13 @@ namespace HorsePersonalities.Core.Behavior
             return Math.Max(0, r);
         }
 
+        private readonly Dictionary<int, double> _rearReadyAt = new Dictionary<int, double>();
+
+        /// <summary>A horse rears at most once per Rear cooldown, whatever the threat (the short behavior gap doesn't apply).</summary>
+        public bool RearReady(int horse, double now) => !_rearReadyAt.TryGetValue(horse, out double at) || now >= at;
+
+        public void RearUsed(int horse, double now) => _rearReadyAt[horse] = now + _t.RearCooldown;
+
         public void Used(int horse, BehaviorGroup group, double now)
         {
             _readyAt[(horse, group)] = now + Length(group);

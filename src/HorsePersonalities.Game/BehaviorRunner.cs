@@ -94,7 +94,6 @@ namespace HorsePersonalities.Game
         private readonly Dictionary<int, double> _lastGunfightAt = new Dictionary<int, double>();
         private readonly Dictionary<int, double> _lastPredatorEncounterAt = new Dictionary<int, double>();
         private readonly Dictionary<int, double> _lastSensedAt = new Dictionary<int, double>();
-        private readonly Dictionary<int, double> _followedAt = new Dictionary<int, double>();
         private int _windHorse;
         private double _windStart = -1;
         private readonly Dictionary<int, (int Count, double At)> _brushStreak = new Dictionary<int, (int, double)>();
@@ -149,6 +148,10 @@ namespace HorsePersonalities.Game
 
         // ---- Every frame: events only show in the frame they happen ----
 
+        /// <summary>Horses the game announced as hitched (EVENT_HITCH_ANIMAL) and that you have not mounted since.</summary>
+        private readonly HashSet<int> _hitched = new HashSet<int>();
+        private readonly Dictionary<int, double> _followedAt = new Dictionary<int, double>();
+
         public void OnEvents(IReadOnlyList<GameEvent> events)
         {
             int player = _game.PlayerPed;
@@ -167,6 +170,15 @@ namespace HorsePersonalities.Game
                     _lastItemRemoved = unchecked((uint)e.Data[0]);
                     _lastItemRemovedAt = _now;
                 }
+                else if (e.Hash == GameEvents.HitchAnimal.Hash || e.Hash == GameEvents.HitchingPost.Hash)
+                {
+                    // Hitching leaves no flag to read, but the game announces it. The data layout is a guess, so it is logged,
+                    // and the horse is taken to be the saddle horse (the one you hitch).
+                    int saddle = _game.GetSaddleHorse();
+                    string name = e.Hash == GameEvents.HitchAnimal.Hash ? "EVENT_HITCH_ANIMAL" : "EVENT_HITCHING_POST";
+                    _log.Info(Log, $"Hitch: {name} fired (data: {(e.Data.Length == 0 ? "none" : string.Join(", ", e.Data))}); saddle horse {saddle}");
+                    if (e.Hash == GameEvents.HitchAnimal.Hash && saddle != 0 && _game.GetMount(player) == 0) _hitched.Add(saddle);
+                }
                 else if (e.Hash == GameEvents.PedAnimalInteraction.Hash && e.Data.Length >= 3 && e.Data[0] == player)
                     OnInteraction((int)e.Data[1], unchecked((uint)e.Data[2]));
                 else if (e.Hash == GameEvents.CalmPed.Hash && e.Data.Length >= 4 && e.Data[0] == player)
@@ -178,8 +190,35 @@ namespace HorsePersonalities.Game
                         _game.AddStamina(horse, _t.RacerCalmStamina);
                         _log.Info(Log, $"{racer.Id}: Racer: calming gives back {_t.RacerCalmStamina} stamina");
                     }
+                    // Needs soothing: any calming settles it, not only a full one (the game reports "fully calmed" rarely).
+                    if (_lastHold == null) _soothedAt[horse] = _now;
                     if (e.Data[3] != 0 && _lastSpook.TryGetValue(horse, out double at) && _now - at <= CalmAfterSpookWindow) Care(horse, CareKind.Calm, 0);
                 }
+            }
+        }
+
+
+        /// <summary>
+        /// Bodyguards (Shadow, Guard dog, War horse) follow you on foot, told again every few seconds, unless the game said you hitched
+        /// them. A hitched horse stays where it is, and a follow it was already given is cancelled.
+        /// </summary>
+        private void Escort(int horse, int player, double dist, double now)
+        {
+            bool inRange = dist > _t.ShadowTriggerDistance && dist <= _t.BodyguardFollowRange;
+            if (_hitched.Contains(horse))
+            {
+                if (_followedAt.TryGetValue(horse, out double lf) && now - lf <= _t.BodyguardFollowRefresh * 2)
+                {
+                    _game.ClearTasks(horse);
+                    _followedAt.Remove(horse);
+                }
+                return;
+            }
+            if (!inRange) return;
+            if (!_followedAt.TryGetValue(horse, out double last) || now - last >= _t.BodyguardFollowRefresh)
+            {
+                _followedAt[horse] = now;
+                _game.FollowEntity(horse, player, 2.0f, (int)(_t.BodyguardFollowRefresh * 2000));
             }
         }
 
@@ -326,14 +365,9 @@ namespace HorsePersonalities.Game
             Personality p = record.Personality;
             // Far away, only Escape artist and Wanderlust are watched (they need you gone).
             bool far = !mounted && !near;
-            // Bodyguards (Shadow, Guard dog, War horse) keep following you on foot, re-told every few seconds.
-            if (!mounted && _lastHold == null && SignatureBrain.KeepsFollowing(p) && playerDistance <= _t.BodyguardFollowRange
-                && playerDistance > _t.ShadowTriggerDistance && (!_followedAt.TryGetValue(horse, out double lf) || nowSeconds - lf >= _t.BodyguardFollowRefresh))
-            {
-                _followedAt[horse] = nowSeconds;
-                _game.FollowEntity(horse, player, 2.0f, (int)(_t.BodyguardFollowRefresh * 2000));
-            }
             if (far) _lastPlayerDistance = -1;
+            if (!mounted && _lastHold == null && SignatureBrain.KeepsFollowing(p)) Escort(horse, player, playerDistance, nowSeconds);
+            else if (mounted) _hitched.Remove(horse);
             if (far && !SignatureBrain.WatchedFar(p)) return;
 
             // Hard and Unbreakable wild horses while you break them. Not held by the mission guard: no mission breaks horses.
@@ -868,9 +902,7 @@ namespace HorsePersonalities.Game
                     Schedule(1.5, "end kick", () => _game.ClearTasks(horse));
                     break;
                 case BehaviorAction.Follow:
-                    // Shadow keeps following you (see Update); the old timed end would cut it off.
-                    _game.FollowEntity(horse, player, 2.0f, (int)(_t.BodyguardFollowRefresh * 2000));
-                    _followedAt[horse] = _now;
+                    _game.FollowEntity(horse, player, 2.0f, (int)(_t.ShadowFollowSeconds * 1000));
                     break;
                 // ---- Phase 7b ----
                 case BehaviorAction.Snub:

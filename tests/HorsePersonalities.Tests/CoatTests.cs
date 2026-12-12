@@ -409,9 +409,6 @@ namespace HorsePersonalities.Tests
         public void GuardDogStompsAtStrangersEvenWithYouFarAway()
         {
             Assert.True(SignatureBrain.WatchedFar(With(Signature.GuardDog)));
-            Assert.True(SignatureBrain.KeepsFollowing(With(Signature.GuardDog)));
-            Assert.True(SignatureBrain.KeepsFollowing(With(Signature.WarHorse)));
-            Assert.False(SignatureBrain.KeepsFollowing(With(Signature.Vain)));
             var away = new SignatureSituation { PlayerDistance = 200, GuardTarget = 3 };
             Assert.Equal(BehaviorAction.SquareUp, S(With(Signature.GuardDog), away).Action);
             var riding = Riding(); riding.GuardTarget = 3;

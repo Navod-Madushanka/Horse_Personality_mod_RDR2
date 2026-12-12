@@ -81,16 +81,27 @@ namespace HorsePersonalities.Tests
 
         // ---- Threat reactions ----
 
-        private static Decision Scare(Personality p, bool mounted, Threat threat = Threat.Predator, double roll = 0.0, CooldownBook cd = null)
+        private static Decision Scare(Personality p, bool mounted, Threat threat = Threat.Predator, double roll = 0.0, CooldownBook cd = null, double now = 1000)
         {
             var s = mounted ? Riding() : new HorseSituation { PlayerNear = true, GameHour = 12, BondLevel = 2 };
             s.Threat = threat;
             s.ThreatEntity = 99;
-            return Brain(() => roll).Decide(1, p, s, 0.25, cd ?? new CooldownBook(T), 1000);
+            return Brain(() => roll).Decide(1, p, s, 0.25, cd ?? new CooldownBook(T), now);
         }
 
         [Fact]
         public void ARiddenCowardRears() => Assert.Equal(BehaviorAction.Rear, Scare(Horse(courage: -1.5), true).Action);
+
+        [Fact]
+        public void ACowardRearsOnlyOncePerRearCooldown()
+        {
+            var cd = new CooldownBook(T);
+            var coward = Horse(courage: -1.5);
+            Assert.Equal(BehaviorAction.Rear, Scare(coward, true, cd: cd, now: 0).Action);
+            // The next scare, after the spook cooldown but inside the Rear cooldown, is a stamp, not another rear.
+            Assert.Equal(BehaviorAction.Agitate, Scare(coward, true, cd: cd, now: T.SpookCooldown + 1).Action);
+            Assert.Equal(BehaviorAction.Rear, Scare(coward, true, cd: cd, now: T.RearCooldown + 1).Action);
+        }
 
         [Fact]
         public void ARiddenHotheadThrowsYouInsteadOfRearing() => Assert.Equal(BehaviorAction.ThrowRider, Scare(Horse(courage: -1.5, temper: 1.5), true).Action);
