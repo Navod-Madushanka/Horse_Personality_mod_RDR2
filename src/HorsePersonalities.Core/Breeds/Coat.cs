@@ -35,7 +35,6 @@ namespace HorsePersonalities.Core.Breeds
         // Mustang coats (Nov 27, 2026)
         ShortKing,
         SelectiveHearing,
-        SaddleHater,
         BountyStomper,
         GuardDog,
         SilentStealth,

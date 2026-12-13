@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Saddle hater removed (Dec 13, 2026)
+- The nip as you get on threw the rider about instead (the game's agitate action bucks while you are in the saddle). The signature and its *Saddle hater chance* Behavior row are gone from the Tiger Striped Bay Mustang, the White Roan Nokota and the Red Chestnut Suffolk Punch.
+
 ### One rear per five minutes (Dec 12, 2026, after the Thoroughbred test)
 - A timid horse (Courage below the Rear courage) rears at most once per *Rear cooldown* (300 s, new Behavior row). Other scares in that time, from threats or from random spooks, are an agitated stamp instead.
 

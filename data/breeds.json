@@ -176,7 +176,6 @@
     "shortKingRate": 0.5,
     "selectiveHearingChance": 0.3,
     "selectiveHearingSeconds": 6,
-    "saddleHaterChance": 0.4,
     "bountyStomperRange": 3,
     "bountyStomperRate": 1,
     "guardRange": 3,
@@ -1442,7 +1441,7 @@
         "bondAffinity": -1
       },
       "signatureQuirks": ["Kicker"],
-      "signatures": ["WolfBrawler", "SaddleHater", "BountyStomper", "ShortKing", "SelectiveHearing"],
+      "signatures": ["WolfBrawler", "BountyStomper", "ShortKing", "SelectiveHearing"],
       "lovesTreats": [],
       "ignoresTreats": [],
       "demeanorTraits": {
@@ -1816,7 +1815,7 @@
         "bondAffinity": 1
       },
       "signatureQuirks": ["Wanderer"],
-      "signatures": ["Wanderlust", "SelectiveHearing", "Restless", "SaddleHater", "Grudge"],
+      "signatures": ["Wanderlust", "SelectiveHearing", "Restless", "Grudge"],
       "lovesTreats": [],
       "ignoresTreats": [],
       "demeanorTraits": {
@@ -2630,7 +2629,7 @@
         "bondAffinity": -1
       },
       "signatureQuirks": ["Kicker"],
-      "signatures": ["SaddleHater", "TownDawdler", "TurnGrumble"],
+      "signatures": ["TownDawdler", "TurnGrumble"],
       "lovesTreats": [],
       "ignoresTreats": [],
       "demeanorTraits": {

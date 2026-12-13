@@ -324,7 +324,7 @@ The Tiger Striped Bay runs wild near Rio Bravo (New Austin); the Grullo Dun and 
 | 12.31 | Trigger 59, sneak a few seconds, stand up | Log | True while sneaking |  |  |
 | 12.32 | **Any Mustang** except the Wild Bay: stand it near another horse a few minutes | Horse, log | It squares up now and then (*Short king*), never a real fight |  |  |
 | 12.33 | **Baseline, Tiger or Wild Bay**: get off, walk 30 m away, whistle a few times | Horse, log | Now and then it ignores you for a few seconds (*Selective hearing*) |  |  |
-| 12.34 | **Tiger Striped Bay**: get on a few times; hogtie a bounty next to it; let a wolf or bear come close while you're off it | Horse, log | Nips as you get on (*Saddle hater*), stamps at the bounty without hurting it (*Bounty stomper*), goes for the predator (*Wolf brawler*) |  |  |
+| 12.34 | **Tiger Striped Bay**: hogtie a bounty next to it; let a wolf or bear come close while you're off it | Horse, log | Stamps at the bounty without hurting it (*Bounty stomper*), goes for the predator (*Wolf brawler*) |  |  |
 | 12.35 | **Grullo Dun**: leave it outside a saloon in town, go in a minute | Log | It stomps at people who pass close (*Guard dog*) |  |  |
 | 12.36 | **Grullo Dun**: sprint down a quiet road; then sprint during a fight | Horse, log | Snorts and trots on the quiet road (*Unhurried*); full gallop in the fight |  |  |
 | 12.37 | **Grullo Dun**: sneak next to it near a camp | Listen | No sounds from the mod (*Silent stealth*) |  |  |
@@ -480,7 +480,7 @@ Both coats pull wagons, farm carts and coaches (and turn up at stables that sell
 | # | Do this | Look at | Pass if | Result | Notes |
 | --- | --- | --- | --- | --- | --- |
 | 12.101 | **Sorrel**: spur it on a quiet road, feed it an oatcake, spur again; brush it; stand by it on foot | Horse, log | A jog until fed, then a gallop (*Unhurried*, *Bribable*; needs the oatcake code), happy every brushing (*Vain*), asks for an apple (*Apple beggar*) |  |  |
-| 12.102 | **Red Chestnut**: get on a few times; ride (and spur) through Valentine; turn it round sharply on a road | Horse, log | Ears back as you get on (*Saddle hater*), walks through town however you spur (*Town dawdler*), snorts at the turn (*Turn grumble*) |  |  |
+| 12.102 | **Red Chestnut**: ride (and spur) through Valentine; turn it round sharply on a road | Horse, log | Walks through town however you spur (*Town dawdler*), snorts at the turn (*Turn grumble*) |  |  |
 
 ### Stage 12, Kentucky Saddler coats
 

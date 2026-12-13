@@ -420,7 +420,7 @@
     },
     {
       "name": "Pack: Standing",
-      "purpose": "Habit pack for standing still with it: restless, bored buck, dramatic rear, apple beggar, night stare, night owl, saddle hater, selective hearing, prankster.",
+      "purpose": "Habit pack for standing still with it: restless, bored buck, dramatic rear, apple beggar, night stare, night owl, selective hearing, prankster.",
       "quality": "Good",
       "prized": false,
       "traits": {
@@ -444,7 +444,6 @@
         "AppleBeggar",
         "NightStare",
         "NightOwl",
-        "SaddleHater",
         "SelectiveHearing",
         "Prankster"
       ]

@@ -400,8 +400,6 @@ namespace HorsePersonalities.Game
             if (justMounted)
             {
                 CheckJealous(horse, "rode");
-                Decision nip = _signatures.OnMounted(horse, p, _cooldowns, nowSeconds);
-                if (!nip.IsNone) { Play(horse, nip.Action, player); _log.Info(Log, $"{record.Id}: {nip.Action} ({nip.Cause})"); return; }
             }
 
             double speed = _game.GetSpeed(horse);

@@ -130,7 +130,6 @@ namespace HorsePersonalities.Core.Behavior
         public double ShortKingRate => _v["shortKingRate"];
         public double SelectiveHearingChance => _v["selectiveHearingChance"];
         public double SelectiveHearingSeconds => _v["selectiveHearingSeconds"];
-        public double SaddleHaterChance => _v["saddleHaterChance"];
         public double BountyStomperRange => _v["bountyStomperRange"];
         public double BountyStomperRate => _v["bountyStomperRate"];
         public double GuardRange => _v["guardRange"];
@@ -327,7 +326,6 @@ namespace HorsePersonalities.Core.Behavior
             ("shortKingRate", "Short king rate", 0.0, 20.0, false),
             ("selectiveHearingChance", "Selective hearing chance", 0.0, 1.0, false),
             ("selectiveHearingSeconds", "Selective hearing seconds", 0.5, 60.0, false),
-            ("saddleHaterChance", "Saddle hater chance", 0.0, 1.0, false),
             ("bountyStomperRange", "Bounty stomper range", 0.5, 50.0, false),
             ("bountyStomperRate", "Bounty stomper rate", 0.0, 20.0, false),
             ("guardRange", "Guard range", 0.5, 50.0, false),

@@ -111,7 +111,6 @@ Short king range,8,Short king: another horse within this range (m) gets squared 
 Short king rate,0.5,Short king: stand-offs per minute while another horse is close.
 Selective hearing chance,0.3,Selective hearing: chance it ignores your whistle at first.
 Selective hearing seconds,6,Selective hearing: how long it ignores you before it comes.
-Saddle hater chance,0.4,Saddle hater: chance it nips and tosses its head as you get on.
 Bounty stomper range,3,Bounty stomper: a hogtied person within this range (m) gets stamped at.
 Bounty stomper rate,1,Bounty stomper: stamps per minute (never a real trample).
 Guard range,3,Guard dog: strangers within this range (m) of the horse get stomped at.

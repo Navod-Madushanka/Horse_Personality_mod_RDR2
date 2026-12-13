@@ -346,16 +346,6 @@ namespace HorsePersonalities.Core.Behavior
             return new Decision { Action = p.Has(Signature.Strict) ? BehaviorAction.Snub : BehaviorAction.Agitate, Group = BehaviorGroup.Signature, Cause = why };
         }
 
-        /// <summary>Saddle hater, as you get on. None when it doesn't happen.</summary>
-        public Decision OnMounted(int horse, Personality p, CooldownBook cd, double now)
-        {
-            if (p == null || !p.Has(Signature.SaddleHater) || !Ready(horse, cd, now)) return Decision.None;
-            double roll = _random();
-            return roll < _t.SaddleHaterChance
-                ? Use(horse, BehaviorAction.Agitate, $"Saddle hater: nips at you as you get on: roll {F3(roll)} vs {F3(_t.SaddleHaterChance)}", cd, now)
-                : Decision.None;
-        }
-
         /// <summary>Selective hearing, when you whistle and it's not under you. None: it comes as usual.</summary>
         public Decision OnWhistle(int horse, Personality p, bool mounted, CooldownBook cd, double now)
         {

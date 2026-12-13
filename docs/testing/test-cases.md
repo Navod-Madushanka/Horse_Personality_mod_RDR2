@@ -146,7 +146,7 @@ The Tiger Striped Bay runs wild near Rio Bravo; the Grullo Dun and Wild Bay run 
 | 12.31 Sneak check | Silent stealth needs to see you sneaking | Run trigger 59, sneak a few seconds, stand up | `log.txt` | True while sneaking |  |
 | 12.32 Short king | Small Mustangs act tough | Any Mustang except the Wild Bay: stand it near another horse a few minutes | The horse, `log.txt` | It squares up now and then, never a real fight |  |
 | 12.33 Selective hearing | Mustangs come when they feel like it | Baseline, Tiger or Wild Bay: get off, walk 30 m away, whistle a few times | The horse, `log.txt` | Now and then it ignores you for a few seconds |  |
-| 12.34 Saddle hater, stomper, brawler | The Tiger is a mercenary | Tiger Striped Bay: get on a few times; hogtie a bounty next to it; let a wolf come close while you're off it | The horse, `log.txt` | Nips as you get on, stamps at the bounty without hurting it, goes for the wolf |  |
+| 12.34 Stomper, brawler | The Tiger is a mercenary | Tiger Striped Bay: hogtie a bounty next to it; let a wolf come close while you're off it | The horse, `log.txt` | Stamps at the bounty without hurting it, goes for the wolf |  |
 | 12.35 Guard dog | The Grullo guards your saddlebags | Grullo Dun: leave it outside a saloon, go in a minute | `log.txt` | It stomps at people who pass close |  |
 | 12.36 Unhurried | It only runs when it matters | Grullo Dun: sprint down a quiet road; then sprint during a fight | The horse, `log.txt` | Snorts and trots on the quiet road; full gallop in the fight |  |
 | 12.37 Silent stealth | It keeps quiet when you sneak | Grullo Dun: sneak next to it near a camp | Listen | No sounds from the mod |  |
@@ -302,7 +302,7 @@ Both coats pull wagons, farm carts and coaches, and turn up at stables that sell
 | Test | Why test it | How to do it | Look at | Should happen | Result |
 | --- | --- | --- | --- | --- | --- |
 | 12.101 Unhurried, bribable, vain, beggar | The Sorrel is a round-bellied optimist | Sorrel: spur it on a quiet road, feed an oatcake, spur again; brush it; stand by it on foot | The horse, `log.txt` | A jog until fed, then a gallop (needs the oatcake code); happy every brushing; asks for an apple |  |
-| 12.102 Saddle hater, town dawdler, turn grumble | The Red Chestnut is a grumpy old-timer | Red Chestnut: get on a few times; ride and spur through Valentine; turn it round sharply on a road | The horse, `log.txt` | Ears back as you get on; walks through town however you spur; snorts at the sharp turn |  |
+| 12.102 Town dawdler, turn grumble | The Red Chestnut is a grumpy old-timer | Red Chestnut: ride and spur through Valentine; turn it round sharply on a road | The horse, `log.txt` | Walks through town however you spur; snorts at the sharp turn |  |
 
 ### Kentucky Saddler coats
 

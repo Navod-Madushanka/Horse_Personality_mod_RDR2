@@ -427,11 +427,9 @@ namespace HorsePersonalities.Tests
         }
 
         [Fact]
-        public void SaddleHaterSelectiveHearingAndJealousy()
+        public void SelectiveHearingAndJealousy()
         {
             var yes = new SignatureBrain(T, () => 0);
-            Assert.Equal(BehaviorAction.Agitate, yes.OnMounted(1, With(Signature.SaddleHater), new CooldownBook(T, 0), 0).Action);
-            Assert.True(yes.OnMounted(1, With(), new CooldownBook(T, 0), 0).IsNone);
             Assert.Equal(BehaviorAction.Ignore, yes.OnWhistle(1, With(Signature.SelectiveHearing), false, new CooldownBook(T, 0), 0).Action);
             Assert.True(yes.OnWhistle(1, With(Signature.SelectiveHearing), true, new CooldownBook(T, 0), 0).IsNone);
             Assert.True(new SignatureBrain(T, () => 0.99).OnWhistle(1, With(Signature.SelectiveHearing), false, new CooldownBook(T, 0), 0).IsNone);

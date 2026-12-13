@@ -555,14 +555,13 @@ The history:
 - **Mustang coats** (Navod, Nov 27, 2026): a baseline *Short King* for the five coats without a design, *The Scarred Mercenary* (Tiger Striped Bay), *The Stoic Bodyguard* (Grullo Dun) and *The Scrappy Underdog* (Wild Bay). Eight new signatures; whistle, hogtied and sneaking detection need DevTools triggers 56-59:
   - **Short king** (baseline, Tiger, Grullo): squares up to another horse close by (agitated, glaring at it), 0.5/min. No real fight: a script-started fight could hurt an NPC's horse and turn its rider hostile.
   - **Selective hearing** (baseline, Tiger, Wild Bay): you whistle while it is off on its own: 30% it ignores you for 6 s, nosing at the ground, before it comes. Needs trigger 56-57 (whistle detection, cancelling the come-to-you).
-  - **Saddle hater** (Tiger): 40% it nips and tosses its head as you get on.
   - **Bounty stomper** (Tiger): stamps and glares at a hogtied person within 3 m, 1/min. It never actually tramples: that would kill your bounties. Trigger 58.
   - **Guard dog** (Grullo): left alone, stomps at strangers within 3 m (your saddlebags), 2/min, watched at any distance.
   - **Silent stealth** (Grullo): while you sneak, none of the mod's sounds play from it. Trigger 59.
   - **Unhurried** (Grullo): spurring with no danger in the last 60 s (no threat, gunfire or fight) caps it at a trot, with a snort the first time.
   - **Jealous** (Wild Bay): you pat, brush or feed another horse, or ride one, within 20 m of it: it calls and stamps.
   - Reused: Wolf brawler now covers bears too (it always did: every predator); Clumsy for the Wild Bay's zero spatial awareness.
-  - Cut: refusing your path for its own shortcut, charging through brush and taking cliffs like stairs (no script control over steering or terrain), getting stuck between trees and walking into campfires (no control; Clumsy stands in), nipping as you tighten the girth (no girth moment; Saddle hater plays on mounting).
+  - Cut: refusing your path for its own shortcut, charging through brush and taking cliffs like stairs (no script control over steering or terrain), getting stuck between trees and walking into campfires (no control; Clumsy stands in), nipping as you tighten the girth (no girth moment).
   - Prized (Navod, Nov 27): Tiger Striped Bay (Rare).
 - **Turkoman coats** (Navod, Nov 27, 2026): a baseline *Elite Adrenaline Junkie* for the four coats without a design, *The Aristocratic Assassin* (Dark Bay), *The Hollywood Action Star* (Gold) and *The Stoic Ghost* (Silver). Seven new signatures from tested pieces, so no new DevTools triggers:
   - **Restless** (all): standing still 10 s with you on it or near: a snort and a glance to one side, then the other, 1.5/min (sooner and more often than the breed's Impatient demeanor). Changed Dec 6, 2026: it no longer plays the agitated state, and Restless, Impatient and Head-tosser share one *Standing fidget cooldown* (120 s), so a standing Standardbred shows restlessness now and then instead of agitating constantly.
@@ -587,7 +586,7 @@ The history:
   - **Grudge** (all): hurt while you ride it (a crash into a rock, a fall, a bullet): snorts and stamps, and for 2 minutes your pats and brushing get nothing back. A treat forgives it.
   - **Downhill snob** (Reverse Dapple): held to a walk going steeply downhill: an offended snort, 1/min.
   - **Stranger danger** (Blue Roan): someone hurrying toward you within 6 m: it spins on them, agitated and glaring, never a real kick (kicking a townsperson is a crime).
-  - Reused: Showboat (Reverse Dapple), Vain (Blue Roan; it loves oatcakes), Wanderlust, Selective hearing, Restless and Saddle hater (White Roan).
+  - Reused: Showboat (Reverse Dapple), Vain (Blue Roan; it loves oatcakes), Wanderlust, Selective hearing and Restless (White Roan).
   - Cut: low health (that is the breed's stats), being slippery when spooked (its Nerves), cornering too fast and jumping wagons (no steering), joining a herd of deer (Wanderlust wanders; no herd to join).
   - Prized (Navod, Nov 27): Reverse Dapple Roan Nokota (community favorite).
 - **Thoroughbred coats** (Navod, Nov 27, 2026): a baseline *High-Strung Drama Queen* for the Black Chestnut, *The Exotic Supermodel* (Brindle), *The Brooding Outlaw Prince* (Reverse Dapple Black), *The Untamed Rebel* (Blood Bay) and *The Loyal Veteran* (Dapple Grey). Five new signatures; DevTools trigger 61 checks the in-water native:
@@ -645,8 +644,8 @@ The history:
   - **Town dawdler** (Red Chestnut): ridden in a town, it walks, spurred or not (*Town dawdle ratio*).
   - **Turn grumble** (Red Chestnut): turned round (120 degrees or more within 2.5 s) while moving: a grumpy snort.
   - Changed: Bribable now lifts Unhurried as well as Hill crawler and Lazy pace, so oatcakes get the Sorrel past a leisurely jog.
-  - Reused: Vain, Snack magnet, Apple beggar, Unhurried, Bribable and War horse (Sorrel: unbothered by danger, it loves oatcakes and apples), Saddle hater (Red Chestnut: ears back as you get on).
-  - Cut: steering like a wheelbarrow, logs as canyons and slowness on straights (no handling or jumping control; its stats), stopping for clover in the middle of a shootout (War horse keeps it calm; Snack magnet grazes at a walk), pockets (no nudge animation; Apple beggar asks), the saddle coming out (no saddle moment; Saddle hater plays on mounting), annoying the riders behind it (no check for them; Town dawdler covers the snail's pace).
+  - Reused: Vain, Snack magnet, Apple beggar, Unhurried, Bribable and War horse (Sorrel: unbothered by danger, it loves oatcakes and apples).
+  - Cut: steering like a wheelbarrow, logs as canyons and slowness on straights (no handling or jumping control; its stats), stopping for clover in the middle of a shootout (War horse keeps it calm; Snack magnet grazes at a walk), pockets (no nudge animation; Apple beggar asks), the saddle coming out (no saddle moment), annoying the riders behind it (no check for them; Town dawdler covers the snail's pace).
 - **Kentucky Saddler coats** (Navod, Nov 28, 2026): *The Polished Showboat* (Buttermilk Buckskin: the PC bonus coat, the only Buttermilk model in the game, already prized), *The Over-Eager Sidekick* (Silver Bay), *The Free-Spirited Wanderer* (Chestnut Pinto) and *The Polite Town Commuter* (Black and Grey, one design). The baseline ("zero appetite for danger") is Courage -2 and Needs soothing on every coat. Two new signatures change what a scared horse does under you:
   - **Freeze** (Silver Bay): scared while you ride it, it stops dead (a quick stop) instead of rearing or bucking.
   - **Bail out** (Black, Grey): scared while you ride it, it throws you and trots off to safety for 4 s, whatever its Temper.

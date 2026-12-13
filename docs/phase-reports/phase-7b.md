@@ -59,7 +59,7 @@ Cut: cornering like a wagon, knocking over fences (no script control), nudging y
 | Coat | Archetype | Leans (C/N/T/B) | Quirks | Signatures |
 | --- | --- | --- | --- | --- |
 | Black Overo, Buckskin, Chestnut Tovero, Golden Dun, Red Dun Overo | The Short King (baseline) | +2 / -2 / +1 / 0 | Nosy | Short king, Selective hearing |
-| Tiger Striped Bay (prized: Rare) | The Scarred Mercenary | +2 / -2 / +2 / -1 | Kicker | Wolf brawler, Saddle hater, Bounty stomper, Short king, Selective hearing |
+| Tiger Striped Bay (prized: Rare) | The Scarred Mercenary | +2 / -2 / +2 / -1 | Kicker | Wolf brawler, Bounty stomper, Short king, Selective hearing |
 | Grullo Dun | The Stoic Bodyguard | +1 / -2 / 0 / +1 | Nosy | Guard dog, Silent stealth, Unhurried, Short king |
 | Wild Bay | The Scrappy Underdog | +1 / 0 / -1 / +2 | Shadow, Chatterbox | Clumsy, Jealous, Selective hearing |
 
@@ -67,14 +67,13 @@ Cut: cornering like a wagon, knocking over fences (no script control), nudging y
 | --- | --- | --- |
 | Short king | Squares up to a horse within 8 m (agitated, glaring), 0.5/min. Never a real fight | - |
 | Selective hearing | Your whistle, with it off on its own: 30% it cancels its come-to-you and noses the ground 6 s | Triggers 56-57 |
-| Saddle hater | 40% nip and head toss as you get on | - |
 | Bounty stomper | Stamps and glares at a hogtied person within 3 m, 1/min. Never tramples (your bounty would die) | Trigger 58 |
 | Guard dog | Left alone, at any distance: stomps at a stranger within 3 m, 2/min | - |
 | Silent stealth | No sounds from the mod while you sneak | Trigger 59 |
 | Unhurried | Spurring with no danger in 60 s: capped at a trot, one snort | Trigger 45 |
 | Jealous | You pat, brush, feed or ride another horse within 20 m of it: call and stamp, 80% | - |
 
-Cut: shortcuts, charging brush, cliffs like stairs (no steering or terrain control); stuck between trees and walking into campfires (Clumsy stands in); the girth nip (Saddle hater plays on mounting).
+Cut: shortcuts, charging brush, cliffs like stairs (no steering or terrain control); stuck between trees and walking into campfires (Clumsy stands in); the girth nip (no girth moment).
 
 ## Turkoman coats (added Nov 27)
 
@@ -124,7 +123,7 @@ All three Nokota coats have a design, so the baseline's Grudge is on each of the
 | --- | --- | --- | --- | --- |
 | Reverse Dapple Roan (prized: community favorite) | The Stunt Driver | +1 / +1 / +1 / +1 | Head-tosser | Showboat, Downhill snob, Grudge |
 | Blue Roan | The Scarred Survivor | +1 / +1 / +1 / -1 | Nosy | Stranger danger, Vain, Grudge; loves oatcakes |
-| White Roan | The Wild Child | 0 / +1 / 0 / +1 | Wanderer | Wanderlust, Selective hearing, Restless, Saddle hater, Grudge |
+| White Roan | The Wild Child | 0 / +1 / 0 / +1 | Wanderer | Wanderlust, Selective hearing, Restless, Grudge |
 
 | Signature | How it plays | Needs in game |
 | --- | --- | --- |
@@ -261,9 +260,9 @@ New: **Treat tantrum** (an hour of riding without a treat: tantrums, 0.5/min, un
 | Coat | Archetype | Leans (C/N/T/B) | Quirk | Signatures |
 | --- | --- | --- | --- | --- |
 | Sorrel | The Round-Bellied Optimist | +1 / -2 / -2 / +2 | Shadow | War horse, Vain, Snack magnet, Apple beggar, Unhurried, Bribable; loves oatcakes and apples |
-| Red Chestnut | The Grumpy Old-Timer | +2 / -2 / +2 / -1 | Kicker | Saddle hater, Town dawdler, Turn grumble |
+| Red Chestnut | The Grumpy Old-Timer | +2 / -2 / +2 / -1 | Kicker | Town dawdler, Turn grumble |
 
-New: **Town dawdler** (ridden in a town: a walk, spurred or not) and **Turn grumble** (turned round 120 degrees within 2.5 s while moving: a grumpy snort). Bribable now lifts Unhurried too. Cut: handling, logs and straights (no control; its stats), the shootout snack (War horse keeps it calm), pockets (no animation), the saddle coming out (Saddle hater plays on mounting), the riders behind it (no check).
+New: **Town dawdler** (ridden in a town: a walk, spurred or not) and **Turn grumble** (turned round 120 degrees within 2.5 s while moving: a grumpy snort). Bribable now lifts Unhurried too. Cut: handling, logs and straights (no control; its stats), the shootout snack (War horse keeps it calm), pockets (no animation), the saddle coming out (no saddle moment), the riders behind it (no check).
 
 ## Kentucky Saddler coats (added Nov 28)
 
