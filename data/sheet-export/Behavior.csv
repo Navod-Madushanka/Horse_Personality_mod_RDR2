@@ -52,6 +52,11 @@ Shadow trigger distance,4,Shadow: follows when you walk this many metres away fr
 Shadow follow seconds,6,Shadow: how long it follows you after you walk away from it.
 Bodyguard follow range,80,"Shadow, Guard dog and War horse horses follow you on foot while you are within this many metres, unless they are hitched."
 Bodyguard follow refresh,5,How often (seconds) a following horse is told again to follow you.
+Stay minutes,3,"After you get off (or hitch it), a horse stays where you left it for at least this many minutes before any following starts."
+Guard follow distance,3,Guard dog horses follow this close behind you (m); bodyguards come this close when there's danger.
+Bodyguard near distance,15,"War horse and Shadow horses walk up to about this far from you (m), then stop."
+Bodyguard far distance,30,"War horse and Shadow horses stand still while you're within this range (m); further away, they walk closer."
+Escort danger range,30,A predator or someone fighting you within this range (m) of you brings a bodyguard to your side.
 Wanderer delay seconds,25,Wanderer: seconds standing with you away before it wanders off.
 Wanderer player distance,6,Wanderer: you must be at least this far away (m).
 Wander seconds,12,Wanderer: how long it wanders before grazing.

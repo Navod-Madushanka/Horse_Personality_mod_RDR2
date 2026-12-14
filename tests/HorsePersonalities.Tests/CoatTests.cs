@@ -975,5 +975,41 @@ namespace HorsePersonalities.Tests
             Assert.False(tired.Wants(1, true, 1.0, true, 2 + T.TiredRestSeconds));     // rested
             Assert.False(tired.Wants(1, true, -1, true, 500));                         // unknown stamina never starts it
         }
+
+        // ---- Following you on foot (Navod, Dec 14, 2026) ----
+
+        [Fact]
+        public void WhoFollowsAndHow()
+        {
+            Assert.Equal(EscortStyle.Close, EscortPlanner.StyleOf(With(Signature.GuardDog, Signature.WarHorse)));
+            Assert.Equal(EscortStyle.Distant, EscortPlanner.StyleOf(With(Signature.WarHorse)));
+            Assert.Equal(EscortStyle.None, EscortPlanner.StyleOf(With()));   // Nosy alone doesn't follow
+        }
+
+        [Fact]
+        public void AHorseStaysWhereYouLeftItFirst()
+        {
+            var e = new EscortPlanner(T);
+            double stay = T.StayMinutes * 60;
+            // You're looting a camp 40 m away, with enemies about: it stays put for the whole stay, danger or not.
+            Assert.Equal(EscortOrder.Nothing, e.Decide(EscortStyle.Close, false, stay - 1, 40, true, false));
+            Assert.Equal(EscortOrder.Nothing, e.Decide(EscortStyle.Distant, false, stay - 1, 40, true, false));
+            Assert.Equal(EscortOrder.FollowClose, e.Decide(EscortStyle.Close, false, stay, 40, false, false));
+            // Hitched: never, and a follow in progress is stopped.
+            Assert.Equal(EscortOrder.Nothing, e.Decide(EscortStyle.Close, true, 9999, 40, false, false));
+            Assert.Equal(EscortOrder.Stop, e.Decide(EscortStyle.Close, true, 9999, 40, false, true));
+        }
+
+        [Fact]
+        public void BodyguardsKeepTheirDistanceUntilThereIsDanger()
+        {
+            var e = new EscortPlanner(T);
+            double after = T.StayMinutes * 60 + 1;
+            Assert.Equal(EscortOrder.Nothing, e.Decide(EscortStyle.Distant, false, after, T.BodyguardFarDistance - 1, false, false));
+            Assert.Equal(EscortOrder.FollowDistant, e.Decide(EscortStyle.Distant, false, after, T.BodyguardFarDistance + 1, false, false));
+            Assert.Equal(EscortOrder.Stop, e.Decide(EscortStyle.Distant, false, after, T.BodyguardNearDistance - 1, false, true));
+            Assert.Equal(EscortOrder.FollowClose, e.Decide(EscortStyle.Distant, false, after, 20, true, false));     // a wolf near you
+            Assert.Equal(EscortOrder.Stop, e.Decide(EscortStyle.Distant, false, after, T.BodyguardFollowRange + 1, false, true));
+        }
     }
 }

@@ -140,6 +140,7 @@ namespace HorsePersonalities.Game
             _threats = new ThreatMemory(_t);
             _push = new PushDetector(_t);
             _linger = new LingerTracker(_t);
+            _escort = new EscortPlanner(_t);
             _pace = new PaceGate(_t);
             _tiredness = new Tiredness(_t);
             _admire = new AdmirationBrain(_t, rng);
@@ -151,6 +152,11 @@ namespace HorsePersonalities.Game
         /// <summary>Horses the game announced as hitched (EVENT_HITCH_ANIMAL) and that you have not mounted since.</summary>
         private readonly HashSet<int> _hitched = new HashSet<int>();
         private readonly Dictionary<int, double> _followedAt = new Dictionary<int, double>();
+        // When you last got off or hitched each horse: it stays put for Stay minutes after that.
+        private readonly Dictionary<int, double> _leftAt = new Dictionary<int, double>();
+        private readonly EscortPlanner _escort;
+        private double _dangerCheckedAt = double.NegativeInfinity;
+        private bool _dangerNear;
 
         public void OnEvents(IReadOnlyList<GameEvent> events)
         {
@@ -177,7 +183,7 @@ namespace HorsePersonalities.Game
                     int saddle = _game.GetSaddleHorse();
                     string name = e.Hash == GameEvents.HitchAnimal.Hash ? "EVENT_HITCH_ANIMAL" : "EVENT_HITCHING_POST";
                     _log.Info(Log, $"Hitch: {name} fired (data: {(e.Data.Length == 0 ? "none" : string.Join(", ", e.Data))}); saddle horse {saddle}");
-                    if (e.Hash == GameEvents.HitchAnimal.Hash && saddle != 0 && _game.GetMount(player) == 0) _hitched.Add(saddle);
+                    if (e.Hash == GameEvents.HitchAnimal.Hash && saddle != 0 && _game.GetMount(player) == 0) { _hitched.Add(saddle); _leftAt[saddle] = _now; }
                 }
                 else if (e.Hash == GameEvents.PedAnimalInteraction.Hash && e.Data.Length >= 3 && e.Data[0] == player)
                     OnInteraction((int)e.Data[1], unchecked((uint)e.Data[2]));
@@ -199,27 +205,51 @@ namespace HorsePersonalities.Game
 
 
         /// <summary>
-        /// Bodyguards (Shadow, Guard dog, War horse) follow you on foot, told again every few seconds, unless the game said you hitched
-        /// them. A hitched horse stays where it is, and a follow it was already given is cancelled.
+        /// Following you on foot (Build plan: Following you on foot is regulated, Dec 14, 2026). The horse stays where you left
+        /// it for Stay minutes; then Guard dog horses follow close and War horse and Shadow horses keep their distance, coming
+        /// to your side only when a predator or someone fighting you is near. A hitched horse never follows.
         /// </summary>
-        private void Escort(int horse, int player, double dist, double now)
+        private void Escort(int horse, int player, Personality p, double dist, double now)
         {
-            bool inRange = dist > _t.ShadowTriggerDistance && dist <= _t.BodyguardFollowRange;
-            if (_hitched.Contains(horse))
+            EscortStyle style = EscortPlanner.StyleOf(p);
+            if (!_leftAt.TryGetValue(horse, out double left)) _leftAt[horse] = left = now;
+            bool following = _followedAt.TryGetValue(horse, out double last) && now - last <= _t.BodyguardFollowRefresh * 2;
+            if (following && now - last < _t.BodyguardFollowRefresh) return;   // told recently: let it walk
+            bool danger = style == EscortStyle.Distant && now - left >= _t.StayMinutes * 60 && DangerNear(player);
+            EscortOrder order = _escort.Decide(style, _hitched.Contains(horse), now - left, dist, danger, following);
+            switch (order)
             {
-                if (_followedAt.TryGetValue(horse, out double lf) && now - lf <= _t.BodyguardFollowRefresh * 2)
-                {
+                case EscortOrder.Stop:
                     _game.ClearTasks(horse);
                     _followedAt.Remove(horse);
-                }
-                return;
+                    break;
+                case EscortOrder.FollowClose:
+                case EscortOrder.FollowDistant:
+                    float behind = (float)(order == EscortOrder.FollowClose ? _t.GuardFollowDistance : _t.BodyguardNearDistance);
+                    if (!following) _log.Info(Log, $"Horse {horse}: follows you ({(danger ? "danger near you" : order == EscortOrder.FollowClose ? "Guard dog, close" : "bodyguard, keeping its distance")}, {dist:0} m)");
+                    _followedAt[horse] = now;
+                    _game.FollowEntity(horse, player, behind, (int)(_t.BodyguardFollowRefresh * 2000));
+                    break;
             }
-            if (!inRange) return;
-            if (!_followedAt.TryGetValue(horse, out double last) || now - last >= _t.BodyguardFollowRefresh)
+        }
+
+        /// <summary>A predator, or someone fighting you, within Escort danger range of you.</summary>
+        private bool DangerNear(int player)
+        {
+            if (_now - _dangerCheckedAt < 1.0) return _dangerNear;   // the scan runs at most once a second
+            _dangerCheckedAt = _now;
+            _dangerNear = ScanDanger(player);
+            return _dangerNear;
+        }
+
+        private bool ScanDanger(int player)
+        {
+            foreach (int ped in _game.PedsNear(player, (float)_t.EscortDangerRange))
             {
-                _followedAt[horse] = now;
-                _game.FollowEntity(horse, player, 2.0f, (int)(_t.BodyguardFollowRefresh * 2000));
+                if (ped == player || _game.IsDead(ped)) continue;
+                if (_catalog.IsPredator(_game.GetModel(ped)) || (_game.IsHuman(ped) && _game.IsPedInCombatWith(ped, player))) return true;
             }
+            return false;
         }
 
         /// <summary>Selective hearing: you whistled for your last horse while it's off on its own.</summary>
@@ -358,6 +388,7 @@ namespace HorsePersonalities.Game
             _lazyHorse = 0;
             if (horse == 0 || !_game.Exists(horse) || _game.IsDead(horse)) return;
             bool justMounted = mounted && horse != _lastMounted;
+            if (!mounted && _lastMounted == horse) _leftAt[horse] = nowSeconds;   // you just got off: it stays first
             _lastMounted = mounted ? horse : 0;
             double playerDistance = mounted ? 0 : _game.DistanceBetween(horse, player);
             bool near = !mounted && playerDistance <= NearDistance;
@@ -366,7 +397,7 @@ namespace HorsePersonalities.Game
             // Far away, only Escape artist and Wanderlust are watched (they need you gone).
             bool far = !mounted && !near;
             if (far) _lastPlayerDistance = -1;
-            if (!mounted && _lastHold == null && SignatureBrain.KeepsFollowing(p)) Escort(horse, player, playerDistance, nowSeconds);
+            if (!mounted && _lastHold == null && SignatureBrain.KeepsFollowing(p)) Escort(horse, player, p, playerDistance, nowSeconds);
             else if (mounted) _hitched.Remove(horse);
             if (far && !SignatureBrain.WatchedFar(p)) return;
 

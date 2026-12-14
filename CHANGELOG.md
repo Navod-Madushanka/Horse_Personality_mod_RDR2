@@ -8,9 +8,12 @@
 ### One rear per five minutes (Dec 12, 2026, after the Thoroughbred test)
 - A timid horse (Courage below the Rear courage) rears at most once per *Rear cooldown* (300 s, new Behavior row). Other scares in that time, from threats or from random spooks, are an agitated stamp instead.
 
-### Bodyguard following removed (Dec 12, 2026)
-- The keep-following, tied-up unrest and untie feature for Shadow, Guard dog and War horse horses is gone (it could not tell hitched from free, and sneaking cannot be read in RDR2). Shadow is back to its single follow when you walk away (*Shadow follow seconds*). The six *Bodyguard ...* Behavior rows are removed.
-- Feeding never agitates a horse, in any breed.
+### Following you on foot is regulated (Dec 14, 2026)
+- After a Grullo Dun walked into a cleared O'Driscoll camp while Navod looted and died in the campfire: when you get off a horse (or hitch it), it stays where you left it for at least 3 minutes (*Stay minutes*) before any following starts. A hitched horse never follows.
+- After the stay, **Guard dog** horses follow close (*Guard follow distance*, 3 m). **War horse** and **Shadow** horses are bodyguards who keep their distance: they stand while you're within 30 m (*Bodyguard far distance*), then walk up to about 15 m (*Bodyguard near distance*) and stop. A predator or someone fighting you within 30 m of you (*Escort danger range*) brings them to your side.
+- Nosy horses don't follow. Nothing follows beyond 80 m, in missions, or while you ride. Five new Behavior rows.
+- This replaces the Dec 12 entry that said following was removed: the Dec 12 code kept it (following unless hitched); Shadow's own single follow was removed then and Shadow horses follow as bodyguards.
+- Feeding never agitates a horse, in any breed (Dec 12).
 
 ### Pushing a horse slows it down; it never bucks you for it (Dec 7, 2026)
 - Pushed hard (a long sprint, spurring at low stamina) a horse now snorts and slows down gradually, from a gallop to a walk over 8 seconds, holds that for 6, then lets you run again. It no longer throws you or stops dead. A hard stop only earns a snort. The roll (Push buck chance, Temper slope) is unchanged. New Behavior rows *Wind down seconds*, *Wind down hold seconds* and *Wind down ratio*.

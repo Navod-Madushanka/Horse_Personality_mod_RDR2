@@ -65,6 +65,11 @@ namespace HorsePersonalities.Core.Behavior
         public double ShadowFollowSeconds => _v["shadowFollowSeconds"];
         public double BodyguardFollowRange => _v["bodyguardFollowRange"];
         public double BodyguardFollowRefresh => _v["bodyguardFollowRefresh"];
+        public double StayMinutes => _v["stayMinutes"];
+        public double GuardFollowDistance => _v["guardFollowDistance"];
+        public double BodyguardNearDistance => _v["bodyguardNearDistance"];
+        public double BodyguardFarDistance => _v["bodyguardFarDistance"];
+        public double EscortDangerRange => _v["escortDangerRange"];
         public double RearCooldown => _v["rearCooldown"];
         public double WindDownSeconds => _v["windDownSeconds"];
         public double WindDownHoldSeconds => _v["windDownHoldSeconds"];
@@ -262,6 +267,11 @@ namespace HorsePersonalities.Core.Behavior
             ("shadowFollowSeconds", "Shadow follow seconds", 0.5, 60.0, false),
             ("bodyguardFollowRange", "Bodyguard follow range", 5.0, 300.0, false),
             ("bodyguardFollowRefresh", "Bodyguard follow refresh", 1.0, 60.0, false),
+            ("stayMinutes", "Stay minutes", 0.0, 120.0, false),
+            ("guardFollowDistance", "Guard follow distance", 1.0, 20.0, false),
+            ("bodyguardNearDistance", "Bodyguard near distance", 2.0, 100.0, false),
+            ("bodyguardFarDistance", "Bodyguard far distance", 2.0, 200.0, false),
+            ("escortDangerRange", "Escort danger range", 1.0, 200.0, false),
             ("rearCooldown", "Rear cooldown", 0.0, 7200.0, false),
             ("windDownSeconds", "Wind down seconds", 1.0, 60.0, false),
             ("windDownHoldSeconds", "Wind down hold seconds", 0.0, 120.0, false),
