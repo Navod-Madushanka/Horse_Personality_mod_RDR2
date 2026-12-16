@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### INI switches for the risky horse features (Dec 16, 2026)
+- Four new settings, all on by default: `HorsesFollowYou` (Guard dog, War horse and Shadow horses follow you on foot), `SlowHorsesTire` (Lazy pace and Unhurried horses sulk once tired), `PushingSlowsHorses` (a pushed horse may slow to a walk; off: a snort only), `RacerCalmRefill` (calming a Racer gives back stamina). Each one turns off only that feature; the horses keep their other habits.
+
 ### Saddle hater removed (Dec 13, 2026)
 - The nip as you get on threw the rider about instead (the game's agitate action bucks while you are in the saddle). The signature and its *Saddle hater chance* Behavior row are gone from the Tiger Striped Bay Mustang, the White Roan Nokota and the Red Chestnut Suffolk Punch.
 

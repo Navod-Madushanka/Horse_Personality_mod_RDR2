@@ -26,12 +26,14 @@ namespace HorsePersonalities.Core.Behavior
         private readonly BehaviorTuning _t;
         private readonly double _spookFrequency;
         private readonly Func<double> _random;
+        private readonly bool _pushSlows;
 
         /// <param name="random">Uniform [0, 1). Behaviors are not seeded: they should differ every ride.</param>
         public BehaviorBrain(BehaviorTuning tuning, ModSettings settings, Func<double> random)
         {
             _t = tuning ?? throw new ArgumentNullException(nameof(tuning));
             _spookFrequency = settings?.SpookFrequency ?? 1.0;
+            _pushSlows = settings?.PushingSlowsHorses ?? true;
             _random = random ?? throw new ArgumentNullException(nameof(random));
         }
 
@@ -92,7 +94,7 @@ namespace HorsePersonalities.Core.Behavior
                 if (roll < chance)
                 {
                     bool sprint = (s.Pushed & (PushKind.LongSprint | PushKind.LowStaminaSpur)) != 0;
-                    BehaviorAction a = sprint ? BehaviorAction.WindDown : BehaviorAction.Snort;
+                    BehaviorAction a = sprint && _pushSlows ? BehaviorAction.WindDown : BehaviorAction.Snort; // PushingSlowsHorses = false: a snort only
                     return Use(horse, a, BehaviorGroup.Buck, $"pushed ({s.Pushed}), Temper {F(t.Temper)}: roll {F3(roll)} vs {F3(chance)}", cooldowns, now);
                 }
             }

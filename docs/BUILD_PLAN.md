@@ -325,6 +325,10 @@ Model names in the example are placeholders; the real list comes from `peds_list
 | DebugKey | F9 | Toggles the overlay |
 | TestPersonalities | false | Test mode: no random rolls; every horse gets a preset from `HorsePersonalities/test-personalities.json`, kept in `horses.test.json` so the real save is untouched |
 | TestPresetKey | F11 | In test mode, gives the horse you ride (or your last horse nearby) the next preset |
+| HorsesFollowYou | true | Guard dog, War horse and Shadow horses follow you on foot after the stay (Following you on foot is regulated). false: no horse follows; Shadow, Guard dog and War horse keep their other habits (Dec 16, 2026) |
+| SlowHorsesTire | true | Lazy pace and Unhurried horses sulk once they're tired (run until tired). false: they never sulk and ride like any horse (Dec 16, 2026) |
+| PushingSlowsHorses | true | A horse pushed hard may slow to a walk for a few seconds. false: a push only earns a snort (Dec 16, 2026) |
+| RacerCalmRefill | true | Calming a Racer gives back stamina. false: no refill; Racers are still never slowed for pushing (Dec 16, 2026) |
 | TestTrustKey | F12 | In test mode, moves the horse you ride (or your last horse nearby) to its next trust level: 1, 2, 3, 4, then 1. Going up plays the level-up reaction |
 | ResetAllHorses | false | Wipes saved personalities on next load, for a new playthrough |
 | LogLevel | Info | Lowest level written to log.txt: Debug, Info, Warn or Error |

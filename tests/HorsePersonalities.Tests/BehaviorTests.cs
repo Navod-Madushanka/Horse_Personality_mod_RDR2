@@ -190,6 +190,21 @@ namespace HorsePersonalities.Tests
         }
 
         [Fact]
+        public void TheIniCanTurnOffTheRiskyHorseFeatures()
+        {
+            var d = ModSettings.Defaults();
+            Assert.True(d.HorsesFollowYou && d.SlowHorsesTire && d.PushingSlowsHorses && d.RacerCalmRefill);
+            var off = ModSettings.Load("[HorsePersonalities]\nHorsesFollowYou = false\nSlowHorsesTire = false\nPushingSlowsHorses = false\nRacerCalmRefill = false\n", new MemoryLog());
+            Assert.False(off.HorsesFollowYou || off.SlowHorsesTire || off.PushingSlowsHorses || off.RacerCalmRefill);
+            string ini = ModSettings.DefaultIniText();
+            foreach (string k in new[] { "HorsesFollowYou", "SlowHorsesTire", "PushingSlowsHorses", "RacerCalmRefill" }) Assert.Contains(k + " = true", ini);
+            // PushingSlowsHorses = false: a sprint push is only a snort.
+            var s = Riding(speed: 10);
+            s.Pushed = PushKind.LongSprint;
+            Assert.Equal(BehaviorAction.Snort, new BehaviorBrain(T, off, () => 0).Decide(1, Horse(temper: 2), s, 0.25, new CooldownBook(T), 0).Action);
+        }
+
+        [Fact]
         public void PushBuckChanceGrowsWithTemperUpToTheMax()
         {
             var s = Riding(speed: 10);

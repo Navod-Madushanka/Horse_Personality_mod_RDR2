@@ -28,6 +28,14 @@ namespace HorsePersonalities.Core.Settings
         public bool DisableDuringMissions { get; private set; } = true;
         /// <summary>Phase 8b: people compliment a clean, fit, bond-4 horse.</summary>
         public bool NpcCompliments { get; private set; } = true;
+        /// <summary>Dec 16, 2026: Guard dog, War horse and Shadow horses follow you on foot after the stay.</summary>
+        public bool HorsesFollowYou { get; private set; } = true;
+        /// <summary>Dec 16, 2026: Lazy pace and Unhurried horses sulk once they're tired.</summary>
+        public bool SlowHorsesTire { get; private set; } = true;
+        /// <summary>Dec 16, 2026: a horse pushed hard may slow to a walk for a few seconds (otherwise only a snort).</summary>
+        public bool PushingSlowsHorses { get; private set; } = true;
+        /// <summary>Dec 16, 2026: calming a Racer gives back stamina.</summary>
+        public bool RacerCalmRefill { get; private set; } = true;
         public bool DebugOverlay { get; private set; } = false;
         /// <summary>A System.Windows.Forms.Keys name such as F9. The game layer turns it into a key.</summary>
         public string DebugKey { get; private set; } = "F9";
@@ -68,6 +76,10 @@ namespace HorsePersonalities.Core.Settings
             s.QuirkCooldownSeconds = ReadInt(ini, log, nameof(QuirkCooldownSeconds), s.QuirkCooldownSeconds, 0, 3600);
             s.DisableDuringMissions = ReadBool(ini, log, nameof(DisableDuringMissions), s.DisableDuringMissions);
             s.NpcCompliments = ReadBool(ini, log, nameof(NpcCompliments), s.NpcCompliments);
+            s.HorsesFollowYou = ReadBool(ini, log, nameof(HorsesFollowYou), s.HorsesFollowYou);
+            s.SlowHorsesTire = ReadBool(ini, log, nameof(SlowHorsesTire), s.SlowHorsesTire);
+            s.PushingSlowsHorses = ReadBool(ini, log, nameof(PushingSlowsHorses), s.PushingSlowsHorses);
+            s.RacerCalmRefill = ReadBool(ini, log, nameof(RacerCalmRefill), s.RacerCalmRefill);
             s.DebugOverlay = ReadBool(ini, log, nameof(DebugOverlay), s.DebugOverlay);
             s.DebugKey = ReadKeyName(ini, log, nameof(DebugKey), s.DebugKey);
             s.ResetAllHorses = ReadBool(ini, log, nameof(ResetAllHorses), s.ResetAllHorses);
@@ -92,6 +104,7 @@ namespace HorsePersonalities.Core.Settings
         {
             nameof(GoodHorseChance), nameof(UnbreakableChance), nameof(MaxStatRankChange), nameof(RestoreVanillaStats),
             nameof(SpookFrequency), nameof(ExperienceSpeed), nameof(QuirkCooldownSeconds), nameof(DisableDuringMissions), nameof(NpcCompliments),
+            nameof(HorsesFollowYou), nameof(SlowHorsesTire), nameof(PushingSlowsHorses), nameof(RacerCalmRefill),
             nameof(DebugOverlay), nameof(DebugKey), nameof(ResetAllHorses), nameof(TestPersonalities), nameof(TestPresetKey), nameof(TestTrustKey),
             nameof(LogLevel), "MaxStatVariance", "RevealPerBondLevel",
         };
@@ -167,6 +180,14 @@ namespace HorsePersonalities.Core.Settings
             sb.AppendLine($"DisableDuringMissions = {Bool(d.DisableDuringMissions)}");
             sb.AppendLine("; People compliment your horse when it's at bond 4, clean and well fed (true/false).");
             sb.AppendLine($"NpcCompliments = {Bool(d.NpcCompliments)}");
+            sb.AppendLine("; Guard dog, War horse and Shadow horses follow you on foot, 3 minutes after you leave them (true/false).");
+            sb.AppendLine($"HorsesFollowYou = {Bool(d.HorsesFollowYou)}");
+            sb.AppendLine("; Lazy and unhurried horses sulk at a trot once their stamina runs low (true/false).");
+            sb.AppendLine($"SlowHorsesTire = {Bool(d.SlowHorsesTire)}");
+            sb.AppendLine("; A horse pushed hard (long sprints, spurring when tired) may slow to a walk for a few seconds (true/false). false: only a snort.");
+            sb.AppendLine($"PushingSlowsHorses = {Bool(d.PushingSlowsHorses)}");
+            sb.AppendLine("; Calming a Racer gives back some stamina (true/false).");
+            sb.AppendLine($"RacerCalmRefill = {Bool(d.RacerCalmRefill)}");
             sb.AppendLine("; Shows hidden values on screen (true/false). For testing.");
             sb.AppendLine($"DebugOverlay = {Bool(d.DebugOverlay)}");
             sb.AppendLine("; Key that toggles the overlay.");

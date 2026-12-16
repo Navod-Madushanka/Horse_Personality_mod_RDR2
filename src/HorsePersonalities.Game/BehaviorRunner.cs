@@ -191,7 +191,7 @@ namespace HorsePersonalities.Game
                 {
                     int horse = (int)e.Data[1];
                     // Racer: any calming gives stamina back (it runs until its stamina ends, calming refills it).
-                    if (_lastHold == null && TryRecord(horse, out HorseRecord racer, out _) && racer.Personality.Has(Signature.Racer) && _t.RacerCalmStamina > 0)
+                    if (_lastHold == null && TryRecord(horse, out HorseRecord racer, out _) && racer.Personality.Has(Signature.Racer) && _settings.RacerCalmRefill && _t.RacerCalmStamina > 0)
                     {
                         _game.AddStamina(horse, _t.RacerCalmStamina);
                         _log.Info(Log, $"{racer.Id}: Racer: calming gives back {_t.RacerCalmStamina} stamina");
@@ -397,7 +397,7 @@ namespace HorsePersonalities.Game
             // Far away, only Escape artist and Wanderlust are watched (they need you gone).
             bool far = !mounted && !near;
             if (far) _lastPlayerDistance = -1;
-            if (!mounted && _lastHold == null && SignatureBrain.KeepsFollowing(p)) Escort(horse, player, p, playerDistance, nowSeconds);
+            if (!mounted && _lastHold == null && _settings.HorsesFollowYou && SignatureBrain.KeepsFollowing(p)) Escort(horse, player, p, playerDistance, nowSeconds);
             else if (mounted) _hitched.Remove(horse);
             if (far && !SignatureBrain.WatchedFar(p)) return;
 
@@ -523,7 +523,7 @@ namespace HorsePersonalities.Game
             bool spurring = mounted && _game.IsSprintPressed;
             bool bribedNow = _bribedUntil.TryGetValue(horse, out double bribedTill) && nowSeconds < bribedTill;
             // Pace caps (Build plan: Pace caps stay rare, Dec 6, 2026): each is an episode with a long cooldown after it.
-            bool slow = SignatureBrain.SlowRunner(p);
+            bool slow = _settings.SlowHorsesTire && SignatureBrain.SlowRunner(p);
             double stamina = slow && mounted ? _game.GetStaminaNormalized(horse) : -1;
             bool wantsTired = slow && _tiredness.Wants(horse, mounted, stamina, !_pace.CoolingDown(horse, PaceCapKind.Tired, nowSeconds), nowSeconds);
             bool tired = _pace.Allow(horse, PaceCapKind.Tired, wantsTired, nowSeconds, out bool tiredStarted);

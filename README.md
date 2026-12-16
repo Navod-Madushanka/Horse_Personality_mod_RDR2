@@ -50,6 +50,10 @@ Everything is optional and set in `scripts\HorsePersonalities.ini`; delete a lin
 | `SpookFrequency` | 1 | More or fewer random spooks (0 turns them off). |
 | `QuirkCooldownSeconds` | 120 | The shortest gap between quirks on one horse. |
 | `DisableDuringMissions` | true | Keeps behaviors out of story missions and cutscenes. |
+| `HorsesFollowYou` | true | Guard dog, War horse and Shadow horses follow you on foot, 3 minutes after you leave them. `false` turns following off. |
+| `SlowHorsesTire` | true | Lazy and unhurried horses sulk at a trot once their stamina runs low. `false`: they ride like any horse. |
+| `PushingSlowsHorses` | true | A horse pushed hard may slow to a walk for a few seconds. `false`: only a snort. |
+| `RacerCalmRefill` | true | Calming a Racer gives back some stamina. `false` turns it off. |
 | `NpcCompliments` | true | People compliment your horse when it's at full trust (4), clean and well fed, whatever its breed. |
 | `RestoreVanillaStats` | false | Puts every horse's stats back to the game's own (for uninstalling). |
 | `ResetAllHorses` | false | A fresh start: every horse is rolled again, once. |
