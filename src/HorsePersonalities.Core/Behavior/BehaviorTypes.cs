@@ -60,6 +60,8 @@ namespace HorsePersonalities.Core.Behavior
         public bool InTown;
         /// <summary>Someone nearby is fighting you (War horse: never spooks then).</summary>
         public bool InFight;
+        /// <summary>The law is after you (Dec 16, 2026): no mod slowdowns, so a push is only a snort.</summary>
+        public bool Wanted;
         /// <summary>Phase 8: Courage the horse's gunfire skill adds against gunfire and explosions.</summary>
         public double GunfireSkillCourage;
         /// <summary>Phase 8: Courage the horse's predator skill adds against predators.</summary>

@@ -80,6 +80,7 @@ namespace HorsePersonalities.Tests
         public bool Say(int ped, string line, string speechParams, int listener) { Said.Add((ped, line, speechParams, listener)); return true; }
         public void LookAtPoint(int ped, Vec3 point, int durationMs) { }
         public bool IsPlayerSneaking { get; set; }
+        public bool IsPlayerWanted { get; set; }
         public bool IsWhistlePressed { get; set; }
         public void SetAttributePoints(int ped, PedAttribute attribute, int points)
         {

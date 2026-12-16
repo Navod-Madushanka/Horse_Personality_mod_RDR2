@@ -45,6 +45,7 @@ namespace HorsePersonalities.Game
         private readonly PushDetector _push;
         private readonly LingerTracker _linger;
         private readonly PaceGate _pace;
+        private bool _wantedNow;
         private readonly Tiredness _tiredness;
         private readonly AdmirationBrain _admire;
         private readonly IntervalGateSeconds _admireGate = new IntervalGateSeconds(1.0);
@@ -434,6 +435,9 @@ namespace HorsePersonalities.Game
             }
 
             double speed = _game.GetSpeed(horse);
+            bool wantedNow = mounted && _game.IsPlayerWanted;
+            if (wantedNow != _wantedNow) _log.Info(Log, wantedNow ? "The law is after you: no slowdowns until it's over." : "No longer wanted: slowdowns back on.");
+            _wantedNow = wantedNow;
             bool walkingNow = mounted && speed >= _t.StandingStillSpeed && speed < _t.WalkSpeed;
             _walkSeconds = walkingNow ? _walkSeconds + dt : 0;
             if (mounted && speed >= _t.GallopSpeed)
@@ -474,6 +478,7 @@ namespace HorsePersonalities.Game
                 BondLevel = d.FeatureBond,
                 InTown = p.Has(Signature.CityLover) && InTown(horse),
                 InFight = _lastScan.EnemiesInCombat > 0,
+                Wanted = _wantedNow,
                 GunfireSkillCourage = skills.Gunfire * bonus,
                 PredatorSkillCourage = skills.Predators * bonus,
                 Pushed = _push.Update(dt, mounted, speed, _game.GetCoreValue(horse, AttributeCore.Stamina), mounted && _game.IsSprintPressed),
@@ -521,6 +526,7 @@ namespace HorsePersonalities.Game
             _wasAiming = aiming;
             _aimSeconds = aiming ? _aimSeconds + dt : 0;
             bool spurring = mounted && _game.IsSprintPressed;
+            bool wanted = mounted && _wantedNow;
             bool bribedNow = _bribedUntil.TryGetValue(horse, out double bribedTill) && nowSeconds < bribedTill;
             // Pace caps (Build plan: Pace caps stay rare, Dec 6, 2026): each is an episode with a long cooldown after it.
             bool slow = _settings.SlowHorsesTire && SignatureBrain.SlowRunner(p);
@@ -555,6 +561,13 @@ namespace HorsePersonalities.Game
                 _lazyRatio = _lazyRatio > 0 ? Math.Min(_lazyRatio, wind) : wind;
                 _unhurriedRatio = _unhurriedRatio > 0 ? Math.Min(_unhurriedRatio, wind) : wind;
             }
+            // The law is after you: none of the mod's slowdowns apply (Dec 16, 2026).
+            if (wanted)
+            {
+                if (_lazyRatio > 0 || _unhurriedRatio > 0 || _windStart >= 0) _log.Debug(Log, $"{record.Id}: wanted, so no slowdown");
+                _lazyRatio = _unhurriedRatio = 0;
+                _windStart = -1;
+            }
             if (_lazyRatio > 0 || _unhurriedRatio > 0) _lazyHorse = horse;
             if (decision.IsNone && p.Signatures.Count > 0)
             {
@@ -583,6 +596,7 @@ namespace HorsePersonalities.Game
                     MinutesSinceTreat = TreatClock(horse, mounted && p.Has(Signature.TreatTantrum), dt),
                     TurnedDegrees = TurnClock(horse, mounted && p.Has(Signature.TurnGrumble), nowSeconds),
                     GallopingSeconds = _gallopSeconds,
+                    Wanted = _wantedNow,
                     InWater = (p.Has(Signature.WaterSigh) || p.Has(Signature.Balker)) && mounted && _game.IsInWater(horse),
                     DirtRank = p.Has(Signature.MudTantrum) ? _game.ReadAttribute(horse, PedAttribute.Dirtiness).Rank : 0,
                     StrangerClose = _lastScan.StrangerClose,

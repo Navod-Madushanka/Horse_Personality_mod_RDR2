@@ -205,6 +205,17 @@ namespace HorsePersonalities.Tests
         }
 
         [Fact]
+        public void NoWindDownWhileYouAreWanted()
+        {
+            var s = Riding(speed: 10);
+            s.Pushed = PushKind.LongSprint;
+            s.Wanted = true;
+            Assert.Equal(BehaviorAction.Snort, Brain(() => 0).Decide(1, Horse(temper: 2), s, 0.25, new CooldownBook(T), 0).Action);
+            s.Wanted = false;
+            Assert.Equal(BehaviorAction.WindDown, Brain(() => 0).Decide(1, Horse(temper: 2), s, 0.25, new CooldownBook(T), 0).Action);
+        }
+
+        [Fact]
         public void PushBuckChanceGrowsWithTemperUpToTheMax()
         {
             var s = Riding(speed: 10);

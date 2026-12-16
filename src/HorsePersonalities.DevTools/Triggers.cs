@@ -485,6 +485,15 @@ namespace HorsePersonalities.DevTools
                     for (int i = 1; i <= 15; i++) { int n = i; ctx.After(i * 1000, () => ctx.Log($"Stamina {n}/15: {ctx.Game.GetStaminaNormalized(h):0.00}")); }
                     return $"_GET_PED_STAMINA_NORMALIZED now {ctx.Game.GetStaminaNormalized(h):0.00}; once a second for 15 s (see the log)";
                 }));
+
+            // ---- Dec 16, 2026: 70, are you wanted? (no slowdowns while the law is after you) ----
+            t.Add(new Trigger("wanted.readout", "Am I wanted? (30 s readout)", "No slowing down while you're wanted",
+                "Press, then commit a crime in town (or get spotted by the law) and flee. Read the log: does it turn True while the law is after you, and False once you've lost them?",
+                ctx =>
+                {
+                    for (int i = 1; i <= 30; i++) { int n = i; ctx.After(i * 1000, () => ctx.Log($"Wanted {n}/30: {ctx.Game.IsPlayerWanted}")); }
+                    return $"Wanted now: {ctx.Game.IsPlayerWanted}; once a second for 30 s (see the log)";
+                }, needsHorse: false));
             return t;
         }
 

@@ -67,6 +67,8 @@ namespace HorsePersonalities.Core.Behavior
         public bool SoothedSinceDanger;
         /// <summary>IS_ENTITY_IN_WATER on the horse.</summary>
         public bool InWater;
+        /// <summary>The law is after you: no Moody refusal or Balker stops (Dec 16, 2026).</summary>
+        public bool Wanted;
         /// <summary>A predator first seen this check within Sixth sense range (0 for none).</summary>
         public int SensedPredator;
         /// <summary>A predator within Curious range (0 for none).</summary>
@@ -230,7 +232,7 @@ namespace HorsePersonalities.Core.Behavior
             bool walking = s.Mounted && s.SpeedMs >= _t.StandingStillSpeed && s.SpeedMs < _t.WalkSpeed;
             bool galloping = s.Mounted && s.SpeedMs >= _t.GallopSpeed;
             var candidates = new List<(BehaviorAction Action, double PerMinute, string Why, int Target)>();
-            if (p.Has(Signature.MoodyRefusal) && walking)
+            if (p.Has(Signature.MoodyRefusal) && walking && !s.Wanted)
                 candidates.Add((BehaviorAction.QuickStop, _t.MoodyRefusalRate * (s.BondLevel <= 1 ? 1.5 : 1), "Moody refusal: in a mood at a walk" + (s.BondLevel <= 1 ? ", weak bond" : ""), 0));
             if (p.Has(Signature.SnackMagnet) && walking)
                 candidates.Add((BehaviorAction.SnackStop, _t.SnackMagnetRate, "Snack magnet: spotted something tasty", 0));
@@ -256,7 +258,7 @@ namespace HorsePersonalities.Core.Behavior
                 candidates.Add((BehaviorAction.SideStep, _t.CrowdShyRate, "Crowd shy: side-steps away from a stranger", s.CrowdPerson));
             if (p.Has(Signature.CountryBumpkin) && s.Mounted && s.InTown)
                 candidates.Add((BehaviorAction.QuickStop, _t.BumpkinRate, "Country bumpkin: overwhelmed by the big town", 0));
-            if (p.Has(Signature.Balker) && s.Mounted && s.SpeedMs >= _t.StandingStillSpeed && (s.ClimbSpeed >= _t.HillClimbSpeed || s.InWater))
+            if (p.Has(Signature.Balker) && s.Mounted && !s.Wanted && s.SpeedMs >= _t.StandingStillSpeed && (s.ClimbSpeed >= _t.HillClimbSpeed || s.InWater))
                 candidates.Add((BehaviorAction.QuickStop, _t.BalkRate, s.InWater ? "Balker: that river is too deep" : "Balker: that trail is too steep", 0));
             if (p.Has(Signature.WaterSigh) && s.Mounted && s.InWater && s.SpeedMs >= _t.StandingStillSpeed)
                 candidates.Add((BehaviorAction.Sigh, _t.WaterSighRate, "Water sigh: wet hooves, again", 0));

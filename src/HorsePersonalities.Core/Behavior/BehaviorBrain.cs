@@ -94,7 +94,7 @@ namespace HorsePersonalities.Core.Behavior
                 if (roll < chance)
                 {
                     bool sprint = (s.Pushed & (PushKind.LongSprint | PushKind.LowStaminaSpur)) != 0;
-                    BehaviorAction a = sprint && _pushSlows ? BehaviorAction.WindDown : BehaviorAction.Snort; // PushingSlowsHorses = false: a snort only
+                    BehaviorAction a = sprint && _pushSlows && !s.Wanted ? BehaviorAction.WindDown : BehaviorAction.Snort; // PushingSlowsHorses = false, or wanted: a snort only
                     return Use(horse, a, BehaviorGroup.Buck, $"pushed ({s.Pushed}), Temper {F(t.Temper)}: roll {F3(roll)} vs {F3(chance)}", cooldowns, now);
                 }
             }

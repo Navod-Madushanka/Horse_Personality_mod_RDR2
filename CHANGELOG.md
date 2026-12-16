@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### No slowing down while you're wanted (Dec 16, 2026)
+- While the law is after you (`IS_LAW_INCIDENT_ACTIVE` or a wanted level above 0), none of the mod's slowdowns apply: no pushed wind-down (a push is only a snort), no tired sulk, no Hill crawler, Town dawdler or Strict cap, no Moody refusal or Balker stops. A wind-down already under way ends at once. Fear reactions still happen. The log says when it starts and ends.
+- DevTools trigger 70 logs whether the mod sees you as wanted, once a second for 30 s (the two game checks are unverified until it's run).
+
 ### INI switches for the risky horse features (Dec 16, 2026)
 - Four new settings, all on by default: `HorsesFollowYou` (Guard dog, War horse and Shadow horses follow you on foot), `SlowHorsesTire` (Lazy pace and Unhurried horses sulk once tired), `PushingSlowsHorses` (a pushed horse may slow to a walk; off: a snort only), `RacerCalmRefill` (calming a Racer gives back stamina). Each one turns off only that feature; the horses keep their other habits.
 

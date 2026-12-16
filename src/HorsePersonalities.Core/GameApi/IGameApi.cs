@@ -130,6 +130,8 @@ namespace HorsePersonalities.Core.GameApi
         bool IsHogtied(int ped);
         /// <summary>GET_PED_STEALTH_MOVEMENT on the player: sneaking (Silent stealth, trigger 59).</summary>
         bool IsPlayerSneaking { get; }
+        /// <summary>IS_LAW_INCIDENT_ACTIVE or GET_PLAYER_WANTED_LEVEL above 0: the law is after you (Dec 16, 2026; trigger 70 checks it).</summary>
+        bool IsPlayerWanted { get; }
         /// <summary>IS_CONTROL_PRESSED for INPUT_WHISTLE or INPUT_WHISTLE_HORSEBACK (Selective hearing, trigger 56).</summary>
         bool IsWhistlePressed { get; }
         /// <summary>IS_ENTITY_IN_WATER (Water sigh, trigger 61).</summary>

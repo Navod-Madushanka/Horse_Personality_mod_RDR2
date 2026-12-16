@@ -58,6 +58,7 @@ namespace HorsePersonalities.Game
         // ---- Player and horses ----
 
         private static int PlayerId => Function.Call<int>(Natives.PLAYER_ID);
+        public bool IsPlayerWanted => CallBool(Natives.IS_LAW_INCIDENT_ACTIVE, PlayerId) || Function.Call<int>(Natives.GET_PLAYER_WANTED_LEVEL, PlayerId) > 0;
         public int PlayerPed => Function.Call<int>(Natives.PLAYER_PED_ID);
         public int GetMount(int ped) => Function.Call<int>(Natives.GET_MOUNT, ped);
         public int GetLastMount(int ped) => Function.Call<int>(Natives.GET_LAST_MOUNT, ped);

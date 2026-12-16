@@ -675,6 +675,15 @@ namespace HorsePersonalities.Tests
             Assert.Equal(BehaviorAction.QuickStop, S(With(Signature.Balker), river).Action);
             Assert.True(S(With(Signature.Balker), Riding(speed: 2)).IsNone);
         }
+
+        [Fact]
+        public void NoRefusalsWhileYouAreWanted()
+        {
+            var climb = Riding(speed: 1.5); climb.ClimbSpeed = T.HillClimbSpeed; climb.Wanted = true;
+            Assert.True(S(With(Signature.Balker), climb).IsNone);
+            var walk = Riding(speed: 1.5); walk.Wanted = true;
+            Assert.True(S(With(Signature.MoodyRefusal), walk).IsNone);
+        }
             // ---- Hungarian Halfbred coats ----
 
         [Fact]
